@@ -1,0 +1,6 @@
+{
+  "database": "cms_agent_triveni_test",
+  "runtime": "PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "migration_count": "221",
+  "latest_migration": "202_agent_integrity_hardening.sql"
+}

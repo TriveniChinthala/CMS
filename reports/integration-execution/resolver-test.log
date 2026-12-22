@@ -1,0 +1,18 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:24368) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ CMS integration milestone with controlled storage and worker fixtures
+  ✔ tests the resolver proposal under restricted role and rolls back all prototype DDL (69.8582ms)
+[17:35:40.027] INFO (24368): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+✔ CMS integration milestone with controlled storage and worker fixtures (3965.6665ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6237.9989

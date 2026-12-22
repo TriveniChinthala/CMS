@@ -1,0 +1,27 @@
+{
+  "original_frontend": {
+    "files_verified": 433,
+    "unchanged": true,
+    "mismatches": []
+  },
+  "integration_frontend": {
+    "files_verified": 433,
+    "unchanged": true,
+    "mismatches": []
+  },
+  "agent_snapshot": {
+    "files_verified": 167,
+    "unchanged": true,
+    "mismatches": []
+  },
+  "foundation": {
+    "files_verified": 636,
+    "unchanged": true,
+    "mismatches": []
+  },
+  "cms_backend": {
+    "files_verified": 888,
+    "unchanged": true,
+    "mismatches": []
+  }
+}

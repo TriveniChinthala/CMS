@@ -1,0 +1,403 @@
+{
+  "template_version": 1,
+  "exported_at": "2026-05-20T05:26:55.431Z",
+  "source_tenant_slug": "hetero",
+  "include_data": false,
+  "structure": {
+    "object_types": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Promotional Material",
+          "slug": "promotional-material",
+          "icon": null,
+          "id_prefix": "HET",
+          "default_expiry_months": 24,
+          "description": "Promo assets for the Hetero portfolio",
+          "sequence_counter": 12
+        }
+      }
+    ],
+    "field_definitions": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Brand",
+          "slug": "brand",
+          "field_type": "brand_picker",
+          "required": 1,
+          "order_index": 0,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "object_type_id": 1,
+          "name": "Molecule",
+          "slug": "molecule",
+          "field_type": "molecule_picker",
+          "required": 1,
+          "order_index": 2,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "object_type_id": 1,
+          "name": "Therapy Area",
+          "slug": "therapy-area",
+          "field_type": "therapy_area_picker",
+          "required": 1,
+          "order_index": 1,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "object_type_id": 1,
+          "name": "Target Country",
+          "slug": "target-country",
+          "field_type": "country_picker",
+          "required": 1,
+          "order_index": 4,
+          "config_json": "{}"
+        }
+      }
+    ],
+    "roles": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Tenant Admin",
+          "slug": "tenant-admin",
+          "description": "Full access to tenant resources",
+          "is_system": 1
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "name": "Country SPOC",
+          "slug": "country-spoc",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "name": "Therapy Lead Marketing",
+          "slug": "therapy-lead-marketing",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "name": "Medical Reviewer",
+          "slug": "medical-reviewer",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "name": "Designer",
+          "slug": "designer",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "name": "Compliance Officer",
+          "slug": "compliance-officer",
+          "description": "Cross-stage compliance auditor",
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "name": "Gmt Head",
+          "slug": "gmt-head",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "name": "Legal Reviewer",
+          "slug": "legal-reviewer",
+          "description": null,
+          "is_system": 0
+        }
+      }
+    ],
+    "approval_code_templates": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Hetero Promotional Code",
+          "template_string": "MED-{MOLECULE:3}-{COUNTRY:3}-{QTR}-{YY}-{SEQ:4}",
+          "is_default": 1,
+          "sequence_counter": 6
+        }
+      }
+    ],
+    "lifecycles": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Hetero Standard Promo Workflow",
+          "slug": "hetero-standard-promo-workflow",
+          "version": 1,
+          "is_active": 1,
+          "applies_to_conditions_json": null
+        }
+      }
+    ],
+    "stages": [
+      {
+        "_old_id": 1,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Job Intake",
+          "slug": "job-intake",
+          "order_index": 0,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 2,
+          "sla_days": null,
+          "sla_warning_pct": 80,
+          "is_medical_review": 0,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 0,
+          "esign_meaning_required": 0,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 40,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Therapy Lead Briefing",
+          "slug": "therapy-lead-briefing",
+          "order_index": 1,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 3,
+          "sla_days": 5,
+          "sla_warning_pct": 80,
+          "is_medical_review": 0,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 0,
+          "esign_meaning_required": 0,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 340,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Medical Content Approval",
+          "slug": "medical-content-approval",
+          "order_index": 2,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 4,
+          "sla_days": 2,
+          "sla_warning_pct": 80,
+          "is_medical_review": 1,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 1,
+          "esign_meaning_required": 1,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 640,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Final Approval",
+          "slug": "final-approval",
+          "order_index": 3,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 4,
+          "sla_days": 3,
+          "sla_warning_pct": 80,
+          "is_medical_review": 1,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 1,
+          "requires_esignature": 1,
+          "esign_meaning_required": 1,
+          "applies_watermark": 1,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 1,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 940,
+          "layout_y": 40
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "_old_id": 1,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 1,
+          "to_stage_id": 2,
+          "action_label": "Submit",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 0,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 2,
+          "to_stage_id": 3,
+          "action_label": "Send for Medical Review",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 3,
+          "to_stage_id": 2,
+          "action_label": "Send Back",
+          "action_type": "send_back",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 3,
+          "to_stage_id": 4,
+          "action_label": "Approve",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 0,
+          "require_esignature": 1,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 4,
+          "to_stage_id": 2,
+          "action_label": "Reject",
+          "action_type": "send_back",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 1,
+          "conditions_json": null
+        }
+      }
+    ],
+    "stage_permissions": [
+      {
+        "_old_id": 9,
+        "row": {
+          "stage_id": 1,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "stage_id": 2,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "stage_id": 3,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "stage_id": 4,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      }
+    ]
+  }
+}

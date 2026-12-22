@@ -1,0 +1,68 @@
+agent: pi-extraction-validation-candidate-v2
+schema_version: 1
+version: 1
+description: Isolated PI extraction and validation candidate for human review.
+trigger:
+  type: manual
+  feature: pi_extraction
+inputs:
+  file: DocumentRef
+  taxonomy: SectionTaxonomy
+  required_section_codes: list[str]
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      ocr: auto
+      max_pages: 200
+      filter_hidden_white_text: true
+      detect_tables: true
+      detect_ambiguities: true
+    input:
+      document: ${inputs.file}
+  - id: sections
+    type: pi_section_extract
+    tool_version: "2.0.0"
+    config:
+      granularity: sub
+      include_remaining: false
+    input:
+      document: ${extract.output.document}
+      layout: ${extract.output.layout}
+      taxonomy: ${inputs.taxonomy}
+  - id: validate
+    type: pi_result_validator
+    tool_version: "1.0.0"
+    input:
+      source: ${extract.output.document}
+      extraction: ${sections.output}
+      taxonomy: ${inputs.taxonomy}
+      required_section_codes: ${inputs.required_section_codes}
+      source_identity:
+        document_id: ${inputs.file.document_id}
+        revision: ${inputs.file.version_id}
+        sha256: ${inputs.file.sha256}
+      completeness:
+        total_pages: ${extract.output.total_pages}
+        extracted_pages: ${extract.output.extracted_pages}
+        truncated: ${extract.output.truncated}
+outputs:
+  pi_validation: ${validate.output}
+  document_id: ${sections.output.document_id}
+  taxonomy_id: ${sections.output.taxonomy_id}
+  taxonomy_version: ${sections.output.taxonomy_version}
+  sections: ${sections.output.sections}
+  unassigned_block_ids: ${sections.output.unassigned_block_ids}
+  warnings: ${sections.output.warnings}
+  source:
+    document: ${extract.output.document}
+    revision: ${inputs.file.version_id}
+    sha256: ${inputs.file.sha256}
+    total_pages: ${extract.output.total_pages}
+    extracted_pages: ${extract.output.extracted_pages}
+    truncated: ${extract.output.truncated}
+  review_policy:
+    taxonomy: ${inputs.taxonomy}
+    required_section_codes: ${inputs.required_section_codes}
+  overall_eligibility: pending

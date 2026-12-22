@@ -1,0 +1,50 @@
+name: Build
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - '**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  sonarqube:
+    name: SonarQube
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mlr_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install deps
+        # Locked, hash-verified, wheels-only (runtime + test tooling incl.
+        # pytest-asyncio, required by asyncio_mode=auto in pytest.ini).
+        # Regenerate: pip-compile --generate-hashes -o requirements-dev.lock requirements-dev.txt
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-dev.lock"
+      - name: Tests with coverage
+        # Generate coverage.xml ON the runner so its paths resolve for Sonar.
+        # A committed report carries machine-specific absolute paths -> 0%.
+        # TEST_DATABASE_URL un-skips the Postgres store/audit tests so their
+        # code (pg_job_store, PostgresAuditStore) is covered.
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/mlr_test
+        run: python -m pytest --ignore=tests/test_extraction.py --cov=mlr_backend --cov-report=xml:mlr_backend/coverage.xml
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v8.1.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

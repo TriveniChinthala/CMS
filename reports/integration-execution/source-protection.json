@@ -1,0 +1,57 @@
+{
+  "original": {
+    "root": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS - ORIGINAL",
+    "checked": 3750,
+    "mismatches": [],
+    "scope": "Recorded source-only baseline; excludes runtime/dependencies/secrets/generated outputs"
+  },
+  "foundation": {
+    "root": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local",
+    "checked": 247,
+    "mismatches": [],
+    "scope": "Recorded source-only baseline; excludes runtime/dependencies/secrets/generated outputs"
+  },
+  "historical_owner_snapshot": {
+    "root": "C:\\Users\\Chinthala Triveni\\Documents\\ChatGPT\\CMS-AGENTS\\inspection-evidence\\agent-studio\\src",
+    "checked": 167,
+    "mismatches": [],
+    "scope": "Recorded source-only baseline; excludes runtime/dependencies/secrets/generated outputs"
+  },
+  "existing_archives": [
+    {
+      "path": "C07_ADAPTER_HANDOFF.zip",
+      "sha256": "88f31916f889e537bd827e0c94d44623f392fdd52e4a3e87e54125eb077e8684",
+      "unchanged": true
+    },
+    {
+      "path": "CMS_AGENT_CMS_INTEGRATION_HANDOFF.zip",
+      "sha256": "6aa13e0d636225e2be0d3bb90b9a1ec36fd18f0a14336dce777b489485581a13",
+      "unchanged": true
+    },
+    {
+      "path": "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+      "sha256": "b3424cd1838814fa470df977676e17663f7eb7fdb82373e8d25ca27dafbb41da",
+      "unchanged": true
+    },
+    {
+      "path": "CMS_AGENT_TRIVENI_REMAINING_WORK_HANDOFF.zip",
+      "sha256": "f30bf7a215dcec23eca61c85d5019dde59e7621a146d0ce118921c6ef12d2d7c",
+      "unchanged": true
+    },
+    {
+      "path": "screenshots/promovault-training-screenshots.zip",
+      "sha256": "b935c33fa557eadaaa9eeabb423c1bc3e6e17cbf4529ecd9b060c69b759a05f6",
+      "unchanged": true
+    },
+    {
+      "path": "screenshots/dam-qa/tools/FFmpeg_9.1_X64_portable_en-US.zip",
+      "sha256": "f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48",
+      "unchanged": true
+    }
+  ],
+  "notes": [
+    "No writes to protected CMS Enhancement; no complete hash baseline is claimed for it.",
+    "No current-owner-workspace comparison is claimed; six current owner files remain unavailable.",
+    "No Git,live AWS/Claude,production database or persistent privileged installation executed."
+  ]
+}

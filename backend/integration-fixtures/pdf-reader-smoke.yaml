@@ -1,0 +1,21 @@
+agent: pdf-reader-smoke
+schema_version: 1
+version: 1
+description: Limited PDF Reader transport fixture; not full rich Reader acceptance.
+trigger:
+  type: manual
+  feature: pdf_reader_smoke
+inputs:
+  file: DocumentRef
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      ocr: auto
+      detect_tables: true
+    input:
+      document: ${inputs.file}
+outputs:
+  document: ${extract.output.document}
+  layout: ${extract.output.layout}

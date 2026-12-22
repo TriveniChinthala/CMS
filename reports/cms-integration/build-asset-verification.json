@@ -1,0 +1,10 @@
+{
+  "matched_runtime_assets": [
+    "agent-spec.schema.json",
+    "tool_registry_seed.json",
+    "200_agent_schema.sql",
+    "201_agent_worker_permissions_and_pgtrgm.sql",
+    "202_agent_integrity_hardening.sql"
+  ],
+  "new_backend_guards_and_panel_expiry_bundled": true
+}

@@ -1,0 +1,17 @@
+{
+  "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip": {
+    "bytes": 2992243,
+    "sha256": "b3424cd1838814fa470df977676e17663f7eb7fdb82373e8d25ca27dafbb41da",
+    "files": 403
+  },
+  "CMS_AGENT_CMS_INTEGRATION_HANDOFF.zip": {
+    "bytes": 404143,
+    "sha256": "6aa13e0d636225e2be0d3bb90b9a1ec36fd18f0a14336dce777b489485581a13",
+    "files": 68
+  },
+  "CMS_AGENT_BLOCKER_RESOLUTION_HANDOFF.zip": {
+    "bytes": 334542,
+    "sha256": "93b41b539199fa663ac3ffd0e3d1b7456bb296ea4e9b234ce51b676281187314",
+    "files": 60
+  }
+}

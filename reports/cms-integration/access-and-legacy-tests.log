@@ -1,0 +1,59 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:29144) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[16:14:34.428] INFO (29144): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+▶ Triveni capabilities and task-scoped review
+  ✔ projects explicit custom-role capabilities, without role-name inference (183.2753ms)
+  ✔ reflects grant revocation and new explicit run/manage grants (99.1183ms)
+  ✔ preserves tenant-admin shortcut and blocks view-only/external designers (43.6136ms)
+  ✔ allows approve-only review without exposing general job or worker secrets (377.5718ms)
+  ✔ rejects wrong task eligibility including conjunctive role and user restrictions (90.8193ms)
+  ✔ isolates other-tenant and unrelated tasks and enforces authentication (57.6666ms)
+  ✔ rejects changed task and job state and expiry without writes (166.359ms)
+  ✔ rejects disabled source access and secondary document access (93.7054ms)
+  ✔ revokes disabled and password-revoked sessions for capabilities and review (10.2955ms)
+✔ Triveni capabilities and task-scoped review (8554.624ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:26880) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ POST /api/documents/:id/harvest-claims/accept validates scope ids (CMS-278)
+  ✔ refuses another tenant's indication (149.098ms)
+  ✔ refuses an indication of a different molecule (34.7315ms)
+  ✔ refuses another tenant's brand and molecule (115.4885ms)
+  ✔ batch create applies the same scope check per item (94.8609ms)
+  ✔ refuses a PI section of a different brand (D278-2) (212.0775ms)
+  ✔ still accepts a legitimate proposal, defaulting scope to the document (106.9751ms)
+✔ POST /api/documents/:id/harvest-claims/accept validates scope ids (CMS-278) (7248.3838ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:26248) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ POST /api/documents/:id/harvest-claims/create-batch
+  ✔ refuses a user without the Claims Library write role (115.2124ms)
+  ✔ requires confirm_count to equal the number of claims, and creates nothing otherwise (147.8517ms)
+  ✔ rejects an empty batch and an unknown document (31.1209ms)
+  ✔ creates drafts with per-item results, submits what clears the gates, and audits each claim (513.1631ms)
+✔ POST /api/documents/:id/harvest-claims/create-batch (7891.3233ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:26632) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ PI sections from PDF (routes)
+  ✔ refuses a view-only user on both routes (185.4575ms)
+  ✔ propose: 404 for an unknown PI, 409 when no PDF is attached (106.6038ms)
+Warning: Cannot polyfill `Path2D`, rendering may be broken.
+  ✔ propose: reads the attached PDF, flags names that already exist, and writes nothing (1360.6935ms)
+  ✔ import: requires confirm_count to match, validates input, and creates nothing when refused (250.5085ms)
+  ✔ import: appends new sections, skips duplicates, and never touches an existing section (255.9493ms)
+  ✔ import: concurrent imports of the same name never 500 and leave exactly one row (672.7977ms)
+  ✔ import: an all-skipped request returns 200 and changes nothing (18.8367ms)
+✔ PI sections from PDF (routes) (10516.0157ms)
+ℹ tests 26
+ℹ suites 4
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55644.6392

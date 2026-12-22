@@ -1,0 +1,6903 @@
+[
+  {
+    "name": "chunker",
+    "version": "1.0.0",
+    "description": "Split normalized documents or PI sections into overlapping tiktoken chunks",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Accepts NormalizedDocument, Sections, or explicit Blocks.",
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedDocument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sections"
+        },
+        "blocks": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocks"
+        }
+      },
+      "title": "ChunkerInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "ChunkSegment": {
+          "additionalProperties": false,
+          "description": "Provenance record for a piece of source text inside a chunk.",
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "block_type": {
+              "$ref": "#/$defs/BlockType",
+              "default": "paragraph"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "char_start": {
+              "minimum": 0,
+              "title": "Char Start",
+              "type": "integer"
+            },
+            "char_end": {
+              "minimum": 0,
+              "title": "Char End",
+              "type": "integer"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "page_number",
+            "text",
+            "char_start",
+            "char_end"
+          ],
+          "title": "ChunkSegment",
+          "type": "object"
+        },
+        "TextChunk": {
+          "additionalProperties": false,
+          "description": "One token-bounded chunk with preserved source provenance.",
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "token_count": {
+              "minimum": 1,
+              "title": "Token Count",
+              "type": "integer"
+            },
+            "token_count_is_estimate": {
+              "default": true,
+              "title": "Token Count Is Estimate",
+              "type": "boolean"
+            },
+            "pages": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "section_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Section Ids",
+              "type": "array"
+            },
+            "section_titles": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Section Titles",
+              "type": "array"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/$defs/ChunkSegment"
+              },
+              "title": "Segments",
+              "type": "array"
+            }
+          },
+          "required": [
+            "chunk_index",
+            "text",
+            "token_count",
+            "pages",
+            "source_block_ids",
+            "segments"
+          ],
+          "title": "TextChunk",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Chunking output with full provenance and coverage metadata.",
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "chunks": {
+          "items": {
+            "$ref": "#/$defs/TextChunk"
+          },
+          "title": "Chunks",
+          "type": "array"
+        },
+        "total_chunks": {
+          "minimum": 0,
+          "title": "Total Chunks",
+          "type": "integer"
+        },
+        "total_tokens_estimated": {
+          "minimum": 0,
+          "title": "Total Tokens Estimated",
+          "type": "integer"
+        },
+        "source_blocks_count": {
+          "minimum": 0,
+          "title": "Source Blocks Count",
+          "type": "integer"
+        },
+        "covered_block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covered Block Ids",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "chunks",
+        "total_chunks",
+        "total_tokens_estimated",
+        "source_blocks_count"
+      ],
+      "title": "ChunkerOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Token-based chunking configuration.",
+      "properties": {
+        "max_tokens": {
+          "default": 800,
+          "maximum": 32000,
+          "minimum": 16,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "overlap_tokens": {
+          "default": 100,
+          "minimum": 0,
+          "title": "Overlap Tokens",
+          "type": "integer"
+        },
+        "encoding_name": {
+          "default": "cl100k_base",
+          "minLength": 1,
+          "title": "Encoding Name",
+          "type": "string"
+        },
+        "include_headers_footers": {
+          "default": false,
+          "title": "Include Headers Footers",
+          "type": "boolean"
+        }
+      },
+      "title": "ChunkerConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "5ec1f8dc442879d9484fb0ac24f0bd4154c333f8bd0ebd3a9ac61a09d0927ced"
+  },
+  {
+    "name": "claim_finder",
+    "version": "1.0.0",
+    "description": "Extract candidate claims from chunks or normalized documents using an LLM adapter",
+    "uses_llm": true,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "ChunkSegment": {
+          "additionalProperties": false,
+          "description": "Provenance record for a piece of source text inside a chunk.",
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "block_type": {
+              "$ref": "#/$defs/BlockType",
+              "default": "paragraph"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "char_start": {
+              "minimum": 0,
+              "title": "Char Start",
+              "type": "integer"
+            },
+            "char_end": {
+              "minimum": 0,
+              "title": "Char End",
+              "type": "integer"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "page_number",
+            "text",
+            "char_start",
+            "char_end"
+          ],
+          "title": "ChunkSegment",
+          "type": "object"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        },
+        "TextChunk": {
+          "additionalProperties": false,
+          "description": "One token-bounded chunk with preserved source provenance.",
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "token_count": {
+              "minimum": 1,
+              "title": "Token Count",
+              "type": "integer"
+            },
+            "token_count_is_estimate": {
+              "default": true,
+              "title": "Token Count Is Estimate",
+              "type": "boolean"
+            },
+            "pages": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "section_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Section Ids",
+              "type": "array"
+            },
+            "section_titles": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Section Titles",
+              "type": "array"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/$defs/ChunkSegment"
+              },
+              "title": "Segments",
+              "type": "array"
+            }
+          },
+          "required": [
+            "chunk_index",
+            "text",
+            "token_count",
+            "pages",
+            "source_block_ids",
+            "segments"
+          ],
+          "title": "TextChunk",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Accepts pre-chunked content from `chunker`, a `NormalizedDocument`, or `Section` list.",
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "chunks": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TextChunk"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunks"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedDocument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sections"
+        }
+      },
+      "title": "ClaimFinderInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ClaimCandidate": {
+          "additionalProperties": false,
+          "description": "Extracted claim candidate awaiting verification by `source_verifier`.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "$ref": "#/$defs/CmsClaimType"
+            },
+            "claim_category": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CmsClaimCategory"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "source_kind": {
+              "default": "verbatim",
+              "enum": [
+                "verbatim",
+                "contextual_prose",
+                "table_reconstruction"
+              ],
+              "title": "Source Kind",
+              "type": "string"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "source_context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Context"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "disposition": {
+              "default": "propose",
+              "enum": [
+                "propose",
+                "excluded",
+                "eligibility_review",
+                "classification_review",
+                "evidence_review"
+              ],
+              "title": "Disposition",
+              "type": "string"
+            },
+            "eligibility_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Eligibility Reason"
+            },
+            "requires_source_verification": {
+              "default": true,
+              "title": "Requires Source Verification",
+              "type": "boolean"
+            },
+            "provenance_occurrences": {
+              "items": {
+                "$ref": "#/$defs/ClaimProvenanceOccurrence"
+              },
+              "title": "Provenance Occurrences",
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text",
+            "claim_type",
+            "source_quote"
+          ],
+          "title": "ClaimCandidate",
+          "type": "object"
+        },
+        "ClaimProvenanceOccurrence": {
+          "additionalProperties": false,
+          "description": "Individual occurrence of a claim candidate (preserves provenance across repeated occurrences).",
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "source_context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Context"
+            }
+          },
+          "required": [
+            "chunk_index",
+            "source_quote"
+          ],
+          "title": "ClaimProvenanceOccurrence",
+          "type": "object"
+        },
+        "CmsClaimCategory": {
+          "description": "Verified Claim categories from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "dosage",
+            "administration",
+            "indication",
+            "contraindication",
+            "treatment_duration",
+            "patient_population",
+            "age_restriction",
+            "clinical_study",
+            "comparative",
+            "product_characteristic",
+            "storage_handling",
+            "economic"
+          ],
+          "title": "CmsClaimCategory",
+          "type": "string"
+        },
+        "CmsClaimType": {
+          "description": "Verified Claims Library types from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "mechanism",
+            "patient_population",
+            "comparative",
+            "economic"
+          ],
+          "title": "CmsClaimType",
+          "type": "string"
+        },
+        "RejectedClaimDiagnostic": {
+          "additionalProperties": false,
+          "description": "Explicit diagnostic for malformed, untyped, or missing-provenance model candidates.",
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "candidate_index": {
+              "minimum": 1,
+              "title": "Candidate Index",
+              "type": "integer"
+            },
+            "raw_claim_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Raw Claim Text"
+            },
+            "raw_claim_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Raw Claim Type"
+            },
+            "reason_code": {
+              "title": "Reason Code",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chunk_index",
+            "candidate_index",
+            "reason_code",
+            "reason"
+          ],
+          "title": "RejectedClaimDiagnostic",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Output of `claim_finder`.",
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimCandidate"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "rejected_candidates": {
+          "items": {
+            "$ref": "#/$defs/RejectedClaimDiagnostic"
+          },
+          "title": "Rejected Candidates",
+          "type": "array"
+        },
+        "chunks_processed": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Chunks Processed",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "ClaimFinderOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `claim_finder`.",
+      "properties": {
+        "model_alias": {
+          "default": "default-large",
+          "minLength": 1,
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 4096,
+          "maximum": 16384,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "max_chunk_tokens": {
+          "default": 1500,
+          "maximum": 32000,
+          "minimum": 64,
+          "title": "Max Chunk Tokens",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "retry_backoff_seconds": {
+          "default": 0.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Retry Backoff Seconds",
+          "type": "number"
+        }
+      },
+      "title": "ClaimFinderConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "886f4a46405643a2386f51e4569967a25c9b9ae6d4a3c9be77a1b8261295c9cd"
+  },
+  {
+    "name": "coverage_validator",
+    "version": "1.0.0",
+    "description": "Verify expected pages, chunks, truncation, and required sections were processed",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "ChunkStatusInput": {
+          "additionalProperties": false,
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "status": {
+              "default": "complete",
+              "enum": [
+                "complete",
+                "retried_split",
+                "recovered_partial",
+                "failed",
+                "skipped"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chunk_index"
+          ],
+          "title": "ChunkStatusInput",
+          "type": "object"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        },
+        "SectionExtractionResult": {
+          "additionalProperties": false,
+          "description": "Actual ordered SectionExtractionResult contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "taxonomy_id": {
+              "title": "Taxonomy Id",
+              "type": "string"
+            },
+            "taxonomy_version": {
+              "title": "Taxonomy Version",
+              "type": "string"
+            },
+            "sections": {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "title": "Sections",
+              "type": "array"
+            },
+            "unassigned_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Unassigned Block Ids",
+              "type": "array"
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "taxonomy_id",
+            "taxonomy_version",
+            "sections"
+          ],
+          "title": "SectionExtractionResult",
+          "type": "object"
+        },
+        "SectionTaxonomy": {
+          "additionalProperties": false,
+          "properties": {
+            "taxonomy_id": {
+              "title": "Taxonomy Id",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            },
+            "entries": {
+              "items": {
+                "$ref": "#/$defs/TaxonomyEntry"
+              },
+              "title": "Entries",
+              "type": "array"
+            }
+          },
+          "required": [
+            "taxonomy_id",
+            "version",
+            "entries"
+          ],
+          "title": "SectionTaxonomy",
+          "type": "object"
+        },
+        "TaxonomyEntry": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "aliases": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Aliases",
+              "type": "array"
+            },
+            "parent_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Parent Code"
+            }
+          },
+          "required": [
+            "code",
+            "title"
+          ],
+          "title": "TaxonomyEntry",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Document metadata + processed pages/sections/chunk evidence.",
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "page_count": {
+          "minimum": 0,
+          "title": "Page Count",
+          "type": "integer"
+        },
+        "expected_pages": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Pages"
+        },
+        "processed_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Processed Pages",
+          "type": "array"
+        },
+        "zero_claim_pages": {
+          "description": "Pages confirmed processed successfully even though zero claims were found.",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Zero Claim Pages",
+          "type": "array"
+        },
+        "chunks": {
+          "items": {
+            "$ref": "#/$defs/ChunkStatusInput"
+          },
+          "title": "Chunks",
+          "type": "array"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "omitted_chars": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Omitted Chars",
+          "type": "integer"
+        },
+        "extraction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionExtractionResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sections"
+        },
+        "taxonomy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionTaxonomy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_section_codes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Section Codes"
+        }
+      },
+      "required": [
+        "page_count"
+      ],
+      "title": "CoverageValidatorInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CoverageIssue": {
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Ref"
+            }
+          },
+          "required": [
+            "severity",
+            "code",
+            "message"
+          ],
+          "title": "CoverageIssue",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Coverage report exposing `complete`, `missing_sections`, and `unprocessed_pages`.",
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "expected_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Expected Pages",
+          "type": "array"
+        },
+        "processed_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Processed Pages",
+          "type": "array"
+        },
+        "unprocessed_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Unprocessed Pages",
+          "type": "array"
+        },
+        "out_of_range_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Out Of Range Pages",
+          "type": "array"
+        },
+        "duplicate_page_refs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Duplicate Page Refs",
+          "type": "array"
+        },
+        "covered_sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covered Sections",
+          "type": "array"
+        },
+        "missing_sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Sections",
+          "type": "array"
+        },
+        "review_sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Sections",
+          "type": "array"
+        },
+        "failed_chunks": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Failed Chunks",
+          "type": "array"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "page_coverage_ratio": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Page Coverage Ratio",
+          "type": "number"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/CoverageIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "complete"
+      ],
+      "title": "CoverageValidatorOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `coverage_validator`.",
+      "properties": {
+        "required_sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Sections",
+          "type": "array"
+        },
+        "fail_on_truncation": {
+          "default": true,
+          "title": "Fail On Truncation",
+          "type": "boolean"
+        },
+        "fail_on_failed_chunks": {
+          "default": true,
+          "title": "Fail On Failed Chunks",
+          "type": "boolean"
+        },
+        "require_all_pages_processed": {
+          "default": true,
+          "title": "Require All Pages Processed",
+          "type": "boolean"
+        }
+      },
+      "title": "CoverageValidatorConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "7576cdfe164f8b89f83179e41470c0d402a9fad6f62de83f8b04eeface0eb1b4"
+  },
+  {
+    "name": "duplicate_check",
+    "version": "1.0.0",
+    "description": "Check candidate claims for exact, normalized, semantic, and in-run duplicates",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "CandidateClaimForDuplicate": {
+          "additionalProperties": false,
+          "description": "Candidate claim passed into `duplicate_check`.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "default": "other",
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "brand_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Brand Id"
+            },
+            "molecule_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Molecule Id"
+            },
+            "product_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Product Name"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "source_quote": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Quote"
+            },
+            "source_context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Context"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text"
+          ],
+          "title": "CandidateClaimForDuplicate",
+          "type": "object"
+        },
+        "ExistingClaimRecord": {
+          "additionalProperties": false,
+          "description": "Read-only existing claim row returned by a ScopedClaimsProvider.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Id"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "approval_status": {
+              "default": "approved",
+              "title": "Approval Status",
+              "type": "string"
+            },
+            "tenant_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Tenant Id"
+            },
+            "brand_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Brand Id"
+            },
+            "molecule_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Molecule Id"
+            },
+            "product_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Product Name"
+            },
+            "similarity_score": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Similarity Score"
+            }
+          },
+          "required": [
+            "id",
+            "claim_text",
+            "claim_type"
+          ],
+          "title": "ExistingClaimRecord",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Candidate claims plus optional injected existing claims (or use ScopedClaimsProvider).",
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/CandidateClaimForDuplicate"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "existing_claims": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ExistingClaimRecord"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Claims"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "molecule_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Molecule Id"
+        }
+      },
+      "required": [
+        "claims"
+      ],
+      "title": "DuplicateCheckInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ConflictWarning": {
+          "additionalProperties": false,
+          "description": "Material contradiction detected during duplicate/conflict guard pass.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "conflicting_claim_id": {
+              "title": "Conflicting Claim Id",
+              "type": "string"
+            },
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_id",
+            "conflicting_claim_id",
+            "category",
+            "reason"
+          ],
+          "title": "ConflictWarning",
+          "type": "object"
+        },
+        "DuplicateResultItem": {
+          "additionalProperties": false,
+          "description": "Duplicate analysis result for one candidate claim.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "status": {
+              "default": "none",
+              "enum": [
+                "none",
+                "library_duplicate",
+                "in_run_duplicate"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "match_kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "exact",
+                    "normalized",
+                    "semantic_equivalent"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Match Kind"
+            },
+            "existing_claim_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Existing Claim Id"
+            },
+            "existing_claim_status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Existing Claim Status"
+            },
+            "matching_claim_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Matching Claim Ids",
+              "type": "array"
+            },
+            "matching_claim_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Matching Claim Text"
+            },
+            "similarity_score": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Similarity Score"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reason"
+            }
+          },
+          "required": [
+            "claim_id"
+          ],
+          "title": "DuplicateResultItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Output of `duplicate_check`.",
+      "properties": {
+        "results": {
+          "items": {
+            "$ref": "#/$defs/DuplicateResultItem"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "duplicate_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Duplicate Count",
+          "type": "integer"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/ConflictWarning"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "similarity_backend": {
+          "default": "in_memory_cms_guards",
+          "title": "Similarity Backend",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "DuplicateCheckOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `duplicate_check`.",
+      "properties": {
+        "jaccard_threshold": {
+          "default": 0.75,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Jaccard Threshold",
+          "type": "number"
+        },
+        "min_cover_threshold": {
+          "default": 0.84,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Min Cover Threshold",
+          "type": "number"
+        },
+        "detect_conflicts": {
+          "default": true,
+          "title": "Detect Conflicts",
+          "type": "boolean"
+        },
+        "require_same_claim_type": {
+          "default": true,
+          "title": "Require Same Claim Type",
+          "type": "boolean"
+        }
+      },
+      "title": "DuplicateCheckConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "975e5f1b93abd05fee8aa896a05f3905d7dcb211d60e79eb1325bfcef738ec86"
+  },
+  {
+    "name": "evidence_evaluator",
+    "version": "1.0.0",
+    "description": "Evaluate claim support against approved PI sections with verbatim grounding",
+    "uses_llm": true,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "ApprovedPiSectionRecord": {
+          "additionalProperties": false,
+          "description": "Read-only approved PI section returned by a ScopedEvidenceProvider.",
+          "properties": {
+            "pi_section_id": {
+              "title": "Pi Section Id",
+              "type": "integer"
+            },
+            "pi_document_id": {
+              "title": "Pi Document Id",
+              "type": "integer"
+            },
+            "section_name": {
+              "title": "Section Name",
+              "type": "string"
+            },
+            "section_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Code"
+            },
+            "pi_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Pi Version"
+            },
+            "pi_country_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Pi Country Code"
+            },
+            "market_verified": {
+              "default": false,
+              "title": "Market Verified",
+              "type": "boolean"
+            },
+            "has_content": {
+              "default": true,
+              "title": "Has Content",
+              "type": "boolean"
+            },
+            "content": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Content"
+            }
+          },
+          "required": [
+            "pi_section_id",
+            "pi_document_id",
+            "section_name"
+          ],
+          "title": "ApprovedPiSectionRecord",
+          "type": "object"
+        },
+        "ClaimForEvidence": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "default": "other",
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "source_quote": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Quote"
+            },
+            "product_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Product Name"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text"
+          ],
+          "title": "ClaimForEvidence",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Input claims plus explicit approved PI sections (or product_id for ScopedEvidenceProvider).",
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimForEvidence"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "pi_document_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pi Document Id"
+        },
+        "pi_sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ApprovedPiSectionRecord"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pi Sections"
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sections"
+        },
+        "known_product_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Product Names",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims"
+      ],
+      "title": "EvidenceEvaluatorInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "EvaluatedClaimEvidence": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "support_status": {
+              "$ref": "#/$defs/SupportStatus"
+            },
+            "grade": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "insufficient"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Grade"
+            },
+            "grade_status": {
+              "default": "unresolved",
+              "enum": [
+                "unresolved",
+                "policy_applied"
+              ],
+              "title": "Grade Status",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/GroundedEvidenceItem"
+              },
+              "title": "Evidence",
+              "type": "array"
+            },
+            "qualifier_notes": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Qualifier Notes",
+              "type": "array"
+            },
+            "limitations": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Limitations",
+              "type": "array"
+            },
+            "review_required": {
+              "default": true,
+              "title": "Review Required",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "claim_id",
+            "support_status"
+          ],
+          "title": "EvaluatedClaimEvidence",
+          "type": "object"
+        },
+        "GroundedEvidenceItem": {
+          "additionalProperties": false,
+          "properties": {
+            "pi_section_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Pi Section Id"
+            },
+            "pi_document_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Pi Document Id"
+            },
+            "pi_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Pi Version"
+            },
+            "section_name": {
+              "title": "Section Name",
+              "type": "string"
+            },
+            "quote": {
+              "title": "Quote",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "pi_section_id",
+            "section_name",
+            "quote"
+          ],
+          "title": "GroundedEvidenceItem",
+          "type": "object"
+        },
+        "SupportStatus": {
+          "description": "Verified support classifications from agent-studio/contracts/evidence.py.",
+          "enum": [
+            "supported",
+            "partially_supported",
+            "unsupported",
+            "conflicting",
+            "insufficient_evidence"
+          ],
+          "title": "SupportStatus",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "items": {
+            "$ref": "#/$defs/EvaluatedClaimEvidence"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "pi_document_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pi Document Id"
+        },
+        "pi_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pi Version"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "EvidenceEvaluatorOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `evidence_evaluator`.",
+      "properties": {
+        "model_alias": {
+          "default": "default-large",
+          "minLength": 1,
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 2048,
+          "maximum": 16384,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "max_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "retry_backoff_seconds": {
+          "default": 0.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Retry Backoff Seconds",
+          "type": "number"
+        },
+        "require_verified_pi_version": {
+          "default": true,
+          "title": "Require Verified Pi Version",
+          "type": "boolean"
+        },
+        "grading_policy": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "insufficient"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional explicit SME-approved mapping from SupportStatus to A/B/C/insufficient. If None, grades remain unresolved.",
+          "title": "Grading Policy"
+        }
+      },
+      "title": "EvidenceEvaluatorConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "5949c1bf14704ba1901d6a268f2337ee4421be1d9705b4176818c01338a2d1c9"
+  },
+  {
+    "name": "llm_task",
+    "version": "1.0.0",
+    "description": "Call an injected LLM adapter with prompt framing and JSON Schema validation",
+    "uses_llm": true,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "additionalProperties": false,
+      "description": "Input payload for `llm_task`. `data` is always framed as untrusted data.",
+      "properties": {
+        "data": {
+          "title": "Data"
+        },
+        "variables": {
+          "additionalProperties": true,
+          "title": "Variables",
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "title": "LlmTaskInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "description": "Validated structured output and token telemetry from `llm_task`.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "parsed": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parsed"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "model_alias": {
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "attempts": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "model_alias"
+      ],
+      "title": "LlmTaskOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `llm_task`.",
+      "properties": {
+        "model_alias": {
+          "default": "default-large",
+          "minLength": 1,
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "prompt_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Ref"
+        },
+        "system_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System Prompt"
+        },
+        "prompt_registry": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Registry",
+          "type": "object"
+        },
+        "output_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Schema"
+        },
+        "max_tokens": {
+          "default": 2000,
+          "maximum": 16384,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "max_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "retry_on_invalid_json": {
+          "default": true,
+          "title": "Retry On Invalid Json",
+          "type": "boolean"
+        },
+        "retry_backoff_seconds": {
+          "default": 0.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Retry Backoff Seconds",
+          "type": "number"
+        }
+      },
+      "title": "LlmTaskConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "68a2d82904600aebfb42f3483293021d7fd7b40fe4e1b514235fca5e3d9ff337"
+  },
+  {
+    "name": "output_formatter",
+    "version": "1.0.0",
+    "description": "Format review-ready CMS CreateClaimDraftInput payloads with explicit eligibility gating",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "ClaimDraftSourceInput": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 1,
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Name"
+            },
+            "claim_text": {
+              "minLength": 1,
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "$ref": "#/$defs/CmsClaimType"
+            },
+            "brand_id": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Brand Id"
+            },
+            "molecule_id": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Molecule Id"
+            },
+            "indication_id": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Indication Id"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "source_quote": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Quote"
+            },
+            "source_kind": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Kind"
+            },
+            "verification_status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Verification Status"
+            },
+            "pi_links": {
+              "items": {
+                "$ref": "#/$defs/ClaimPiLinkPayload"
+              },
+              "title": "Pi Links",
+              "type": "array"
+            },
+            "paired_claim_ids": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Paired Claim Ids",
+              "type": "array"
+            },
+            "text_variations": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 9,
+              "title": "Text Variations",
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text",
+            "claim_type"
+          ],
+          "title": "ClaimDraftSourceInput",
+          "type": "object"
+        },
+        "ClaimPiLinkPayload": {
+          "additionalProperties": false,
+          "description": "Exact CMS `ClaimPiLinkInput` shape (`claimLibrary.ts`).",
+          "properties": {
+            "pi_section_id": {
+              "exclusiveMinimum": 0,
+              "title": "Pi Section Id",
+              "type": "integer"
+            },
+            "page_reference": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Reference"
+            }
+          },
+          "required": [
+            "pi_section_id"
+          ],
+          "title": "ClaimPiLinkPayload",
+          "type": "object"
+        },
+        "CmsClaimType": {
+          "description": "Verified Claims Library types from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "mechanism",
+            "patient_population",
+            "comparative",
+            "economic"
+          ],
+          "title": "CmsClaimType",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "brand_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brand Id"
+        },
+        "molecule_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Molecule Id"
+        },
+        "indication_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Indication Id"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimDraftSourceInput"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "flagged_claims": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Flagged Claims",
+          "type": "array"
+        },
+        "evidence_results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Evidence Results",
+          "type": "array"
+        },
+        "duplicate_results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Duplicate Results",
+          "type": "array"
+        },
+        "duplicate_conflicts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Duplicate Conflicts",
+          "type": "array"
+        },
+        "coverage_result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Result"
+        },
+        "safety_result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Result"
+        },
+        "approval_result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Result"
+        }
+      },
+      "title": "OutputFormatterInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ClaimPiLinkPayload": {
+          "additionalProperties": false,
+          "description": "Exact CMS `ClaimPiLinkInput` shape (`claimLibrary.ts`).",
+          "properties": {
+            "pi_section_id": {
+              "exclusiveMinimum": 0,
+              "title": "Pi Section Id",
+              "type": "integer"
+            },
+            "page_reference": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Reference"
+            }
+          },
+          "required": [
+            "pi_section_id"
+          ],
+          "title": "ClaimPiLinkPayload",
+          "type": "object"
+        },
+        "CmsClaimType": {
+          "description": "Verified Claims Library types from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "mechanism",
+            "patient_population",
+            "comparative",
+            "economic"
+          ],
+          "title": "CmsClaimType",
+          "type": "string"
+        },
+        "CreateClaimDraftPayload": {
+          "additionalProperties": false,
+          "description": "Exact CMS `CreateClaimDraftInput` shape (`claimLibrary.ts` lines 250-260).",
+          "properties": {
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Name"
+            },
+            "claimText": {
+              "minLength": 1,
+              "title": "Claimtext",
+              "type": "string"
+            },
+            "claimType": {
+              "$ref": "#/$defs/CmsClaimType"
+            },
+            "brandId": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Brandid"
+            },
+            "moleculeId": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Moleculeid"
+            },
+            "indicationId": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Indicationid"
+            },
+            "piLinks": {
+              "items": {
+                "$ref": "#/$defs/ClaimPiLinkPayload"
+              },
+              "title": "Pilinks",
+              "type": "array"
+            },
+            "pairedClaimIds": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Pairedclaimids",
+              "type": "array"
+            },
+            "textVariations": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 9,
+              "title": "Textvariations",
+              "type": "array"
+            }
+          },
+          "required": [
+            "claimText",
+            "claimType"
+          ],
+          "title": "CreateClaimDraftPayload",
+          "type": "object"
+        },
+        "FormattedClaimDraft": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "draft": {
+              "$ref": "#/$defs/CreateClaimDraftPayload"
+            },
+            "import_eligibility": {
+              "enum": [
+                "eligible",
+                "pending",
+                "blocked"
+              ],
+              "title": "Import Eligibility",
+              "type": "string"
+            },
+            "blocking_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Blocking Reasons",
+              "type": "array"
+            },
+            "pending_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Pending Reasons",
+              "type": "array"
+            },
+            "source_provenance": {
+              "additionalProperties": true,
+              "title": "Source Provenance",
+              "type": "object"
+            },
+            "evidence_assessment": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Evidence Assessment"
+            },
+            "duplicate_info": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Duplicate Info"
+            },
+            "verification_flags": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Verification Flags",
+              "type": "array"
+            },
+            "coverage_status": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Coverage Status"
+            },
+            "safety_flags": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Safety Flags",
+              "type": "array"
+            },
+            "approval_decision": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Approval Decision"
+            }
+          },
+          "required": [
+            "claim_id",
+            "draft",
+            "import_eligibility"
+          ],
+          "title": "FormattedClaimDraft",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "status": {
+          "const": "draft_payload_only",
+          "default": "draft_payload_only",
+          "title": "Status",
+          "type": "string"
+        },
+        "import_executed": {
+          "const": false,
+          "default": false,
+          "title": "Import Executed",
+          "type": "boolean"
+        },
+        "overall_eligibility": {
+          "enum": [
+            "eligible",
+            "pending",
+            "blocked"
+          ],
+          "title": "Overall Eligibility",
+          "type": "string"
+        },
+        "eligible_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Eligible Count",
+          "type": "integer"
+        },
+        "pending_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pending Count",
+          "type": "integer"
+        },
+        "blocked_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Blocked Count",
+          "type": "integer"
+        },
+        "drafts": {
+          "items": {
+            "$ref": "#/$defs/FormattedClaimDraft"
+          },
+          "title": "Drafts",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "overall_eligibility"
+      ],
+      "title": "OutputFormatterOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "require_evidence": {
+          "default": true,
+          "title": "Require Evidence",
+          "type": "boolean"
+        },
+        "require_complete_coverage": {
+          "default": true,
+          "title": "Require Complete Coverage",
+          "type": "boolean"
+        },
+        "require_safe_content": {
+          "default": true,
+          "title": "Require Safe Content",
+          "type": "boolean"
+        },
+        "require_approval": {
+          "default": true,
+          "title": "Require Approval",
+          "type": "boolean"
+        },
+        "require_resolved_grade": {
+          "default": false,
+          "title": "Require Resolved Grade",
+          "type": "boolean"
+        },
+        "block_on_duplicates": {
+          "default": true,
+          "title": "Block On Duplicates",
+          "type": "boolean"
+        }
+      },
+      "title": "OutputFormatterConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "032b26f106e9a8ba1b09cc11ffd63046c55f08c8c02c4798f56cc510a358adc9"
+  },
+  {
+    "name": "pdf_extract",
+    "version": "2.0.0",
+    "description": "Extract normalized text blocks, tables, layout coordinates, and extraction warnings from a PDF",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "DocumentRef": {
+          "additionalProperties": false,
+          "description": "Pointer to a frozen source document. Never a URL or free file path.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "object_key": {
+              "title": "Object Key",
+              "type": "string"
+            },
+            "version_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Version Id"
+            },
+            "sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Sha256"
+            }
+          },
+          "required": [
+            "document_id",
+            "object_key"
+          ],
+          "title": "DocumentRef",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Accept either a storage-backed DocumentRef or inline base64 PDF bytes for offline testing.",
+      "properties": {
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pdf_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pdf Base64"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        }
+      },
+      "title": "PdfExtractInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        },
+        "PdfLayout": {
+          "additionalProperties": false,
+          "description": "Actual PdfLayout contract from agent-studio/tools/document/pdf_extraction/schemas.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "lines_by_block": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/$defs/PdfLayoutLine"
+                },
+                "type": "array"
+              },
+              "title": "Lines By Block",
+              "type": "object"
+            },
+            "columns_by_block": {
+              "additionalProperties": {
+                "enum": [
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              "title": "Columns By Block",
+              "type": "object"
+            }
+          },
+          "required": [
+            "document_id",
+            "lines_by_block"
+          ],
+          "title": "PdfLayout",
+          "type": "object"
+        },
+        "PdfLayoutLine": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "x": {
+              "title": "X",
+              "type": "number"
+            },
+            "y": {
+              "title": "Y",
+              "type": "number"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "title": "Height",
+              "type": "number"
+            },
+            "bold": {
+              "title": "Bold",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "height",
+            "bold"
+          ],
+          "title": "PdfLayoutLine",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Compatible with `PdfExtractLayoutOutput` (`document`, `layout`) plus extraction completeness metadata.",
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/NormalizedDocument"
+        },
+        "layout": {
+          "$ref": "#/$defs/PdfLayout"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "total_pages": {
+          "minimum": 0,
+          "title": "Total Pages",
+          "type": "integer"
+        },
+        "extracted_pages": {
+          "minimum": 0,
+          "title": "Extracted Pages",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document",
+        "layout",
+        "total_pages",
+        "extracted_pages"
+      ],
+      "title": "PdfExtractOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "max_pages": {
+          "default": 200,
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Max Pages",
+          "type": "integer"
+        },
+        "max_file_bytes": {
+          "default": 52428800,
+          "maximum": 262144000,
+          "minimum": 1024,
+          "title": "Max File Bytes",
+          "type": "integer"
+        },
+        "ocr": {
+          "default": "auto",
+          "enum": [
+            "off",
+            "auto"
+          ],
+          "title": "Ocr",
+          "type": "string"
+        },
+        "filter_hidden_white_text": {
+          "default": true,
+          "title": "Filter Hidden White Text",
+          "type": "boolean"
+        },
+        "detect_tables": {
+          "default": true,
+          "title": "Detect Tables",
+          "type": "boolean"
+        },
+        "detect_ambiguities": {
+          "default": true,
+          "title": "Detect Ambiguities",
+          "type": "boolean"
+        }
+      },
+      "title": "PdfExtractConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "aa0de7ac59ec90be5ae47fa4474ecbb21f159cf9af68257977cfed57f6ad597d"
+  },
+  {
+    "name": "pi_section_extract",
+    "version": "2.0.0",
+    "description": "Split an extracted PI document and layout into ordered, provenance-linked sections",
+    "uses_llm": false,
+    "timeout_seconds": 120.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractedDocument": {
+          "additionalProperties": false,
+          "description": "Actual ExtractedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "ExtractedDocument",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        },
+        "PdfLayout": {
+          "additionalProperties": false,
+          "description": "Actual PdfLayout contract from agent-studio/tools/document/pdf_extraction/schemas.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "lines_by_block": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/$defs/PdfLayoutLine"
+                },
+                "type": "array"
+              },
+              "title": "Lines By Block",
+              "type": "object"
+            },
+            "columns_by_block": {
+              "additionalProperties": {
+                "enum": [
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              "title": "Columns By Block",
+              "type": "object"
+            }
+          },
+          "required": [
+            "document_id",
+            "lines_by_block"
+          ],
+          "title": "PdfLayout",
+          "type": "object"
+        },
+        "PdfLayoutLine": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "x": {
+              "title": "X",
+              "type": "number"
+            },
+            "y": {
+              "title": "Y",
+              "type": "number"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "title": "Height",
+              "type": "number"
+            },
+            "bold": {
+              "title": "Bold",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "height",
+            "bold"
+          ],
+          "title": "PdfLayoutLine",
+          "type": "object"
+        },
+        "SectionTaxonomy": {
+          "additionalProperties": false,
+          "properties": {
+            "taxonomy_id": {
+              "title": "Taxonomy Id",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            },
+            "entries": {
+              "items": {
+                "$ref": "#/$defs/TaxonomyEntry"
+              },
+              "title": "Entries",
+              "type": "array"
+            }
+          },
+          "required": [
+            "taxonomy_id",
+            "version",
+            "entries"
+          ],
+          "title": "SectionTaxonomy",
+          "type": "object"
+        },
+        "TaxonomyEntry": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "aliases": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Aliases",
+              "type": "array"
+            },
+            "parent_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Parent Code"
+            }
+          },
+          "required": [
+            "code",
+            "title"
+          ],
+          "title": "TaxonomyEntry",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedDocument"
+            },
+            {
+              "$ref": "#/$defs/ExtractedDocument"
+            }
+          ],
+          "title": "Document"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PdfLayout"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "taxonomy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionTaxonomy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "title": "PiSectionExtractInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Actual ordered SectionExtractionResult contract from agent-studio/contracts/section.py.",
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "taxonomy_id": {
+          "title": "Taxonomy Id",
+          "type": "string"
+        },
+        "taxonomy_version": {
+          "title": "Taxonomy Version",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "unassigned_block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unassigned Block Ids",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/DocumentWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "taxonomy_id",
+        "taxonomy_version",
+        "sections"
+      ],
+      "title": "SectionExtractionResult",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "granularity": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "top",
+            "sub"
+          ],
+          "title": "Granularity",
+          "type": "string"
+        },
+        "include_remaining": {
+          "default": false,
+          "title": "Include Remaining",
+          "type": "boolean"
+        },
+        "taxonomy_id": {
+          "default": "us-pi-v1",
+          "title": "Taxonomy Id",
+          "type": "string"
+        },
+        "taxonomy_version": {
+          "default": "1.0.0",
+          "title": "Taxonomy Version",
+          "type": "string"
+        }
+      },
+      "title": "PiSectionExtractConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "4bd575e4a29bd9465050edd78be44ff9d6df8f763cc9e416121b567c92421183"
+  },
+  {
+    "name": "safety_check",
+    "version": "1.0.0",
+    "description": "Check structured text or documents for PII and configured sensitive identifiers",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        },
+        "SafetyInputItem": {
+          "additionalProperties": false,
+          "properties": {
+            "source_ref": {
+              "title": "Source Ref",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "block_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Block Id"
+            }
+          },
+          "required": [
+            "source_ref",
+            "text"
+          ],
+          "title": "SafetyInputItem",
+          "type": "object"
+        },
+        "Section": {
+          "additionalProperties": false,
+          "description": "Actual ordered Section contract from agent-studio/contracts/section.py.",
+          "properties": {
+            "section_id": {
+              "title": "Section Id",
+              "type": "string"
+            },
+            "taxonomy_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Taxonomy Code"
+            },
+            "section_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Number"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "title": "Content",
+              "type": "string"
+            },
+            "page_start": {
+              "minimum": 1,
+              "title": "Page Start",
+              "type": "integer"
+            },
+            "page_end": {
+              "minimum": 1,
+              "title": "Page End",
+              "type": "integer"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "review_required": {
+              "default": false,
+              "title": "Review Required",
+              "type": "boolean"
+            },
+            "review_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "section_id",
+            "title",
+            "content",
+            "page_start",
+            "page_end",
+            "source_block_ids"
+          ],
+          "title": "Section",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "texts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Texts"
+        },
+        "items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SafetyInputItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Items"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedDocument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Section"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sections"
+        }
+      },
+      "title": "SafetyCheckInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "SafetyFlag": {
+          "additionalProperties": false,
+          "properties": {
+            "rule_id": {
+              "title": "Rule Id",
+              "type": "string"
+            },
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "severity": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "source_ref": {
+              "title": "Source Ref",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "block_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Block Id"
+            },
+            "redacted_preview": {
+              "description": "Masked preview; never contains full sensitive value.",
+              "title": "Redacted Preview",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule_id",
+            "category",
+            "severity",
+            "source_ref",
+            "redacted_preview",
+            "reason"
+          ],
+          "title": "SafetyFlag",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "safe": {
+          "title": "Safe",
+          "type": "boolean"
+        },
+        "assessment": {
+          "enum": [
+            "safe",
+            "flagged",
+            "unsafe"
+          ],
+          "title": "Assessment",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "$ref": "#/$defs/SafetyFlag"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "items_checked": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Items Checked",
+          "type": "integer"
+        },
+        "llm_checked": {
+          "default": false,
+          "title": "Llm Checked",
+          "type": "boolean"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "safe",
+        "assessment"
+      ],
+      "title": "SafetyCheckOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "detect_email": {
+          "default": true,
+          "title": "Detect Email",
+          "type": "boolean"
+        },
+        "detect_phone": {
+          "default": true,
+          "title": "Detect Phone",
+          "type": "boolean"
+        },
+        "detect_ssn": {
+          "default": true,
+          "title": "Detect Ssn",
+          "type": "boolean"
+        },
+        "detect_payment_card": {
+          "default": true,
+          "title": "Detect Payment Card",
+          "type": "boolean"
+        },
+        "detect_secret_tokens": {
+          "default": true,
+          "title": "Detect Secret Tokens",
+          "type": "boolean"
+        },
+        "custom_patterns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional map of rule_id -> regex for tenant-configured sensitive identifiers.",
+          "title": "Custom Patterns",
+          "type": "object"
+        },
+        "fail_on_severities": {
+          "items": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string"
+          },
+          "title": "Fail On Severities",
+          "type": "array"
+        },
+        "use_llm_check": {
+          "default": false,
+          "title": "Use Llm Check",
+          "type": "boolean"
+        },
+        "require_llm_when_enabled": {
+          "default": false,
+          "title": "Require Llm When Enabled",
+          "type": "boolean"
+        },
+        "model_alias": {
+          "default": "default-small",
+          "minLength": 1,
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 1024,
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "title": "SafetyCheckConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "3f56a420dc5c39cc32bda17de24c26822e9e54e255ddecf0544c0fae22794e92"
+  },
+  {
+    "name": "source_verifier",
+    "version": "1.0.0",
+    "description": "Verify claim grounding against source document blocks, quantities, units, polarity, tables, and qualifiers",
+    "uses_llm": false,
+    "timeout_seconds": 300.0,
+    "production_ready": true,
+    "registration_status": "production_ready",
+    "input_schema": {
+      "$defs": {
+        "Block": {
+          "additionalProperties": false,
+          "properties": {
+            "block_id": {
+              "title": "Block Id",
+              "type": "string"
+            },
+            "type": {
+              "$ref": "#/$defs/BlockType"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "bbox": {
+              "anyOf": [
+                {
+                  "description": "x0, y0, x1, y1",
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bbox"
+            },
+            "heading_level": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading Level"
+            },
+            "table_rows": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Table Rows"
+            }
+          },
+          "required": [
+            "block_id",
+            "type",
+            "text",
+            "page_number"
+          ],
+          "title": "Block",
+          "type": "object"
+        },
+        "BlockType": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "list_item",
+            "table",
+            "header",
+            "footer",
+            "footnote",
+            "image",
+            "other"
+          ],
+          "title": "BlockType",
+          "type": "string"
+        },
+        "ClaimCandidate": {
+          "additionalProperties": false,
+          "description": "Extracted claim candidate awaiting verification by `source_verifier`.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "$ref": "#/$defs/CmsClaimType"
+            },
+            "claim_category": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CmsClaimCategory"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "source_kind": {
+              "default": "verbatim",
+              "enum": [
+                "verbatim",
+                "contextual_prose",
+                "table_reconstruction"
+              ],
+              "title": "Source Kind",
+              "type": "string"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "source_context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Context"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "disposition": {
+              "default": "propose",
+              "enum": [
+                "propose",
+                "excluded",
+                "eligibility_review",
+                "classification_review",
+                "evidence_review"
+              ],
+              "title": "Disposition",
+              "type": "string"
+            },
+            "eligibility_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Eligibility Reason"
+            },
+            "requires_source_verification": {
+              "default": true,
+              "title": "Requires Source Verification",
+              "type": "boolean"
+            },
+            "provenance_occurrences": {
+              "items": {
+                "$ref": "#/$defs/ClaimProvenanceOccurrence"
+              },
+              "title": "Provenance Occurrences",
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text",
+            "claim_type",
+            "source_quote"
+          ],
+          "title": "ClaimCandidate",
+          "type": "object"
+        },
+        "ClaimProvenanceOccurrence": {
+          "additionalProperties": false,
+          "description": "Individual occurrence of a claim candidate (preserves provenance across repeated occurrences).",
+          "properties": {
+            "chunk_index": {
+              "minimum": 1,
+              "title": "Chunk Index",
+              "type": "integer"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "section_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Id"
+            },
+            "section_title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section Title"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "source_context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Context"
+            }
+          },
+          "required": [
+            "chunk_index",
+            "source_quote"
+          ],
+          "title": "ClaimProvenanceOccurrence",
+          "type": "object"
+        },
+        "CmsClaimCategory": {
+          "description": "Verified Claim categories from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "dosage",
+            "administration",
+            "indication",
+            "contraindication",
+            "treatment_duration",
+            "patient_population",
+            "age_restriction",
+            "clinical_study",
+            "comparative",
+            "product_characteristic",
+            "storage_handling",
+            "economic"
+          ],
+          "title": "CmsClaimCategory",
+          "type": "string"
+        },
+        "CmsClaimType": {
+          "description": "Verified Claims Library types from CMS backend/src/services/ai/claims-harvest.ts.",
+          "enum": [
+            "efficacy",
+            "safety",
+            "mechanism",
+            "patient_population",
+            "comparative",
+            "economic"
+          ],
+          "title": "CmsClaimType",
+          "type": "string"
+        },
+        "DocumentWarning": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DocumentWarning",
+          "type": "object"
+        },
+        "ExtractorInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "ExtractorInfo",
+          "type": "object"
+        },
+        "NormalizedDocument": {
+          "additionalProperties": false,
+          "description": "Actual NormalizedDocument contract from agent-studio/contracts/document.py.",
+          "properties": {
+            "document_id": {
+              "title": "Document Id",
+              "type": "string"
+            },
+            "page_count": {
+              "minimum": 0,
+              "title": "Page Count",
+              "type": "integer"
+            },
+            "pages": {
+              "items": {
+                "$ref": "#/$defs/Page"
+              },
+              "title": "Pages",
+              "type": "array"
+            },
+            "extractor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ExtractorInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/$defs/DocumentWarning"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "reading_order": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reading Order",
+              "type": "array"
+            }
+          },
+          "required": [
+            "document_id",
+            "page_count",
+            "pages"
+          ],
+          "title": "NormalizedDocument",
+          "type": "object"
+        },
+        "Page": {
+          "additionalProperties": false,
+          "properties": {
+            "page_number": {
+              "minimum": 1,
+              "title": "Page Number",
+              "type": "integer"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Width"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Height"
+            },
+            "blocks": {
+              "items": {
+                "$ref": "#/$defs/Block"
+              },
+              "title": "Blocks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "page_number"
+          ],
+          "title": "Page",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Claims to verify against the source document.",
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/NormalizedDocument"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimCandidate"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "extra_blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "title": "Extra Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document",
+        "claims"
+      ],
+      "title": "SourceVerifierInput",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "FlaggedClaim": {
+          "additionalProperties": false,
+          "description": "Claim flagged or unverifiable during source verification.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "verification_status": {
+              "enum": [
+                "flagged",
+                "unverifiable"
+              ],
+              "title": "Verification Status",
+              "type": "string"
+            },
+            "reason_codes": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reason Codes",
+              "type": "array"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reasons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text",
+            "claim_type",
+            "source_quote",
+            "verification_status",
+            "reason_codes",
+            "reasons"
+          ],
+          "title": "FlaggedClaim",
+          "type": "object"
+        },
+        "VerifiedClaim": {
+          "additionalProperties": false,
+          "description": "Claim that passed all source verification checks.",
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_text": {
+              "title": "Claim Text",
+              "type": "string"
+            },
+            "claim_type": {
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "page_number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Page Number"
+            },
+            "source_block_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Block Ids",
+              "type": "array"
+            },
+            "source_quote": {
+              "title": "Source Quote",
+              "type": "string"
+            },
+            "source_kind": {
+              "default": "verbatim",
+              "title": "Source Kind",
+              "type": "string"
+            },
+            "verification_status": {
+              "const": "verified",
+              "default": "verified",
+              "title": "Verification Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_text",
+            "claim_type",
+            "source_quote"
+          ],
+          "title": "VerifiedClaim",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Verification output exposing `verified`, `flagged`, and `flagged_count`.",
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "verified": {
+          "items": {
+            "$ref": "#/$defs/VerifiedClaim"
+          },
+          "title": "Verified",
+          "type": "array"
+        },
+        "flagged": {
+          "items": {
+            "$ref": "#/$defs/FlaggedClaim"
+          },
+          "title": "Flagged",
+          "type": "array"
+        },
+        "verified_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Verified Count",
+          "type": "integer"
+        },
+        "flagged_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Flagged Count",
+          "type": "integer"
+        },
+        "unverifiable_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Unverifiable Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "SourceVerifierOutput",
+      "type": "object"
+    },
+    "config_schema": {
+      "additionalProperties": false,
+      "description": "Configuration for `source_verifier`.",
+      "properties": {
+        "require_block_match": {
+          "default": true,
+          "title": "Require Block Match",
+          "type": "boolean"
+        },
+        "require_page_match": {
+          "default": true,
+          "title": "Require Page Match",
+          "type": "boolean"
+        },
+        "check_qualifiers": {
+          "default": true,
+          "title": "Check Qualifiers",
+          "type": "boolean"
+        },
+        "use_llm_semantic_check": {
+          "default": false,
+          "title": "Use Llm Semantic Check",
+          "type": "boolean"
+        },
+        "model_alias": {
+          "default": "default-large",
+          "minLength": 1,
+          "title": "Model Alias",
+          "type": "string"
+        },
+        "max_excerpt_chars": {
+          "default": 1500,
+          "maximum": 10000,
+          "minimum": 100,
+          "title": "Max Excerpt Chars",
+          "type": "integer"
+        }
+      },
+      "title": "SourceVerifierConfig",
+      "type": "object"
+    },
+    "metadata_sha256": "874af365197073ba51f0cfd2093c3770d7af77d4685546d7ebeebe858ed2e03a"
+  }
+]

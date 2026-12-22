@@ -1,0 +1,22 @@
+{
+  "milestone-tests.log": {
+    "passed": 14,
+    "failed": 0
+  },
+  "lifecycle-regressions.log": {
+    "passed": 21,
+    "failed": 0
+  },
+  "access-and-legacy-tests.log": {
+    "passed": 26,
+    "failed": 0
+  },
+  "browser-tests.log": {
+    "passed": 15,
+    "failed": 0
+  },
+  "browser-final-focused.log": {
+    "passed": 4,
+    "failed": 0
+  }
+}

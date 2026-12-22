@@ -1,0 +1,254 @@
+[
+    {
+        "ProcessId":  12664,
+        "Name":  "node.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  17060,
+        "Name":  "node_repl.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  21672,
+        "Name":  "node_repl.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  19972,
+        "Name":  "node_repl.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  16124,
+        "Name":  "node.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  11016,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  4708,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  9356,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  6796,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  21728,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  3812,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  7088,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  14052,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  8476,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  16048,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  15612,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  17612,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  23132,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  11140,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  9596,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  12988,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  19560,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  21472,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  3128,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  12808,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  21212,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  10420,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  10476,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  5536,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  3964,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  464,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  21588,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  9188,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    },
+    {
+        "ProcessId":  9308,
+        "Name":  "node_repl.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  7964,
+        "Name":  "node_repl.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  false
+    },
+    {
+        "ProcessId":  9732,
+        "Name":  "Antigravity IDE.exe",
+        "IntegrationCommand":  false,
+        "BackendTestCommand":  false,
+        "AntigravityUI":  true
+    }
+]

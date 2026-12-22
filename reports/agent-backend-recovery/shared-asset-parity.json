@@ -1,0 +1,12 @@
+[
+  {
+    "cms": "backend/src/assets/agent-studio/agent-spec.schema.json",
+    "shared": "C:/Users/Chinthala Triveni/CMS_Agent_Reusable_Tools/CMS_Agent_Integration_Local/foundation/schemas/agent-spec.schema.json",
+    "identical": true
+  },
+  {
+    "cms": "backend/src/assets/agent-studio/tool_registry_seed.json",
+    "shared": "C:/Users/Chinthala Triveni/CMS_Agent_Reusable_Tools/CMS_Agent_Integration_Local/seed/tool_registry_seed.json",
+    "identical": true
+  }
+]

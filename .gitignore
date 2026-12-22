@@ -1,0 +1,108 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# compiled output
+dist
+coverage
+tmp
+out-tsc
+*.tsbuildinfo
+.expo
+.expo-shared
+
+# dependencies
+node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+# Replit
+.cache/
+.local/
+
+# zip files
+*.zip
+*.zip.sha256
+
+# Runtime uploaded assets (backend + legacy Replit paths)
+uploads/
+artifacts/uploads/
+backend/uploads/
+
+#superpowers
+docs/superpowers
+docs/plans
+
+#claude
+.claude/
+
+.terraform/
+terraform/terraform.tfstate*
+
+ .agents/
+
+# Environment variables and secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Python virtual environments and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+
+# Ignore Markdown files
+*.md
+
+# Keep essential documentation
+!README.md
+!CMS_AGENT_INTEGRATION_HANDOFF.md
+!CMS_AGENT_TRIVENI_CONSOLIDATED_HANDOFF.md
+!scripts/local/LOCAL_DEV_GUIDE.md
+
+# Temporary directories
+/scratchpad/
+/screenshots/
+/exports/
+/artifacts/
+/attached_assets/
+
+# Temporary Excel lockfiles and browser cookie exports
+~$*.xl*
+cookies.txt

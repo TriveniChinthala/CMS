@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13",
+  "outer_path": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_COMPLETE_HANDOFF_FOR_PURSOTHAM_V2.zip",
+  "outer_entries": [
+    "CMS_AGENT_TRIVENI_CONSOLIDATED_HANDOFF.md",
+    "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+    "CMS_AGENT_CMS_INTEGRATION_HANDOFF.zip",
+    "CMS_AGENT_BLOCKER_RESOLUTION_HANDOFF.zip"
+  ],
+  "top_level_file_count": 4,
+  "nested_file_count": 531,
+  "leaf_file_count_including_main": 532,
+  "outer_bytes": 3668940,
+  "outer_sha256": "e3c81810370fdff8a91f676b326897c9dac50f4757d149e58e8ccac70eb07f3b",
+  "outer_crc": "PASS",
+  "nested_archives": [
+    {
+      "archive": "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+      "entries": 403,
+      "manifest_entries_verified": 402,
+      "crc": "PASS",
+      "sha256": "b3424cd1838814fa470df977676e17663f7eb7fdb82373e8d25ca27dafbb41da",
+      "bytes": 2992243
+    },
+    {
+      "archive": "CMS_AGENT_CMS_INTEGRATION_HANDOFF.zip",
+      "entries": 68,
+      "manifest_entries_verified": 67,
+      "crc": "PASS",
+      "sha256": "6aa13e0d636225e2be0d3bb90b9a1ec36fd18f0a14336dce777b489485581a13",
+      "bytes": 404143
+    },
+    {
+      "archive": "CMS_AGENT_BLOCKER_RESOLUTION_HANDOFF.zip",
+      "entries": 60,
+      "manifest_entries_verified": 59,
+      "crc": "PASS",
+      "sha256": "93b41b539199fa663ac3ffd0e3d1b7456bb296ea4e9b234ce51b676281187314",
+      "bytes": 334542
+    }
+  ],
+  "latest_delta_coverage": "34/34 exact current bytes and manifest SHA-256",
+  "all_primary_manifest_hashes_and_sizes": "PASS",
+  "prior_archives_unchanged": "PASS",
+  "required_interfaces_and_examples": "PASS",
+  "forbidden_paths": [],
+  "common_secret_pattern_hits": [],
+  "scan_limitations": "Supplementary pattern scan plus existing sanitization evidence;synthetic fixture secrets/project reference documents are intentional. No environments/private business inputs/dependencies/build outputs packaged.",
+  "missing_evidence": [
+    "Reader v3 final source/schemas/registration and owner-reported233-pass44-skipped acceptance evidence",
+    "Current aligned Worker startup/config/store/fence/readiness evidence",
+    "Six CMS owner files/current assessment and ledger",
+    "DBA/storage approvals,targetPG15/16/live environment,Python hash parity,policies/materialization/coordinates"
+  ],
+  "missing_references": [
+    "ORIGINAL_CMS_AGENT_INTEGRATION_ANALYSIS.md (recorded by master)",
+    "CMS_AGENT_FINAL_COMPATIBILITY_AND_INTEGRATION_PLAN.md (not at integration root)"
+  ],
+  "missing_required_latest_files": [],
+  "implementation_changed_or_tests_rerun": false
+}

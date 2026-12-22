@@ -1,0 +1,188 @@
+[
+  {
+    "path": "CMS_AGENT_BACKEND_API_HANDOFF.md",
+    "change": "modified",
+    "sha256": "a29e8b9e4a388dcd9449290362a3256ee53b8a4595b2f6eb419355c25e99d713",
+    "bytes": 19302
+  },
+  {
+    "path": "CMS_AGENT_BACKEND_IMPLEMENTATION_REPORT.md",
+    "change": "modified",
+    "sha256": "4e13208e5bb21c045814e06abe009ed9c7cd2e2f57e59316831c456cebac008a",
+    "bytes": 22565
+  },
+  {
+    "path": "CMS_AGENT_FRONTEND_HANDOFF.md",
+    "change": "added",
+    "sha256": "1e601ac3413ecec1400331c93c101856efb07f699cbf46b2e69f58cedc60207e",
+    "bytes": 9968
+  },
+  {
+    "path": "CMS_AGENT_TRIVENI_FINAL_IMPLEMENTATION_REPORT.md",
+    "change": "added",
+    "sha256": "78f1a4a02f0e32cab35f2cb2444e3c7d86d61e4acc3f8e71a937d777423431d6",
+    "bytes": 13456
+  },
+  {
+    "path": "backend/src/routes/agentApprovals.ts",
+    "change": "modified",
+    "sha256": "63ee098c471eff2b0127cfe45170636d0c09d008099db336c0b2a2b0a6039350",
+    "bytes": 2142
+  },
+  {
+    "path": "backend/src/routes/auth.ts",
+    "change": "modified",
+    "sha256": "a41faf506ddf4419cd209bc27be5169a5bea721cad6a88a0968047088e184eae",
+    "bytes": 48474
+  },
+  {
+    "path": "backend/src/services/agentStudio/approvals.ts",
+    "change": "modified",
+    "sha256": "8aa7466997f00944b5d787cbb1e7bd715aaad48e017e8fe034f897f0e1820e40",
+    "bytes": 9785
+  },
+  {
+    "path": "backend/src/services/agentStudio/permissions.ts",
+    "change": "modified",
+    "sha256": "2bae6b880b5c75893517be18aa0037c6283a2f12e73e59edcce708ebbb96c7e9",
+    "bytes": 2310
+  },
+  {
+    "path": "backend/tests/agentStudioTriveni.test.ts",
+    "change": "added",
+    "sha256": "3da2c5c73d317de5ff658008f18ffc8126880c01e9734cd86910e5a5568baa24",
+    "bytes": 19098
+  },
+  {
+    "path": "frontend/src/context/AuthContext.tsx",
+    "change": "modified",
+    "sha256": "b31fcef97ffb8287ee6a3879997c740766ef6cb5c5712096c54726259f06c8f2",
+    "bytes": 9396
+  },
+  {
+    "path": "frontend/src/features/agent-studio/api.ts",
+    "change": "added",
+    "sha256": "2d0b0e5a02a27d08485479c225f873c8b4a11dd6897a8559994cc60146fdaac3",
+    "bytes": 2275
+  },
+  {
+    "path": "frontend/src/features/agent-studio/index.ts",
+    "change": "added",
+    "sha256": "7304f8e710e5bcd6bebdac943390f02f8daa4f70726699fb750b079b4e849d7f",
+    "bytes": 383
+  },
+  {
+    "path": "frontend/src/features/agent-studio/PanelState.tsx",
+    "change": "added",
+    "sha256": "bcf2fd07f804b2d49d96f84f8b0ad8a606d322df79b1c1200e59cf4796399dc5",
+    "bytes": 1145
+  },
+  {
+    "path": "frontend/src/features/agent-studio/queryKeys.ts",
+    "change": "added",
+    "sha256": "f5677357c4446e7b389ba6a38f236c53593f60c68b2b5aab9a5115d64aa89f0b",
+    "bytes": 847
+  },
+  {
+    "path": "frontend/src/features/agent-studio/types.ts",
+    "change": "added",
+    "sha256": "7326ffa0f46c96bbfbfea5c2c3e433e4914f2c60a856efc2a06f4257a3c34b1e",
+    "bytes": 2776
+  },
+  {
+    "path": "frontend/src/features/agent-studio/approvals/ApprovalReviewPanel.tsx",
+    "change": "added",
+    "sha256": "a615490aaee5c08f5efcd251e8eb438e8bda39a69ef8bf1cd3ce1a9a1fe22b1c",
+    "bytes": 6816
+  },
+  {
+    "path": "frontend/src/features/agent-studio/approvals/ApprovalsPanel.tsx",
+    "change": "added",
+    "sha256": "685c34653f1767887282ab1b838d2568ad925ffd2334c38e952d168e31da7c5e",
+    "bytes": 2958
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobDetailsPanel.tsx",
+    "change": "added",
+    "sha256": "0dc67f3e92db743df673868a32e788ada6cc457661fd44c48cfdbd1d1757ea16",
+    "bytes": 8767
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobLogs.tsx",
+    "change": "added",
+    "sha256": "6af8122150c08dfc0fbecc7ba562eea71d3d571cbfc2a8f95a414de4c849e5fc",
+    "bytes": 2368
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobResults.tsx",
+    "change": "added",
+    "sha256": "66ad62625c01652b1b73054d644b6e4103d3c74099e38bb02ffa0408220fc22e",
+    "bytes": 3108
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobsPanel.tsx",
+    "change": "added",
+    "sha256": "a8f1607d761930d5d6ad246eb23c03624592cde119ebd4095ca07b2b8977d38a",
+    "bytes": 8259
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobSteps.tsx",
+    "change": "added",
+    "sha256": "5553761c2ceb3777d23c7959712558571912bd46dcb593541649e077a98f764e",
+    "bytes": 1183
+  },
+  {
+    "path": "frontend/src/features/agent-studio/review/importModel.test.ts",
+    "change": "added",
+    "sha256": "291f6e0bc0bd50b0feb28ae3e452a3a2a7636db9ddd274e0c6cc4438042a208e",
+    "bytes": 5113
+  },
+  {
+    "path": "frontend/src/features/agent-studio/review/importModel.ts",
+    "change": "added",
+    "sha256": "83e81838b3e16e595ee42fa2a1ca4a65fa53b1d570a3c93830aa44c5c90c102c",
+    "bytes": 6502
+  },
+  {
+    "path": "frontend/src/features/agent-studio/review/ReviewImportPanel.tsx",
+    "change": "added",
+    "sha256": "6b7dae64c7c2cdce8d7830ef6d8961b32dd239c53db2e5e0d6dbc367416120ba",
+    "bytes": 19235
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/browser.test.mjs",
+    "change": "added",
+    "sha256": "f153533a201f71dfe33832ca814af70688c75cfc608692fdb5664fdf3c445964",
+    "bytes": 22839
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/build.mjs",
+    "change": "added",
+    "sha256": "8c733ef671b6e47556783adda8ed2a606fc39d380735ffbc31f8ab92a06d85ff",
+    "bytes": 977
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/entry.tsx",
+    "change": "added",
+    "sha256": "44d068222e70347780536d698af36b226e7224157ec8855d430863c1b30f867f",
+    "bytes": 2458
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/harness.css",
+    "change": "added",
+    "sha256": "fc2784cce8a11193598cc4a47d93fed95a18e65795d39dbb315ba7acb954b194",
+    "bytes": 96
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/index.html",
+    "change": "added",
+    "sha256": "2cb792b295e2aa3f3353cfa88d435af0d6f972d6a4275adb020732d535cde730",
+    "bytes": 275
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/README.md",
+    "change": "added",
+    "sha256": "3b48875b38aa2e64656c33741289929a856aa4825d53e0f20081f304770637c4",
+    "bytes": 1035
+  }
+]

@@ -1,0 +1,7 @@
+[run]
+# relative_files makes coverage.xml record repo-root-relative filenames
+# (e.g. mlr_backend/api/routes.py) so SonarQube can resolve them against
+# sonar.sources. Without it, coverage.py writes paths relative to the <source>
+# dir and Sonar fails to match them -> 0% coverage on new code.
+relative_files = True
+source = mlr_backend

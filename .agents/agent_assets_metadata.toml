@@ -1,0 +1,464 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "amywK86lmJxwNsp-ZQWK8"
+uri = "file://artifacts/web/public/gap3-screenshot.jpeg"
+type = "image"
+title = "Gap 3c — Brands table after edit (launch_year changed to 2023)"
+
+[[outputs]]
+id = "C0Yd7Xv2utlU_JQ9diy-D"
+uri = "file://screenshots/A_roles_list.png"
+type = "image"
+title = "A — Roles list (5 roles, Tenant Admin marked system)"
+
+[[outputs]]
+id = "ZrZZP7ZlAlMIHjcd71KVX"
+uri = "file://screenshots/B_lifecycles_list.png"
+type = "image"
+title = "B — Lifecycles list (Hetero Standard Promo Workflow, active, v1, 4 stages, 5 transitions)"
+
+[[outputs]]
+id = "omZIVape7CmRzYm8dDILb"
+uri = "file://screenshots/C_detail_properties.png"
+type = "image"
+title = "C — Lifecycle detail · Properties tab"
+
+[[outputs]]
+id = "oV-o8GAIc5a_6AzwNYEyM"
+uri = "file://screenshots/D_stages_tab.png"
+type = "image"
+title = "D (corrected) — Stages tab: Job Intake → Therapy Lead Briefing → Medical Content Approval → Final Approval"
+
+[[outputs]]
+id = "mb9pA0Jt1qnlOOXXElOat"
+uri = "file://screenshots/E_stage_edit_dialog.png"
+type = "image"
+title = "E — Edit Stage dialog (Final Approval) — Basic / Ownership / Review / Approval / Re-review sections"
+
+[[outputs]]
+id = "5iAbo4mkOuZKk1PRoTGyU"
+uri = "file://screenshots/E2_stage_edit_advanced.png"
+type = "image"
+title = "E2 — Edit Stage · Advanced (JSON) expanded — Entry/Exit Actions, Required Fields, Required Attachments"
+
+[[outputs]]
+id = "cjZhTw-pgXxTqKjjPa0Dz"
+uri = "file://screenshots/F_transitions_tab.png"
+type = "image"
+title = "F — Transitions tab (5 transitions, colored action_type chips)"
+
+[[outputs]]
+id = "ipEoKkbtd2lLx4C06eXbb"
+uri = "file://screenshots/G_add_transition_dropdown.png"
+type = "image"
+title = "G — Add Transition dialog · Action Type dropdown (forward / send_back / withdraw / re_open / escalate)"
+
+[[outputs]]
+id = "8p2CIMEjLjrEl1qzelHCG"
+uri = "file://screenshots/A_roles_default.png"
+type = "image"
+title = "Roles — default state (Tenant Admin trash icon at 30% opacity)"
+
+[[outputs]]
+id = "oRBbKhaL9rBMqmwaYzLx4"
+uri = "file://screenshots/A_roles_tooltip.png"
+type = "image"
+title = "Roles — hover state on Tenant Admin trash icon (tooltip: \"Cannot delete system role\")"
+
+[[outputs]]
+id = "2KTKmrWQS2_KdLOZnyR2H"
+uri = "file://screenshots/step-11b/01_documents_list.png"
+type = "image"
+title = "1. Documents list — HET-2026-0003 fully populated vs 0001/0002 with NULL denorm"
+
+[[outputs]]
+id = "gSC2xMxb-bD39cSuvPmJ0"
+uri = "file://screenshots/step-11b/02_new_form_initial.png"
+type = "image"
+title = "2. New Document wizard — initial form"
+
+[[outputs]]
+id = "fjWgLPSpymMbMgarfufRj"
+uri = "file://screenshots/step-11b/02a_brand_open.png"
+type = "image"
+title = "2a. Brand picker open (Empazox-L)"
+
+[[outputs]]
+id = "StK7GV2KQWX2N2yw6iL8A"
+uri = "file://screenshots/step-11b/02b_therapy_open.png"
+type = "image"
+title = "2b. Therapy Area picker open (Diabetes)"
+
+[[outputs]]
+id = "9wQWgQ6Hvaa-0cWqlttLB"
+uri = "file://screenshots/step-11b/02c_molecule_open.png"
+type = "image"
+title = "2c. Molecule picker open (Empagliflozin A10BK03)"
+
+[[outputs]]
+id = "y7VSJFzjfT9qoGZ7meJvl"
+uri = "file://screenshots/step-11b/02d_asset_type_open.png"
+type = "image"
+title = "2d. Asset Type picker open (VA/LBL/Detail Aid/Email/Reprint/Banner)"
+
+[[outputs]]
+id = "9lxqemXXPlS0a-tZ1ynSR"
+uri = "file://screenshots/step-11b/02e_country_open.png"
+type = "image"
+title = "2e. Target Country picker open (MMR — Myanmar)"
+
+[[outputs]]
+id = "bpjt4UM153EXGPNSXHPRC"
+uri = "file://screenshots/step-11b/03_detail.png"
+type = "image"
+title = "3. Document detail — HET-2026-0003 (Draft, stepper, disabled actions)"
+
+[[outputs]]
+id = "-qExfZ3Md_xZT3XK_2MdE"
+uri = "file://screenshots/step-11b/04_empty_state_form.png"
+type = "image"
+title = "4a. Wizard with therapy_areas cleared (full form)"
+
+[[outputs]]
+id = "T7AoDVLFoFOsiR8fSe6Mf"
+uri = "file://screenshots/step-11b/04_empty_state_therapy_open.png"
+type = "image"
+title = "4b. Therapy Area picker open — empty state"
+
+[[outputs]]
+id = "v299Loo-Z3GY-_bkqgPhg"
+uri = "file://screenshots/step-11c/a-dialog-simple-submit.png"
+type = "image"
+title = "(a) Simple confirmation dialog — Submit"
+
+[[outputs]]
+id = "rIDfi8QspipNZI97SABbU"
+uri = "file://screenshots/step-11c/b-dialog-comment-required.png"
+type = "image"
+title = "(b) Comment-required dialog — Send for Medical Review"
+
+[[outputs]]
+id = "sdB2QRXb3AiZuV0JZQodj"
+uri = "file://screenshots/step-11c/c-stepper-after-send-back-CRITICAL.png"
+type = "image"
+title = "(c) CRITICAL — stepper after Send Back (Stage 3 visited ✓ while Stage 2 current)"
+
+[[outputs]]
+id = "9ctziOE_ELPfSQyyPb7U1"
+uri = "file://screenshots/step-11c/d-dialog-esignature.png"
+type = "image"
+title = "(d) eSignature dialog — password / meaning / intent + attestation"
+
+[[outputs]]
+id = "4NOn2qyqTzeXjVbSDtZFR"
+uri = "file://screenshots/step-11c/e-dialog-wrong-password.png"
+type = "image"
+title = "(e) Wrong-password inline error"
+
+[[outputs]]
+id = "VuW_ODVZymwoaE5nSZOIC"
+uri = "file://screenshots/step-11c/f-detail-approved-with-banner.png"
+type = "image"
+title = "(f) Approved state — approval code banner (demo shot)"
+
+[[outputs]]
+id = "uM4gFupQcjfd7v4_fR4E-"
+uri = "file://screenshots/step-11c/g-esignatures-tab.png"
+type = "image"
+title = "(g) eSignatures tab populated"
+
+[[outputs]]
+id = "q2Ep1FbCOpIZZ04aDGJx9"
+uri = "file://screenshots/12a_watermarked_pdf-1.png"
+type = "image"
+title = "Watermarked PDF (rendered) — header approval code + diagonal stamp + footer"
+
+[[outputs]]
+id = "03R9NJVUO1jvGQs227j8T"
+uri = "file://screenshots/12a_watermarked_image.png"
+type = "image"
+title = "Watermarked PNG — same overlay composited via sharp"
+
+[[outputs]]
+id = "xQ0dNw1ZpdfEhFD-wy7Q0"
+uri = "file://screenshots/12a_watermarked.pdf"
+type = "pdf"
+title = "Original watermarked PDF file (pdf-lib output)"
+
+[[outputs]]
+id = "fz5NTsWbzhTcG3_SjBuTX"
+uri = "file://screenshots/12a_watermarked_v2_pdf-1.png"
+type = "image"
+title = "Watermarked PDF v2 — tiled diagonal pattern, no clipping"
+
+[[outputs]]
+id = "M6B3aDToCBSQRn7UosRgw"
+uri = "file://screenshots/12a_watermarked_v2.pdf"
+type = "pdf"
+title = "Watermarked PDF v2 (raw file)"
+
+[[outputs]]
+id = "6eLoXF3-CTHDd6ubvxdaC"
+uri = "file://screenshots/step-13/user_1_claims_list_statuses.png"
+type = "image"
+title = "1. Claims Library — 4 lifecycle states (draft, under_review, approved, withdrawn)"
+
+[[outputs]]
+id = "vFJDOAp7yP4_96WmZ27ve"
+uri = "file://screenshots/step-13/user_2a_claim_pi_links.png"
+type = "image"
+title = "2a. Approved efficacy claim — PI Linkage tab"
+
+[[outputs]]
+id = "TgxmIxtDA4JSH39NHORz_"
+uri = "file://screenshots/step-13/user_2b_claim_pairings.png"
+type = "image"
+title = "2b. Same claim — Pairings tab (2 safety pairs)"
+
+[[outputs]]
+id = "lRBYVmGhelgdoikl_bljl"
+uri = "file://screenshots/step-13/user_3_fair_balance_dialog.png"
+type = "image"
+title = "3. Fair Balance Required dialog (red ShieldAlert, blocked efficacy, 2 missing safety, Link All Missing)"
+
+[[outputs]]
+id = "F3l6KpJaqXqVYkP4kl59w"
+uri = "file://screenshots/step-13/user_4_doc_claims_tab_3_linked.png"
+type = "image"
+title = "4. Doc HET-2026-0003 Claims tab — 3 linked + amber Re-Review banner"
+
+[[outputs]]
+id = "45I350buTtwN_z2b5LM2U"
+uri = "file://screenshots/step-13/user_5_claim_approve_reauth.png"
+type = "image"
+title = "5. Claim approval re-auth dialog"
+
+[[outputs]]
+id = "3MlEHPjSpYacHjmlL3h5l"
+uri = "file://screenshots/step-14/a_login.jpg"
+type = "image"
+title = "a — Login screen"
+
+[[outputs]]
+id = "9nU4LPkVKd9AZkF5makvG"
+uri = "file://screenshots/step-14/b_documents_list.jpg"
+type = "image"
+title = "b — Documents list (11 demo docs across stages)"
+
+[[outputs]]
+id = "1GVDIbu27ADP7xbix7Qh5"
+uri = "file://screenshots/step-14/c_het_0001_detail.jpg"
+type = "image"
+title = "c — HET-2026-0001 final-approval detail"
+
+[[outputs]]
+id = "98RiEHxHq-vMYXgDrGxFq"
+uri = "file://screenshots/step-14/d_users_admin.jpg"
+type = "image"
+title = "d — Admin / Users (10 seeded users)"
+
+[[outputs]]
+id = "5lOuWxHSua0bSmks1Fegt"
+uri = "file://screenshots/step-14/e_claims_list.jpg"
+type = "image"
+title = "e — Claims library (20 approved + pairings)"
+
+[[outputs]]
+id = "EjFJV-XMi8zz3VL3kZeJT"
+uri = "file://screenshots/step-14/f_solution_template.jpg"
+type = "image"
+title = "f — Solution Template page (structure-only)"
+
+[[outputs]]
+id = "EWuhoU3LYxajxi9327pKg"
+uri = "file://screenshots/step-14/g_solution_template_with_data.jpg"
+type = "image"
+title = "g — Solution Template page (with-data mode + warning banner)"
+
+[[outputs]]
+id = "uAKgxb28WZkNz0psqkuuq"
+uri = "file://screenshots/step-14/h_dashboard.jpg"
+type = "image"
+title = "h — App dashboard"
+
+[[outputs]]
+id = "wh8hSR-tbTn9_-9vUIBOL"
+uri = "file://screenshots/step-14/i_het_0001_history.jpg"
+type = "image"
+title = "HET-2026-0001 History tab — all 5 transitions visible (12/22 → 1/8 → 1/15 → 1/22 → 2/21)"
+
+[[outputs]]
+id = "7GwBc2z39yfwRFBM9oDc3"
+uri = "file://screenshots/step-14/j_het_0001_esignatures.jpg"
+type = "image"
+title = "HET-2026-0001 eSignatures — medical approval"
+
+[[outputs]]
+id = "v5AaYB3UKHsgEY2J6zX4A"
+uri = "file://screenshots/step-14/k_het_0001_watermarked_preview.jpg"
+type = "image"
+title = "HET-2026-0001 watermarked PNG (re-rendered with new code/date)"
+
+[[outputs]]
+id = "dM4YwEw085pqCWf0jld-c"
+uri = "file://screenshots/step-14/backfill/het_0008_detail.jpg"
+type = "image"
+title = "HET-2026-0008 Detail — approval code banner MED-HYD-NPL-Q4-25-0001"
+
+[[outputs]]
+id = "fP5OzMkIgkUw6hKxTkW26"
+uri = "file://screenshots/step-14/backfill/het_0008_history.jpg"
+type = "image"
+title = "HET-2026-0008 History — Submit → SendForMedRev → Approve (Nov-Dec 2025)"
+
+[[outputs]]
+id = "2FQ0RKqBhDOR50KX4xFpq"
+uri = "file://screenshots/step-14/backfill/het_0008_esignatures.jpg"
+type = "image"
+title = "HET-2026-0008 eSignatures — Payal Sharma medical_approval"
+
+[[outputs]]
+id = "h88h-rx9p_uGMgm458hZw"
+uri = "file://screenshots/step-14/backfill/het_0008_assets.jpg"
+type = "image"
+title = "HET-2026-0008 Assets — locked/approved watermarked asset"
+
+[[outputs]]
+id = "RNI8jJKsVCRkAw4AUPofh"
+uri = "file://screenshots/full-cms/a_documents_list.jpg"
+type = "image"
+title = "a — Documents list (12 standard + 5 Full CMS = 17 docs)"
+
+[[outputs]]
+id = "5puX066oozdVv3k61cYxN"
+uri = "file://screenshots/full-cms/b_test_doc_stepper.jpg"
+type = "image"
+title = "HET-2026-0013 detail — 11-stage stepper, current = stage 3"
+
+[[outputs]]
+id = "Vgq8jeBqwXCGmMXZtTsup"
+uri = "file://screenshots/full-cms/c_test_doc_history.jpg"
+type = "image"
+title = "HET-2026-0013 history — 2 transitions (1→2, 2→3)"
+
+[[outputs]]
+id = "VUAIUwnALly5qoEiNgKw7"
+uri = "file://screenshots/full-cms/b_0015_stepper.jpg"
+type = "image"
+title = "b — HET-2026-0015 detail (11-stage stepper, stages 1–7 visited, designer-iteration loop in history)"
+
+[[outputs]]
+id = "vXiuLnSKSWNavc3ko_jqd"
+uri = "file://screenshots/full-cms/c_0017_approved.jpg"
+type = "image"
+title = "c — HET-2026-0017 detail (approval banner MED-RNC-NPL-Q2-26-0001, stage 10 current)"
+
+[[outputs]]
+id = "voOJIZrSkt2oqW9UarSBK"
+uri = "file://screenshots/polish-i/a_admin_full_sidebar.jpg"
+type = "image"
+title = "(a) admin@hetero.com — full sidebar with Administration"
+
+[[outputs]]
+id = "FtWbBnrVcSPuYWaH73DeV"
+uri = "file://screenshots/polish-i/b_saikiran_no_admin.jpg"
+type = "image"
+title = "(b) saikiran.m@hetero.com — Therapy Lead + Country SPOC, no Administration"
+
+[[outputs]]
+id = "sDSmTPVKs0ryRnC6yFEUw"
+uri = "file://screenshots/polish-i/c_someshwar_no_admin.jpg"
+type = "image"
+title = "(c) someshwar.k@hetero.com — no Administration"
+
+[[outputs]]
+id = "jJNOoNqrGm3s3LAaWlFKL"
+uri = "file://screenshots/polish-i/d_suneel_no_admin.jpg"
+type = "image"
+title = "(d) suneel.d@hetero.com — no Administration"
+
+[[outputs]]
+id = "lp3diYMReWpwSGUA25cf1"
+uri = "file://screenshots/polish-j/a_empty_state_admin.jpg"
+type = "image"
+title = "(a) Empty state — admin (Tenant Admin, no stage-owner roles)"
+
+[[outputs]]
+id = "6fZkvnxx9X5IdyuLo8mrg"
+uri = "file://screenshots/polish-j/b_multi_task_saikiran.jpg"
+type = "image"
+title = "(b) Multi-task — saikiran.m (11 tasks, 3 overdue, sorted by SLA)"
+
+[[outputs]]
+id = "xkh4-u4snE4aqNq3E_Faj"
+uri = "file://screenshots/polish-j/c_card_detail.jpg"
+type = "image"
+title = "(c) Task card close-up (doc#, title, chips, SLA badge, last activity, suggested action)"
+
+[[outputs]]
+id = "MYReDcD71calr63E3CI92"
+uri = "file://screenshots/polish-j/d_clickthrough_doc_detail.jpg"
+type = "image"
+title = "(d) Click-through — first overdue card navigated to document detail"
+
+[[outputs]]
+id = "-kPRHp4gGsQL4MYc22VE_"
+uri = "file://screenshots/step-16/a-sidebar-zoom.jpg"
+type = "image"
+title = "a — Sidebar (zoom): Hetero top, Sciagen bottom"
+
+[[outputs]]
+id = "JxMi2WJY5hVwwgE9UGMgq"
+uri = "file://screenshots/step-16/a-sidebar-hetero-sciagen.jpg"
+type = "image"
+title = "a — Full sidebar in My Tasks view"
+
+[[outputs]]
+id = "vrsyfNKtTCpELbSjExzrA"
+uri = "file://screenshots/step-16/b-login-sciagen-footer.jpg"
+type = "image"
+title = "b — Login screen with Sciagen footer"
+
+[[outputs]]
+id = "uB5qzdtdpSzlmN8zaMj88"
+uri = "file://screenshots/step-16/c-branding-admin.jpg"
+type = "image"
+title = "c — Admin Console → Branding page"
+
+[[outputs]]
+id = "OWwnQb2sriqIbPxP39DH8"
+uri = "file://screenshots/step-16/a_email_forward.jpg"
+type = "image"
+title = "(a) Branded email — stage_transition_forward"
+
+[[outputs]]
+id = "K1OgUeqvdgK7kkw2xbaDt"
+uri = "file://screenshots/step-16/b_watermarked_pdf.jpg"
+type = "image"
+title = "(b) Co-branded watermarked PDF — HET-2026-0008"
+
+[[outputs]]
+id = "pNUOzzFF5gJRRLDqJyOu1"
+uri = "file://screenshots/step-16/c_email_approval_issued.jpg"
+type = "image"
+title = "(c) Branded email — approval_issued (2nd event type)"
+
+[[outputs]]
+id = "kaAffofJodVMrwwqajgCD"
+uri = "file://screenshots/promovault-training-screenshots.zip"
+type = "unspecified"
+title = "PromoVault Training Screenshots (35 screens)"
+
+[[outputs]]
+id = "g9dQ-SvT0FE8DTPu4rvgI"
+uri = "file://exports/PromoVault-Client-Data-Template.xlsx"
+type = "table"
+title = "PromoVault Client Data Collection Template"
+
+[[outputs]]
+id = "o30nNPQWFAWNn8A-057Th"
+uri = "file://exports/sciagen-master-data-template.xlsx"
+type = "table"
+title = "Sciagen Master Data Configuration Template"

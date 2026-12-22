@@ -1,0 +1,30 @@
+{
+  "checked": 24,
+  "unchanged": [
+    "frontend/src/App.tsx",
+    "frontend/src/layouts/app-layout.tsx",
+    "frontend/src/components/app-sidebar.tsx",
+    "frontend/src/lib/api.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/tasks.tsx",
+    "frontend/src/components/documents/ClaimHarvestDialog.tsx",
+    "frontend/src/components/admin/PiSectionsFromPdfDialog.tsx",
+    "backend/src/services/agentStudio/jobs.ts",
+    "backend/src/services/agentStudio/importers.ts",
+    "backend/src/services/agentStudio/outboxDispatcher.ts",
+    "backend/src/services/agentStudio/responseConsumer.ts",
+    "backend/src/services/agentStudio/runtime.ts",
+    "backend/src/services/claimLibrary.ts",
+    "backend/src/services/piDocuments.ts",
+    "backend/src/services/ai/claims-harvest-batch.ts",
+    "backend/src/routes/admin/reference/pi-documents.ts",
+    "backend/src/db/pg-migrations/200_agent_schema.sql",
+    "backend/src/db/pg-migrations/201_agent_worker_permissions_and_pgtrgm.sql",
+    "backend/src/db/pg-migrations/202_agent_integrity_hardening.sql",
+    "backend/src/assets/agent-studio/tool_registry_seed.json",
+    "backend/package.json",
+    "frontend/package.json",
+    "pnpm-lock.yaml"
+  ],
+  "removed_baseline_files": []
+}

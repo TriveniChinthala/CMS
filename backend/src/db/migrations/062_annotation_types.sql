@@ -1,0 +1,22 @@
+-- Prompt 2: multi-type annotations (comment | highlight | underline |
+-- strikethrough | drawing | stamp).
+--
+-- annotation_type already exists (061_annotation_shapes) with legacy default
+-- 'pin'. Existing 'pin' rows are the original point comments and are NOT
+-- rewritten — the API and UI treat 'pin' as an alias of 'comment'. New rows
+-- always insert an explicit type.
+--
+-- geometry_json : type-specific shape data, normalized 0..1 page coords:
+--                 - highlight/underline/strikethrough: {"x","y","w","h"}
+--                 - drawing: {"points":[{"x","y"},...]}
+--                 - stamp:   {"label":"Approved"}  (position uses x/y cols)
+--                 NULL for plain comments. Supersedes the never-used
+--                 shape_json column from 061_annotation_shapes.
+-- color         : optional hex color (#rrggbb) for the mark.
+--
+-- Type validity is enforced in the API layer (SQLite ALTER TABLE cannot add a
+-- CHECK). Existing x/y/comment columns keep working: comments use them as
+-- before; other types store a representative anchor point in x/y so the
+-- existing 0..1 CHECKs and NOT NULL stay satisfied.
+ALTER TABLE annotations ADD COLUMN geometry_json TEXT;
+ALTER TABLE annotations ADD COLUMN color TEXT;

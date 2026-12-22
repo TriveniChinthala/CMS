@@ -1,0 +1,31 @@
+sequenceDiagram
+
+participant U as User
+
+participant CF as CloudFront
+
+participant ALB
+
+participant API as FastAPI
+
+participant DB as Aurora
+
+participant S3
+
+U->>CF: Open React App
+
+CF-->>U: Static UI
+
+U->>ALB: API Request
+
+ALB->>API: Forward Request
+
+API->>DB: Read/Write
+
+DB-->>API: Result
+
+API->>S3: Upload File
+
+S3-->>API: URL
+
+API-->>U: JSON Response

@@ -1,0 +1,55 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:25880) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[16:20:58.929] INFO (25880): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+▶ CMS integration milestone with controlled storage and worker fixtures
+  ✔ publishes the exact canonical PDF Reader fixture without requiring AI/approval (85.3331ms)
+  ✔ validates the existing shared two-tool PI fixture without executing it (47.4843ms)
+  ✔ submits an authorized file via HTTP202, pins checksum/tool revision and deduplicates (146.1433ms)
+  ✔ pins old bytes and fails closed on source replacement or unavailable source (127.8678ms)
+  ✔ verifies PI byte checksums without changing CMS revision semantics (39.3669ms)
+  ✔ limits and closes source streams, rejects empty or malformed sources (8.7901ms)
+[16:20:59.429] INFO (25880): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "a1c99124-6661-4d54-a55d-0b0cd7b4f98d"
+    event_id: "be0582d7-3d7b-4366-b4bb-979f253e49f5"
+    type: "start"
+  ✔ retains invalid completion, finalizes a controlled result once and never imports automatically (101.7782ms)
+  ✔ validates runtime boundaries without opening SDK clients (0.567ms)
+  ✔ keeps startup polling disabled for incomplete or identical queue configuration (0.5181ms)
+  ✔ rejects artifact keys with empty names, controls, traversal and other-job prefixes (0.4806ms)
+[16:20:59.710] INFO (25880): Agent SQS runtime disabled
+    reason: "queue_urls_and_region_required"
+[16:20:59.710] INFO (25880): Agent SQS runtime disabled
+    reason: "request_response_queues_must_differ"
+  ✔ prepares scoped feature routing while keeping all business activation disabled (58.0205ms)
+[16:20:59.794] INFO (25880): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "5cde6533-9100-4cef-bfac-7dc71157be93"
+    event_id: "93f7a11b-b6bb-4cba-8f6d-95298ebc7bfa"
+    type: "start"
+  ✔ reuses the same UUID after send-before-mark rollback without status regression (54.0471ms)
+[16:20:59.820] INFO (25880): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "5cde6533-9100-4cef-bfac-7dc71157be93"
+    event_id: "93f7a11b-b6bb-4cba-8f6d-95298ebc7bfa"
+    type: "start"
+[16:20:59.822] INFO (25880): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "f62bed17-5453-4bc2-b331-1b2393cace94"
+    event_id: "7938ba10-ff4a-483a-bcd4-38225011146b"
+    type: "start"
+  ✔ finalizes controlled failed/cancelled outcomes without a second result or business import (70.7499ms)
+  ✔ tests the resolver proposal under restricted role and rolls back all prototype DDL (58.4974ms)
+✔ CMS integration milestone with controlled storage and worker fixtures (6320.7504ms)
+ℹ tests 14
+ℹ suites 1
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10111.9779

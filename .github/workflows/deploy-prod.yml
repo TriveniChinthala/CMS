@@ -1,0 +1,170 @@
+name: Deploy Prod to EC2 (all instances)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-2
+  S3_BUCKET: sciagen-cms-deploy-358331615771
+
+jobs:
+  test:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    # The backend suite (~160 files) runs one file at a time because the files
+    # share fixtures in one database; on one runner that took ~23 minutes.
+    # Four shards, each on its own runner with its own Postgres, keep that
+    # isolation and run the quarters side by side. The next job waits for all four.
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: root
+          POSTGRES_DB: wockhardt_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run backend test suite (shard ${{ matrix.shard }} of 4)
+        working-directory: backend
+        # Same command as `pnpm test` in backend/package.json, plus --test-shard.
+        run: >-
+          node --import tsx/esm --import ./tests/helpers/loadTestEnv.ts
+          --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/4
+          tests/*.test.ts tests/dam/*.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:root@localhost:5432/wockhardt_test
+
+  build-and-upload:
+    needs: test
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    environment: prod
+    outputs:
+      artifact_key: ${{ steps.pkg.outputs.key }}
+    # Builds run here, not on the prod instances (same change as dev and qa,
+    # where building on the host got esbuild killed for memory). The release
+    # archive carries backend/dist and frontend/dist/public; scripts/deploy.sh
+    # on each instance only installs runtime packages, restarts and publishes.
+    # backend/build.mjs makes the bundle runnable from any folder (#234).
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build backend
+        working-directory: backend
+        run: pnpm run build
+
+      - name: Build frontend
+        working-directory: frontend
+        run: pnpm run build
+        env:
+          PORT: "5173"
+          BASE_PATH: /
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Package release
+        id: pkg
+        run: |
+          KEY="releases/${{ github.event.pull_request.merge_commit_sha }}.tar.gz"
+          # dist/ is included on purpose: it is the build made above.
+          tar --exclude='.git' --exclude='.github' \
+              --exclude='**/node_modules' --exclude='**/.env*' \
+              --exclude='**/build' \
+              -czf /tmp/release.tar.gz .
+          # Refuse to upload a release without its build.
+          tar -tzf /tmp/release.tar.gz | grep -q '^\./backend/dist/index\.mjs$'
+          tar -tzf /tmp/release.tar.gz | grep -q '^\./frontend/dist/public/index\.html$'
+          aws s3 cp /tmp/release.tar.gz "s3://${{ env.S3_BUCKET }}/${KEY}"
+          echo "key=${KEY}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build-and-upload
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Trigger deploy on all tagged instances
+        id: ssm
+        run: |
+          COMMAND_ID=$(aws ssm send-command \
+            --document-name "AWS-RunShellScript" \
+            --targets "Key=tag:Environment,Values=production" \
+            --comment "Deploy ${{ github.sha }}" \
+            --parameters '{"commands":[
+              "set -e",
+              "rm -rf /tmp/release.tar.gz /home/ubuntu/cms_new",
+              "aws s3 cp s3://${{ env.S3_BUCKET }}/${{ needs.build-and-upload.outputs.artifact_key }} /tmp/release.tar.gz  --region ap-south-2",
+              "mkdir -p /home/ubuntu/cms_new",
+              "tar -xzf /tmp/release.tar.gz -C /home/ubuntu/cms_new",
+              "chown -R ubuntu:ubuntu /home/ubuntu/cms_new",
+              "rm -rf /home/ubuntu/cms",
+              "mv /home/ubuntu/cms_new /home/ubuntu/cms",
+              "sudo -u ubuntu bash /home/ubuntu/cms/scripts/deploy.sh"
+            ]}' \
+            --query "Command.CommandId" --output text)
+          echo "command_id=$COMMAND_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for all instances to finish
+        run: |
+          COMMAND_ID="${{ steps.ssm.outputs.command_id }}"
+          for i in {1..30}; do
+            sleep 10
+            STATUSES=$(aws ssm list-command-invocations \
+              --command-id "$COMMAND_ID" \
+              --query "CommandInvocations[].Status" --output text)
+            echo "Statuses: $STATUSES"
+            if ! echo "$STATUSES" | grep -qE "Pending|InProgress"; then
+              break
+            fi
+          done
+
+          FAILED=$(aws ssm list-command-invocations \
+            --command-id "$COMMAND_ID" \
+            --query "CommandInvocations[?Status!='Success'].InstanceId" --output text)
+
+          if [ -n "$FAILED" ]; then
+            echo "Deployment FAILED on instances: $FAILED"
+            exit 1
+          fi
+          echo "Deployment succeeded on all instances."

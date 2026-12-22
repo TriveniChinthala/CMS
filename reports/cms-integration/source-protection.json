@@ -1,0 +1,27 @@
+{
+  "original": {
+    "checked_files": 3750,
+    "changed_or_missing": [],
+    "scope": "Prior source-only baseline exclusions apply."
+  },
+  "foundation": {
+    "checked_files": 247,
+    "changed_or_missing": [],
+    "scope": "Prior source-only baseline exclusions apply."
+  },
+  "owner_historical_snapshot": {
+    "checked_files": 167,
+    "changed_or_missing": [],
+    "current_owner_branch_verified": false
+  },
+  "frozen_integration_packages": {
+    "unchanged": [
+      "C07_ADAPTER_HANDOFF.zip",
+      "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+      "CMS_AGENT_TRIVENI_REMAINING_WORK_HANDOFF.zip",
+      "screenshots/promovault-training-screenshots.zip",
+      "screenshots/dam-qa/tools/FFmpeg_9.1_X64_portable_en-US.zip"
+    ]
+  },
+  "CMS_Enhancement": "No writes issued to C:/Users/Chinthala Triveni/CMS; no full baseline hash claim."
+}

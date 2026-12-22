@@ -1,0 +1,23 @@
+{
+  "original": {
+    "root": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS - ORIGINAL",
+    "checked_files": 3750,
+    "changed": [],
+    "missing": [],
+    "added": []
+  },
+  "foundation": {
+    "root": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local",
+    "checked_files": 247,
+    "changed": [],
+    "missing": [],
+    "added": []
+  },
+  "owner_snapshot": {
+    "root": "C:\\Users\\Chinthala Triveni\\Documents\\ChatGPT\\CMS-AGENTS\\inspection-evidence\\agent-studio\\src",
+    "checked_files": 167,
+    "changed": [],
+    "missing": []
+  },
+  "scope_note": "SHA-256 source/package comparison; excludes .git, dependencies, virtual environments, caches, dist, reports, c07 preparation and environment files. Owner snapshot uses the prior C07 read-only baseline, not a live remote branch."
+}

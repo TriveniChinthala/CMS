@@ -1,0 +1,20 @@
+{
+  "scope": "eu_and_eea",
+  "include_eea": true,
+  "description": "EU-27 Member States + 3 EEA EFTA States for EMA centralized regulatory rules matching",
+  "eu_member_states": [
+    "AUT", "BEL", "BGR", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN",
+    "FRA", "GRC", "HRV", "HUN", "IRL", "ITA", "LTU", "LUX", "LVA", "MLT",
+    "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "SWE"
+  ],
+  "eea_efta_states": [
+    "ISL", "LIE", "NOR"
+  ],
+  "all_matching_states": [
+    "AUT", "BEL", "BGR", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN",
+    "FRA", "GRC", "HRV", "HUN", "IRL", "ITA", "LTU", "LUX", "LVA", "MLT",
+    "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "SWE",
+    "ISL", "LIE", "NOR"
+  ]
+}
+

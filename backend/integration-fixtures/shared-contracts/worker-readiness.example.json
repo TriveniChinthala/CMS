@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "database": {"host":"127.0.0.1","port":5432,"name":"cms_agent_cms_integration_test","role":"REPLACE_WITH_DBA_APPROVED_WORKER_LOGIN","server_major":null},
+  "queues":{"requests_url":"https://sqs.example.invalid/account/requests","responses_url":"https://sqs.example.invalid/account/responses","region":"REPLACE_WITH_APPROVED_REGION"},
+  "artifacts":{"bucket":"REPLACE_WITH_EXISTING_ARTIFACT_BUCKET","region":"REPLACE_WITH_APPROVED_REGION","prefix":"agent-artifacts/"},
+  "source":{"bucket":"REPLACE_WITH_EXISTING_SOURCE_BUCKET","region":"REPLACE_WITH_APPROVED_REGION","prefixes":["REPLACE_WITH_TRUSTED_TENANT_PREFIX/"]},
+  "tools":[],
+  "pin_s3_versions":false,
+  "approvals":{"resolver":{"approved":false,"evidence":""},"source_contract":{"approved":false,"evidence":""},"retention":{"approved":false,"evidence":""}},
+  "worker":{"revision":"REPLACE_WITH_ACTUAL_DELIVERED_REVISION","canonical_workflow":false,"rls_store":false,"fenced_checkpoints":false,"response_outbox":false,"versioned_source_reads":false}
+}

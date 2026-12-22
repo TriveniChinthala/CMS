@@ -1,0 +1,161 @@
+name: Deploy QA to EC2
+
+on:
+  pull_request:
+    branches:
+      - qa
+    types:
+      - closed
+
+jobs:
+  test:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    # The backend suite (~160 files) runs one file at a time because the files
+    # share fixtures in one database; on one runner that took ~23 minutes.
+    # Four shards, each on its own runner with its own Postgres, keep that
+    # isolation and run the quarters side by side. The next job waits for all four.
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: root
+          POSTGRES_DB: wockhardt_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run backend test suite (shard ${{ matrix.shard }} of 4)
+        working-directory: backend
+        # Same command as `pnpm test` in backend/package.json, plus --test-shard.
+        run: >-
+          node --import tsx/esm --import ./tests/helpers/loadTestEnv.ts
+          --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/4
+          tests/*.test.ts tests/dam/*.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:root@localhost:5432/wockhardt_test
+
+  deploy:
+    needs: test
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    environment: dev
+    # One qa deploy at a time (same rule as dev). qa has its own group rather
+    # than sharing dev's: GitHub keeps only one waiting run per group, so a
+    # shared group would let a dev merge cancel a waiting qa deploy. dev and
+    # qa use separate folders, pm2 processes and web roots on the host, and
+    # neither builds there any more, so running side by side is safe.
+    concurrency:
+      group: deploy-qa-ec2
+      cancel-in-progress: false
+    env:
+      # The commit the PR merge put on qa: built here and checked out on the
+      # server, so both sides are the same code even if qa moves meanwhile.
+      DEPLOY_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+      BUNDLE_DIR: /tmp/cms-qa-deploy-${{ github.run_id }}
+
+    # Builds run here, not on the EC2 host (same change as deploy-dev.yml).
+    # The host is shared by dev, qa and a dev UI server; building the backend
+    # bundle there got esbuild killed for memory ("The service was stopped").
+    # The host now only installs runtime packages, unpacks and restarts.
+    # backend/build.mjs makes the bundle runnable from any folder (#234).
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build backend
+        working-directory: backend
+        run: pnpm run build
+
+      - name: Build frontend
+        working-directory: frontend
+        run: pnpm run build
+        env:
+          PORT: "5173"
+          BASE_PATH: /
+
+      # backend/assets and backend/pg-migrations are tracked in git, so the
+      # host's checkout already has them; only the build output travels.
+      - name: Package build
+        run: tar -czf deploy-qa.tgz backend/dist frontend/dist/public
+
+      - name: Copy build to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          source: deploy-qa.tgz
+          target: ${{ env.BUNDLE_DIR }}
+
+      - name: Install build on EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          envs: DEPLOY_SHA,BUNDLE_DIR
+          script: |
+            set -e
+
+            # Go to repository root
+            cd /data/apps/qa-app/CMS
+
+            git fetch origin
+            git checkout qa
+            git reset --hard "$DEPLOY_SHA"
+
+            # Runtime packages only (the backend bundle keeps native modules
+            # such as sharp external). Nothing is built on this host.
+            cd backend
+            pnpm install --frozen-lockfile
+            cd ..
+
+            # Replace the build output with the one built in CI. dist/ is
+            # untracked, so clear it first rather than unpacking over old files.
+            rm -rf backend/dist frontend/dist/public
+            tar -xzf "$BUNDLE_DIR/deploy-qa.tgz"
+            rm -rf "$BUNDLE_DIR"
+
+            # Web capture: Chrome for Testing + AppArmor profile. Near-instant once
+            # installed. Never fails the deploy — capture just stays off. Capture is
+            # enabled separately by WEB_CAPTURE_CHROME_PATH in backend/.env.
+            # PATH is passed through so sudo finds this user's node/npx.
+            sudo env "PATH=$PATH" bash scripts/install-web-capture-chrome.sh \
+              || echo "WARNING: web capture Chrome setup failed; capture stays off."
+
+            # Backend
+            pm2 restart cms-qa-backend
+
+            # Frontend
+            sudo rm -rf /var/www/html/qa/*
+            sudo cp -r frontend/dist/public/* /var/www/html/qa
+
+            sudo chown -R ubuntu:ubuntu /var/www/html/qa

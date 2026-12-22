@@ -1,0 +1,140 @@
+[
+  {
+    "path": "CMS_AGENT_BACKEND_API_HANDOFF.md",
+    "change": "modified",
+    "sha256": "75eda9c4e84bfea07a66f5e6890dee9ffc9424c9c2b5f15fc9d45a8c6740e61e",
+    "bytes": 20808
+  },
+  {
+    "path": "CMS_AGENT_CMS_INTEGRATION_REPORT.md",
+    "change": "added",
+    "sha256": "e8f6d85a8e10a47c3f66a0ba3cc04431de2cbfa3ba446d973c23a859093e3599",
+    "bytes": 18402
+  },
+  {
+    "path": "CMS_AGENT_CONFIGURATION_EXAMPLE.md",
+    "change": "added",
+    "sha256": "3d487dc271d5969122f9b7d82171e42039a0f55360e35b53d9055796fc47c6a2",
+    "bytes": 2237
+  },
+  {
+    "path": "CMS_AGENT_DEPLOYMENT_READINESS.md",
+    "change": "added",
+    "sha256": "e534ed3d3d27336024175f84bf101b520a1ba3fb76c0a8199b9e455a7b0065e4",
+    "bytes": 7896
+  },
+  {
+    "path": "CMS_AGENT_E2E_ACCEPTANCE_TEST_PLAN.md",
+    "change": "added",
+    "sha256": "bcb50eb1835e743a83ffa3427a51546e82a26fd761b7f393f5efe1d4e4dd92e7",
+    "bytes": 10377
+  },
+  {
+    "path": "CMS_AGENT_FRONTEND_HANDOFF.md",
+    "change": "modified",
+    "sha256": "147603fc25c0d1e6ba618910827ee760d90bce0cfc3de58dc7306239ea90c569",
+    "bytes": 10549
+  },
+  {
+    "path": "CMS_AGENT_SHARED_CONTRACT_DECISIONS.md",
+    "change": "added",
+    "sha256": "205ca62cce19b468ad73ecd4077f5d67dea830aaeb9c2ea922d490030815058f",
+    "bytes": 14710
+  },
+  {
+    "path": "backend/integration-fixtures/pdf-reader-smoke.yaml",
+    "change": "added",
+    "sha256": "d9d6f2c46abdad5861ed152a941365cce52e7f786678d22bf1fb94ad0853889d",
+    "bytes": 488
+  },
+  {
+    "path": "backend/integration-fixtures/pi-two-tools.yaml",
+    "change": "added",
+    "sha256": "1342191f5d5ecf9178277caaabafa718981bc4140ca9001e99c641198caa7372",
+    "bytes": 915
+  },
+  {
+    "path": "backend/integration-fixtures/README.md",
+    "change": "added",
+    "sha256": "914a9688c173f4fcfeaa02f9fedfa341c6cb7c7e23d78d6603d9e9cb6f613301",
+    "bytes": 2271
+  },
+  {
+    "path": "backend/proposals/agent-worker-access/tenant_resolver.PROPOSED.sql",
+    "change": "added",
+    "sha256": "25b6c24bcbe400f29b5c4c5f1b4c4c1c65cc09f851be944acf0ea84ffb63a0fe",
+    "bytes": 4552
+  },
+  {
+    "path": "backend/scripts/verifyCmsIntegrationMigrations.mts",
+    "change": "added",
+    "sha256": "df3b44d8055a33ed5c99c08c59e7b84dec160c9ec964e4ecc8d834a30cc56bec",
+    "bytes": 4190
+  },
+  {
+    "path": "backend/src/config/env.ts",
+    "change": "modified",
+    "sha256": "1a2fcfa67de6a01cb308345b44d766634799b933629ba6db871b8fbbe92dde7a",
+    "bytes": 24156
+  },
+  {
+    "path": "backend/src/db/pg-privileged/agent_worker_role.sql",
+    "change": "modified",
+    "sha256": "dd3a281d4ac531e50adbf55ae7c9c40fbf1a39a06cb7b725e9e5f1379fc0b8b3",
+    "bytes": 1814
+  },
+  {
+    "path": "backend/src/services/agentStudio/artifacts.ts",
+    "change": "modified",
+    "sha256": "653fd4b944e940922f1bd012d764204f205367530eef563d28310831dc7fb1ba",
+    "bytes": 1577
+  },
+  {
+    "path": "backend/src/services/agentStudio/featureBridge.ts",
+    "change": "modified",
+    "sha256": "0692b0bd44faf1363fc3cf32138d7d810c35cab8da608d9a6c0563cd80704801",
+    "bytes": 2525
+  },
+  {
+    "path": "backend/src/services/agentStudio/jobs.ts",
+    "change": "modified",
+    "sha256": "c4dc0eb4e8b864ded59cca2f0882d51cfb434a465506c1df5f35a221423de8e6",
+    "bytes": 32303
+  },
+  {
+    "path": "backend/src/services/agentStudio/runtime.ts",
+    "change": "modified",
+    "sha256": "4bd741cf5f600e1c03d6a7778c4b1f9c9f3214904de03ffdc85ddc0d4b6ce077",
+    "bytes": 1806
+  },
+  {
+    "path": "backend/src/services/agentStudio/runtimeConfig.ts",
+    "change": "added",
+    "sha256": "fe397f5e8640298e742df7e4e559c4d7fa9e75f3107e4c98b056b0b601c271ec",
+    "bytes": 1035
+  },
+  {
+    "path": "backend/src/services/agentStudio/sourceIdentity.ts",
+    "change": "added",
+    "sha256": "ce9e40273c8a558822cbf3b29ad1a2395f34a6e9696ca637cad8348e4f456704",
+    "bytes": 1602
+  },
+  {
+    "path": "backend/tests/agentStudioCmsIntegration.test.ts",
+    "change": "added",
+    "sha256": "53503cb68361d433984b383e0c51f9dad0188dfb6f909b9750a7677a9a2ba1f7",
+    "bytes": 29538
+  },
+  {
+    "path": "frontend/src/features/agent-studio/jobs/JobResults.tsx",
+    "change": "modified",
+    "sha256": "e21346ae7c623262c7439bb5c4483727c43931bcfc516e790b87a27a4de2acd8",
+    "bytes": 4027
+  },
+  {
+    "path": "scratchpad/triveni-ui-harness/browser.test.mjs",
+    "change": "modified",
+    "sha256": "5d6c2ebc321e3c84b5cddbe3fd28394f871f6186efdfc889af7e447e42500a4e",
+    "bytes": 23673
+  }
+]

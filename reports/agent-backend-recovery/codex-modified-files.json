@@ -1,0 +1,202 @@
+[
+    {
+        "file":  "backend\\src\\app.ts",
+        "change":  "modified",
+        "sha256":  "6db875b8dd9d5051e8b72b145d4e71ffbb2f2dc061271502cc474b9a817df765"
+    },
+    {
+        "file":  "backend\\src\\db\\pg-migrations\\202_agent_integrity_hardening.sql",
+        "change":  "created",
+        "sha256":  "58b4432fec7714dfe92dbe8c6ef873446ec433f449ae87d125ab7fdf16f9b335"
+    },
+    {
+        "file":  "backend\\src\\index.ts",
+        "change":  "modified",
+        "sha256":  "97764020e34f5affad07b181cd5367df49add33e3e0232681bdf64808b70e277"
+    },
+    {
+        "file":  "backend\\src\\mcp\\tools.ts",
+        "change":  "modified",
+        "sha256":  "3b484bf5f4c7dab36b362f5b834e0b2232a6107652af4faa423cbef4de3a4c5e"
+    },
+    {
+        "file":  "backend\\src\\routes\\admin\\reference\\pi-documents.ts",
+        "change":  "modified",
+        "sha256":  "86a1b0b8608ce9f5d5a16eeae4d743d2b3fefb756b3e894a115f844c3a15292f"
+    },
+    {
+        "file":  "backend\\src\\routes\\agentApprovals.ts",
+        "change":  "created",
+        "sha256":  "8a154f917a317823e5e8bd9954e511419ae9f00eaeaeb0b592439476482800d3"
+    },
+    {
+        "file":  "backend\\src\\routes\\agentJobs.ts",
+        "change":  "created",
+        "sha256":  "83cf3f3fe2e1537d14a41f7eca581ab3d8fac79ea91591afecbe754259f4ba99"
+    },
+    {
+        "file":  "backend\\src\\routes\\agentStudio.ts",
+        "change":  "modified",
+        "sha256":  "ec466265fcaa1a6f99abef8eadbb2518da847fa3f8fea2667885c0cc3698691a"
+    },
+    {
+        "file":  "backend\\src\\routes\\index.ts",
+        "change":  "modified",
+        "sha256":  "d857e03bd334ea9ccc147a441b14e19ce437a674500cf269c2cb612953f86d45"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\agentDb.ts",
+        "change":  "modified",
+        "sha256":  "e73b20ed6d55caf8f30832986614f49165642172febe9b7b0ce935c172a12e49"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\agents.ts",
+        "change":  "modified",
+        "sha256":  "dec03d8a9ce67a234fa8bdc59155a56d433126fd23071fe75cad7b9105d479e1"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\approvals.ts",
+        "change":  "created",
+        "sha256":  "c105ad8b6f790987c817c974aeef34892dd0facc5c45673edfbb6eda86cffad6"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\artifacts.ts",
+        "change":  "created",
+        "sha256":  "ddee7cfc87fdcce2f21ebbe2e680d1c468a382f846e251f200c9abf751bd1cfe"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\bindings.ts",
+        "change":  "modified",
+        "sha256":  "76e8f3ec15099aad5ae1a347136b9e8154dee0d1f469d5112f3a5fbc605d257e"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\featureBridge.ts",
+        "change":  "created",
+        "sha256":  "da03c6eb87eb0e5d003a5462b8d538e55f73201a3255944d60a456536b3bbdf0"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\http.ts",
+        "change":  "created",
+        "sha256":  "1c6f85ee8ebffbd0bf3eb96a23bf3bf27b97225d2066ce81a26d2eca9c04f77c"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\importers.ts",
+        "change":  "created",
+        "sha256":  "d73cead1cd27ba2ebfbfdbfe6b647eb59b516aeb0fbc01464633578476195774"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\jobs.ts",
+        "change":  "modified",
+        "sha256":  "67833c9e7785e5b08ce36b8adceef348a64edc44559c58c47a4e710d8614263d"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\modelsAndPrompts.ts",
+        "change":  "modified",
+        "sha256":  "7bda8d7dd96a993bfa208816d78b504c7206dc32837e9db699248e74141d1209"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\nlGenerator.ts",
+        "change":  "created",
+        "sha256":  "ee2f918cae138ef073b91903ef79f2d5366660b15d883d31fb17bec452486770"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\observability.ts",
+        "change":  "created",
+        "sha256":  "8298515c62ae24dcf8eb288d69a3aaf3a6deb16ee1333a13e7e7e3691fa51d6a"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\outboxDispatcher.ts",
+        "change":  "created",
+        "sha256":  "8c9ba463af31da4ae156e82fcd9127f9edffad10dc80acccb09a501543fa2b9e"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\responseConsumer.ts",
+        "change":  "created",
+        "sha256":  "89438ac77f3c74234f81b2a7dc4a01405bc37b3125c9e1fa9a163dcfc52cccab"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\runtime.ts",
+        "change":  "created",
+        "sha256":  "83b839cfb76bace936250a5f6d0272b1ae8190b2c1d385e0f623d81f1392876d"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\specValidator.ts",
+        "change":  "modified",
+        "sha256":  "daecc88e3a893161c4f054d427ea143e6f4a6eacf4919e857cf2ff227870318c"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\sqsAdapter.ts",
+        "change":  "modified",
+        "sha256":  "a5d0205941e7830adfcf711ad6a2f3690b329f56861d31868a497980d3a41cd2"
+    },
+    {
+        "file":  "backend\\src\\services\\agentStudio\\usage.ts",
+        "change":  "created",
+        "sha256":  "31201b61747470285cac705586e9f058b31f7d2c4aac9e9e2a29f8dfc9caadb9"
+    },
+    {
+        "file":  "backend\\src\\services\\briefGenerator.ts",
+        "change":  "modified",
+        "sha256":  "bc031c813ea850aa8cdeef9d5a1c3e3736c588432edcfd8d585ebc5a48255964"
+    },
+    {
+        "file":  "backend\\src\\services\\crossTenantCopy.ts",
+        "change":  "modified",
+        "sha256":  "1f1147703ecf4be1446333704fefce7aa5cd89b9161ad2892733ec55699af977"
+    },
+    {
+        "file":  "backend\\src\\services\\documentBulkUpload.ts",
+        "change":  "modified",
+        "sha256":  "20d0eb0a3e79743cb17a3201f8e684b75af592d711d51a40dc08786d5b38e6e1"
+    },
+    {
+        "file":  "backend\\src\\services\\documentCopy.ts",
+        "change":  "modified",
+        "sha256":  "9fe0bc0adf9f59954eb41f12a092e893d15d6a600839a629cd381e88890e4acb"
+    },
+    {
+        "file":  "backend\\src\\services\\piDocuments.ts",
+        "change":  "created",
+        "sha256":  "9b900643c3c46cbd0a3981ef34c89313423d546c0285d7049cb1e7959204c8e8"
+    },
+    {
+        "file":  "backend\\src\\services\\storageConfig.ts",
+        "change":  "modified",
+        "sha256":  "04c2394014f3e7700151d7f50a7b5f1642bfdb99d14ab8d44e95fe87fde565d1"
+    },
+    {
+        "file":  "backend\\tests\\agentStudioC08.test.ts",
+        "change":  "modified",
+        "sha256":  "3ba91371f14957622e2efda666b8461f04863347a0b01e71f6a5079902b81ff2"
+    },
+    {
+        "file":  "backend\\tests\\agentStudioLifecycle.test.ts",
+        "change":  "created",
+        "sha256":  "121d7031d5d3f612a43b64e19141254c8cef721b2e31d413c3f9856913938994"
+    },
+    {
+        "file":  "backend\\tests\\agentStudioMount.test.ts",
+        "change":  "created",
+        "sha256":  "e35af84ba91ebf7b65d2c66d2bce05be5eafd16113cee082f4204a65439b4b88"
+    },
+    {
+        "file":  "backend\\tests\\agentStudioYamlSafety.test.ts",
+        "change":  "created",
+        "sha256":  "2f039e1da8959ffcb7a8490421f475d8b65935cae3475a5d7a032aa420456abb"
+    },
+    {
+        "file":  "backend\\tests\\claimsHarvestAcceptRoute.test.ts",
+        "change":  "modified",
+        "sha256":  "c4b37754f70c9d68ddc0f83c9aaaaeb3e5fef0bcccd49ada8ecb113cae269402"
+    },
+    {
+        "file":  "backend\\tests\\claimsHarvestBatchRoute.test.ts",
+        "change":  "modified",
+        "sha256":  "f2029cd536c97b5a6b584c1cfbde3d04243f57f164dda3c768df6c98bff00e60"
+    },
+    {
+        "file":  "backend/scripts/verifyAgentMigrations.mts",
+        "change":  "created",
+        "sha256":  "7513b8c623d3a52b503fb4c9e1fcd5dfdba9bbd4244c9a0485919f612a0672d2"
+    }
+]

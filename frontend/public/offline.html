@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline — Sciagen CMS</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    main { max-width: 26rem; text-align: center; }
+    img { width: 64px; height: 64px; border-radius: 14px; }
+    h1 { font-size: 1.25rem; margin: 20px 0 8px; }
+    p { font-size: 0.925rem; line-height: 1.6; color: #475569; margin: 0 0 10px; }
+    .note {
+      margin-top: 18px;
+      font-size: 0.8125rem;
+      color: #64748b;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+    button {
+      margin-top: 18px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.925rem;
+      color: #fff;
+      background: #FF3C00;
+      border: 0;
+      border-radius: 10px;
+      /* 44px tall: a real tap target on a phone. */
+      padding: 12px 22px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b1120; color: #e2e8f0; }
+      p { color: #94a3b8; }
+      .note { background: #111827; border-color: #1f2937; color: #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon-192.png" alt="" />
+    <h1>You're offline</h1>
+    <p>Sciagen CMS needs a connection to show documents, claims and approvals.</p>
+    <!--
+      Deliberately explicit. This app is an MLR record system: showing a cached
+      copy of an approval state that may since have changed would be worse than
+      showing nothing. The service worker caches the app SHELL so the app still
+      loads and can say this clearly — it does not cache document content, and
+      offline review is not supported.
+    -->
+    <div class="note">
+      Nothing has been lost. Reconnect and reopen the app — approvals, comments
+      and document content are always read live, never from an offline copy.
+    </div>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+
+dist/
+node_modules/
+email-outbox/
+uploads/
+# pg_dump output (scripts/backup-db.ts) — never commit a database dump
+backups/
+
+*.db-wal
+*.db-shm
+.env
+.env.local
+.env.*.local
+.cursor/

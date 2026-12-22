@@ -1,0 +1,1209 @@
+{
+  "schema_version": "2.0.0",
+  "source": "MLR_CMS_final_changes_v3_CMS_feature_guide.xlsx (Sheet: Final 484, Column F == CMS)",
+  "total_items": 108,
+  "counts_by_class": {
+    "C": 65,
+    "B": 38,
+    "A": 4,
+    "D": 1
+  },
+  "items": [
+    {
+      "item_number": 1,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 2,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 3,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 4,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 8,
+      "class": "B",
+      "providers": [
+        "pi_document",
+        "claims_library"
+      ],
+      "payload_path": "cms_context.pi.sections.CON.content, cms_context.claims.efficacy_claims",
+      "pre_mlr_action": "Class B: Compare position of CON text against pre_mlr.layout_analysis.claim_locations (verify order: contraindications before efficacy)",
+      "not_configured_rule": "needs_review (PI section CON or claims not configured)",
+      "dependency": "section_code: CON; pre_mlr layout analysis"
+    },
+    {
+      "item_number": 9,
+      "class": "C",
+      "providers": [
+        "claims_library"
+      ],
+      "payload_path": "cms_context.claims.items.claim_text, cms_context.claims.items.references",
+      "pre_mlr_action": "Class C: Supply approved claims and linked source trial references as ground truth; LLM judges material claims against them",
+      "not_configured_rule": "needs_review (claims or references not configured)",
+      "dependency": "claims_library setup"
+    },
+    {
+      "item_number": 26,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.WAR.content",
+      "pre_mlr_action": "Class C: Supply approved PI WAR text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section WAR not configured for brand/country)",
+      "dependency": "section_code: WAR"
+    },
+    {
+      "item_number": 28,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 29,
+      "class": "B",
+      "providers": [
+        "pi_document",
+        "claims_library"
+      ],
+      "payload_path": "cms_context.pi.sections.CON.content, cms_context.claims.efficacy_claims",
+      "pre_mlr_action": "Class B: Compare position of CON text against pre_mlr.layout_analysis.claim_locations (verify order: contraindications before efficacy)",
+      "not_configured_rule": "needs_review (PI section CON or claims not configured)",
+      "dependency": "section_code: CON; pre_mlr layout analysis"
+    },
+    {
+      "item_number": 45,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.CON.content",
+      "pre_mlr_action": "Class C: Supply approved PI CON text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section CON not configured for brand/country)",
+      "dependency": "section_code: CON"
+    },
+    {
+      "item_number": 46,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.CON.content",
+      "pre_mlr_action": "Class C: Supply approved PI CON text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section CON not configured for brand/country)",
+      "dependency": "section_code: CON"
+    },
+    {
+      "item_number": 74,
+      "class": "C",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.disclaimer_text",
+      "pre_mlr_action": "Class C: Supply CMS brand disclaimer_text as ground truth; LLM verifies presence and semantic fidelity in material",
+      "not_configured_rule": "needs_review (disclaimer_text not configured in Brand Guidelines)",
+      "dependency": "brand_design_guidelines setup"
+    },
+    {
+      "item_number": 75,
+      "class": "B",
+      "providers": [
+        "pi_document",
+        "claims_library"
+      ],
+      "payload_path": "cms_context.document.pi_document_id, cms_context.references.isi_link",
+      "pre_mlr_action": "Class B: Verify presence of active PI link and ISI reference link in CMS metadata",
+      "not_configured_rule": "needs_review (no PI or ISI reference linked to document)",
+      "dependency": "PI / reference link"
+    },
+    {
+      "item_number": 77,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 79,
+      "class": "B",
+      "providers": [
+        "claims_library"
+      ],
+      "payload_path": "cms_context.claims.pairings",
+      "pre_mlr_action": "Class B: Compare efficacy claims in document against cms_context.claims.pairings to verify accompanying safety claim presence (Fair Balance)",
+      "not_configured_rule": "needs_review (claim pairings not configured for brand)",
+      "dependency": "claims_library setup"
+    },
+    {
+      "item_number": 83,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.DOS.content",
+      "pre_mlr_action": "Class C: Supply approved PI DOS text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section DOS not configured for brand/country)",
+      "dependency": "section_code: DOS"
+    },
+    {
+      "item_number": 90,
+      "class": "B",
+      "providers": [
+        "pi_document",
+        "claims_library"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content, cms_context.claims.efficacy_claims",
+      "pre_mlr_action": "Class B: Compare position of IND text against pre_mlr.layout_analysis.claim_locations (verify order: contraindications before efficacy)",
+      "not_configured_rule": "needs_review (PI section IND or claims not configured)",
+      "dependency": "section_code: IND; pre_mlr layout analysis"
+    },
+    {
+      "item_number": 91,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 92,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 94,
+      "class": "C",
+      "providers": [
+        "hcp_personas"
+      ],
+      "payload_path": "cms_context.personas.items",
+      "pre_mlr_action": "Class C: Supply target HCP persona (specialty, clinical_depth, terminology_level); LLM evaluates tone appropriateness",
+      "not_configured_rule": "needs_review (no HCP personas configured)",
+      "dependency": "hcp_personas setup"
+    },
+    {
+      "item_number": 123,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.DOS.content",
+      "pre_mlr_action": "Class C: Supply approved PI DOS text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section DOS not configured for brand/country)",
+      "dependency": "section_code: DOS"
+    },
+    {
+      "item_number": 126,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 136,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 139,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 141,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.WAR.content",
+      "pre_mlr_action": "Class C: Supply approved PI WAR text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section WAR not configured for brand/country)",
+      "dependency": "section_code: WAR"
+    },
+    {
+      "item_number": 144,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 151,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 166,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 172,
+      "class": "C",
+      "providers": [
+        "claims_library"
+      ],
+      "payload_path": "cms_context.claims.items.claim_text, cms_context.claims.items.references",
+      "pre_mlr_action": "Class C: Supply approved claims and linked source trial references as ground truth; LLM judges material claims against them",
+      "not_configured_rule": "needs_review (claims or references not configured)",
+      "dependency": "claims_library setup"
+    },
+    {
+      "item_number": 199,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document",
+      "pre_mlr_action": "Class B: Compare CMS metadata value with pre_mlr material extractor",
+      "not_configured_rule": "needs_review (metadata not configured)",
+      "dependency": "none"
+    },
+    {
+      "item_number": 207,
+      "class": "B",
+      "providers": [
+        "publishing_channels"
+      ],
+      "payload_path": "cms_context.publishing_channels.channels",
+      "pre_mlr_action": "Class B: Compare document target audience/type with cms_context.publishing_channels.channel_type (prescriber vs public)",
+      "not_configured_rule": "needs_review (publishing channels not configured)",
+      "dependency": "none (operational channel mapping)"
+    },
+    {
+      "item_number": 219,
+      "class": "C",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.disclaimer_text",
+      "pre_mlr_action": "Class C: Supply CMS brand disclaimer_text as ground truth; LLM verifies presence and semantic fidelity in material",
+      "not_configured_rule": "needs_review (disclaimer_text not configured in Brand Guidelines)",
+      "dependency": "brand_design_guidelines setup"
+    },
+    {
+      "item_number": 221,
+      "class": "C",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.disclaimer_text",
+      "pre_mlr_action": "Class C: Supply CMS brand disclaimer_text as ground truth; LLM verifies presence and semantic fidelity in material",
+      "not_configured_rule": "needs_review (disclaimer_text not configured in Brand Guidelines)",
+      "dependency": "brand_design_guidelines setup"
+    },
+    {
+      "item_number": 222,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.type_sizes",
+      "pre_mlr_action": "Class B: Compare CMS font size minimums with pre_mlr.pdf_extractor.detected_font_sizes_pt",
+      "not_configured_rule": "needs_review (type sizes not configured)",
+      "dependency": "pre_mlr typography extraction"
+    },
+    {
+      "item_number": 226,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 228,
+      "class": "A",
+      "providers": [
+        "asset_rights_and_metadata"
+      ],
+      "payload_path": "cms_context.validators.asset_rights",
+      "pre_mlr_action": "Class A: Pass through CMS validator result from publish/validate (check: asset_rights; pass if license_expiry_date > now)",
+      "not_configured_rule": "needs_review (no asset_rights record found)",
+      "dependency": "none (automated CMS validator)"
+    },
+    {
+      "item_number": 249,
+      "class": "B",
+      "providers": [
+        "asset_rights_and_metadata"
+      ],
+      "payload_path": "cms_context.assets.items.alt_text, cms_context.assets.items.captions",
+      "pre_mlr_action": "Class B: Compare document image count with cms_context.assets.items to verify presence of alt_text and captions for accessibility",
+      "not_configured_rule": "needs_review (assets or alt text not configured in DAM)",
+      "dependency": "DAM asset link"
+    },
+    {
+      "item_number": 256,
+      "class": "A",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.validators.regulatory_checks_international",
+      "pre_mlr_action": "Class A: Pass through CMS validator result from regulatory-checks/run (auto_check_result across international country rules)",
+      "not_configured_rule": "needs_review (no regulatory rules configured for target countries)",
+      "dependency": "country_rules (automated_text/metadata)"
+    },
+    {
+      "item_number": 257,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 275,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.approved_colors",
+      "pre_mlr_action": "Class B: Compare CMS approved_colors with pre_mlr.layout_analysis.detected_palette_hex",
+      "not_configured_rule": "needs_review (brand colors not configured)",
+      "dependency": "pre_mlr color analysis"
+    },
+    {
+      "item_number": 276,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.logo_position",
+      "pre_mlr_action": "Class B: Compare CMS logo_position with pre_mlr.layout_analysis.detected_logo_position",
+      "not_configured_rule": "needs_review (logo_position not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 277,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.approved_fonts",
+      "pre_mlr_action": "Class B: Compare CMS approved_fonts with pre_mlr.pdf_extractor.detected_embedded_fonts",
+      "not_configured_rule": "needs_review (brand fonts not configured)",
+      "dependency": "pre_mlr typography extraction"
+    },
+    {
+      "item_number": 278,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.type_sizes",
+      "pre_mlr_action": "Class B: Compare CMS font size minimums with pre_mlr.pdf_extractor.detected_font_sizes_pt",
+      "not_configured_rule": "needs_review (type sizes not configured)",
+      "dependency": "pre_mlr typography extraction"
+    },
+    {
+      "item_number": 279,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 280,
+      "class": "C",
+      "providers": [
+        "brand_voice_guidelines"
+      ],
+      "payload_path": "cms_context.brand_voice.tone, cms_context.brand_voice.sample_text, cms_context.brand_voice.preferred_terms",
+      "pre_mlr_action": "Class C: Supply CMS brand voice tone and sample_text as reference; LLM evaluates creative writing style against it",
+      "not_configured_rule": "needs_review (brand_voice_guidelines not configured for brand)",
+      "dependency": "brand_voice_guidelines setup"
+    },
+    {
+      "item_number": 281,
+      "class": "C",
+      "providers": [
+        "hcp_personas"
+      ],
+      "payload_path": "cms_context.personas.items",
+      "pre_mlr_action": "Class C: Supply target HCP persona (specialty, clinical_depth, terminology_level); LLM evaluates tone appropriateness",
+      "not_configured_rule": "needs_review (no HCP personas configured)",
+      "dependency": "hcp_personas setup"
+    },
+    {
+      "item_number": 282,
+      "class": "C",
+      "providers": [
+        "brand_voice_guidelines"
+      ],
+      "payload_path": "cms_context.brand_voice.tone, cms_context.brand_voice.sample_text, cms_context.brand_voice.preferred_terms",
+      "pre_mlr_action": "Class C: Supply CMS brand voice tone and sample_text as reference; LLM evaluates creative writing style against it",
+      "not_configured_rule": "needs_review (brand_voice_guidelines not configured for brand)",
+      "dependency": "brand_voice_guidelines setup"
+    },
+    {
+      "item_number": 283,
+      "class": "C",
+      "providers": [
+        "brand_voice_guidelines"
+      ],
+      "payload_path": "cms_context.brand_voice.tone, cms_context.brand_voice.sample_text, cms_context.brand_voice.preferred_terms",
+      "pre_mlr_action": "Class C: Supply CMS brand voice tone and sample_text as reference; LLM evaluates creative writing style against it",
+      "not_configured_rule": "needs_review (brand_voice_guidelines not configured for brand)",
+      "dependency": "brand_voice_guidelines setup"
+    },
+    {
+      "item_number": 284,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 286,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 290,
+      "class": "B",
+      "providers": [
+        "document_metadata",
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.document.document_type_code, cms_context.brief.specs",
+      "pre_mlr_action": "Class B: Compare document page count/word count from pre_mlr.pdf_extractor against cms_context.brief.specs and content_taxonomy limits",
+      "not_configured_rule": "needs_review (brief specs or document type not configured)",
+      "dependency": "brief_specs; document_type"
+    },
+    {
+      "item_number": 300,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 309,
+      "class": "B",
+      "providers": [
+        "asset_rights_and_metadata"
+      ],
+      "payload_path": "cms_context.assets.items.resolution_dpi, cms_context.assets.items.dimensions",
+      "pre_mlr_action": "Class B: Compare asset resolution/dimensions in CMS DAM with pre_mlr image analysis thresholds",
+      "not_configured_rule": "needs_review (asset technical metadata not configured)",
+      "dependency": "DAM asset upload"
+    },
+    {
+      "item_number": 312,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.type_sizes",
+      "pre_mlr_action": "Class B: Compare CMS font size minimums with pre_mlr.pdf_extractor.detected_font_sizes_pt",
+      "not_configured_rule": "needs_review (type sizes not configured)",
+      "dependency": "pre_mlr typography extraction"
+    },
+    {
+      "item_number": 314,
+      "class": "B",
+      "providers": [
+        "asset_rights_and_metadata"
+      ],
+      "payload_path": "cms_context.assets.items.alt_text, cms_context.assets.items.captions",
+      "pre_mlr_action": "Class B: Compare document image count with cms_context.assets.items to verify presence of alt_text and captions for accessibility",
+      "not_configured_rule": "needs_review (assets or alt text not configured in DAM)",
+      "dependency": "DAM asset link"
+    },
+    {
+      "item_number": 317,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 327,
+      "class": "B",
+      "providers": [
+        "document_metadata",
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.document.document_type_code, cms_context.brief.specs",
+      "pre_mlr_action": "Class B: Compare document page count/word count from pre_mlr.pdf_extractor against cms_context.brief.specs and content_taxonomy limits",
+      "not_configured_rule": "needs_review (brief specs or document type not configured)",
+      "dependency": "brief_specs; document_type"
+    },
+    {
+      "item_number": 328,
+      "class": "B",
+      "providers": [
+        "document_metadata",
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.document.document_type_code, cms_context.brief.specs",
+      "pre_mlr_action": "Class B: Compare document page count/word count from pre_mlr.pdf_extractor against cms_context.brief.specs and content_taxonomy limits",
+      "not_configured_rule": "needs_review (brief specs or document type not configured)",
+      "dependency": "brief_specs; document_type"
+    },
+    {
+      "item_number": 332,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 333,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 334,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.approved_fonts",
+      "pre_mlr_action": "Class B: Compare CMS approved_fonts with pre_mlr.pdf_extractor.detected_embedded_fonts",
+      "not_configured_rule": "needs_review (brand fonts not configured)",
+      "dependency": "pre_mlr typography extraction"
+    },
+    {
+      "item_number": 340,
+      "class": "C",
+      "providers": [
+        "hcp_personas"
+      ],
+      "payload_path": "cms_context.personas.items",
+      "pre_mlr_action": "Class C: Supply target HCP persona (specialty, clinical_depth, terminology_level); LLM evaluates tone appropriateness",
+      "not_configured_rule": "needs_review (no HCP personas configured)",
+      "dependency": "hcp_personas setup"
+    },
+    {
+      "item_number": 341,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 342,
+      "class": "C",
+      "providers": [
+        "briefs_and_campaigns"
+      ],
+      "payload_path": "cms_context.brief.key_messages, cms_context.campaign.objective",
+      "pre_mlr_action": "Class C: Supply campaign objective and brief key messages (KM-1..5); LLM evaluates message alignment and brand positioning",
+      "not_configured_rule": "needs_review (brief or campaign not configured for document)",
+      "dependency": "brief_and_campaign setup"
+    },
+    {
+      "item_number": 346,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 349,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 359,
+      "class": "B",
+      "providers": [
+        "asset_rights_and_metadata"
+      ],
+      "payload_path": "cms_context.assets.items.resolution_dpi, cms_context.assets.items.dimensions",
+      "pre_mlr_action": "Class B: Compare asset resolution/dimensions in CMS DAM with pre_mlr image analysis thresholds",
+      "not_configured_rule": "needs_review (asset technical metadata not configured)",
+      "dependency": "DAM asset upload"
+    },
+    {
+      "item_number": 363,
+      "class": "C",
+      "providers": [
+        "claims_library"
+      ],
+      "payload_path": "cms_context.claims.items.claim_text, cms_context.claims.items.references",
+      "pre_mlr_action": "Class C: Supply approved claims and linked source trial references as ground truth; LLM judges material claims against them",
+      "not_configured_rule": "needs_review (claims or references not configured)",
+      "dependency": "claims_library setup"
+    },
+    {
+      "item_number": 389,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 390,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 391,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 392,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 393,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 394,
+      "class": "A",
+      "providers": [
+        "document_lifecycle_and_re_review"
+      ],
+      "payload_path": "cms_context.validators.translation_currency",
+      "pre_mlr_action": "Class A: Pass through CMS validator result from publish/validate (check: translation; pass if approved translation exists for country)",
+      "not_configured_rule": "needs_review (no translations configured for document)",
+      "dependency": "none (automated CMS validator)"
+    },
+    {
+      "item_number": 395,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 397,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 398,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 399,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 400,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 401,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 402,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.DOS.content",
+      "pre_mlr_action": "Class C: Supply approved PI DOS text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section DOS not configured for brand/country)",
+      "dependency": "section_code: DOS"
+    },
+    {
+      "item_number": 403,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.DOS.content",
+      "pre_mlr_action": "Class C: Supply approved PI DOS text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section DOS not configured for brand/country)",
+      "dependency": "section_code: DOS"
+    },
+    {
+      "item_number": 404,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 405,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.WAR.content",
+      "pre_mlr_action": "Class C: Supply approved PI WAR text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section WAR not configured for brand/country)",
+      "dependency": "section_code: WAR"
+    },
+    {
+      "item_number": 406,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 407,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.ADV.content",
+      "pre_mlr_action": "Class C: Supply approved PI ADV text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section ADV not configured for brand/country)",
+      "dependency": "section_code: ADV"
+    },
+    {
+      "item_number": 432,
+      "class": "C",
+      "providers": [
+        "hcp_personas"
+      ],
+      "payload_path": "cms_context.personas.items",
+      "pre_mlr_action": "Class C: Supply target HCP persona (specialty, clinical_depth, terminology_level); LLM evaluates tone appropriateness",
+      "not_configured_rule": "needs_review (no HCP personas configured)",
+      "dependency": "hcp_personas setup"
+    },
+    {
+      "item_number": 436,
+      "class": "C",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.disclaimer_text",
+      "pre_mlr_action": "Class C: Supply CMS brand disclaimer_text as ground truth; LLM verifies presence and semantic fidelity in material",
+      "not_configured_rule": "needs_review (disclaimer_text not configured in Brand Guidelines)",
+      "dependency": "brand_design_guidelines setup"
+    },
+    {
+      "item_number": 439,
+      "class": "B",
+      "providers": [
+        "pi_document",
+        "claims_library"
+      ],
+      "payload_path": "cms_context.document.pi_document_id, cms_context.references.isi_link",
+      "pre_mlr_action": "Class B: Verify presence of active PI link and ISI reference link in CMS metadata",
+      "not_configured_rule": "needs_review (no PI or ISI reference linked to document)",
+      "dependency": "PI / reference link"
+    },
+    {
+      "item_number": 442,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 443,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 444,
+      "class": "A",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.validators.regulatory_checks_national",
+      "pre_mlr_action": "Class A: Pass through CMS validator result from regulatory-checks/run (auto_check_result for document target_country)",
+      "not_configured_rule": "needs_review (no regulatory rules configured for national target_country)",
+      "dependency": "country_rules: national"
+    },
+    {
+      "item_number": 445,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 449,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.IND.content",
+      "pre_mlr_action": "Class C: Supply approved PI IND text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section IND not configured for brand/country)",
+      "dependency": "section_code: IND"
+    },
+    {
+      "item_number": 450,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 451,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 452,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 453,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 454,
+      "class": "B",
+      "providers": [
+        "document_metadata"
+      ],
+      "payload_path": "cms_context.document.target_country, cms_context.document.languages",
+      "pre_mlr_action": "Class B: Compare CMS target_country/languages with pre_mlr.content_extractor.detected_market_and_language",
+      "not_configured_rule": "needs_review (target country or languages not set on document)",
+      "dependency": "document metadata"
+    },
+    {
+      "item_number": 455,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    },
+    {
+      "item_number": 456,
+      "class": "C",
+      "providers": [
+        "pi_document"
+      ],
+      "payload_path": "cms_context.pi.sections.WAR.content",
+      "pre_mlr_action": "Class C: Supply approved PI WAR text as ground-truth evidence; LLM judges material against it",
+      "not_configured_rule": "needs_review (PI section WAR not configured for brand/country)",
+      "dependency": "section_code: WAR"
+    },
+    {
+      "item_number": 458,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 465,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 466,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 468,
+      "class": "C",
+      "providers": [
+        "terminology_rules"
+      ],
+      "payload_path": "cms_context.terminology.rules",
+      "pre_mlr_action": "Class C: Supply CMS terminology rules (prohibited/preferred terms) as reference; LLM/scanner evaluates copy against them",
+      "not_configured_rule": "needs_review (no terminology rules configured for brand/country)",
+      "dependency": "terminology_rules setup"
+    },
+    {
+      "item_number": 473,
+      "class": "D",
+      "providers": [
+        "document_lifecycle_and_re_review"
+      ],
+      "payload_path": "cms_context.lifecycle.needs_pi_rereview_since",
+      "pre_mlr_action": "Class D: Attach CMS record as audit evidence (needs_re_review flag, needs_pi_rereview_since timestamp); never auto-pass",
+      "not_configured_rule": "needs_review (no PI rereview record in database)",
+      "dependency": "none (CMS audit flag)"
+    },
+    {
+      "item_number": 477,
+      "class": "B",
+      "providers": [
+        "brand_design_guidelines"
+      ],
+      "payload_path": "cms_context.brand_design.safety_section_min_pct",
+      "pre_mlr_action": "Class B: Compare CMS safety_section_min_pct with pre_mlr.layout_analysis.safety_area_pct",
+      "not_configured_rule": "needs_review (safety_section_min_pct not configured)",
+      "dependency": "pre_mlr layout analysis"
+    },
+    {
+      "item_number": 483,
+      "class": "C",
+      "providers": [
+        "regulatory_rules"
+      ],
+      "payload_path": "cms_context.regulatory.rules",
+      "pre_mlr_action": "Class C: Supply country regulatory rules and statutory guidance as reference; LLM evaluates compliance of material",
+      "not_configured_rule": "needs_review (regulatory rules not configured for country)",
+      "dependency": "regulatory_rules setup"
+    }
+  ]
+}

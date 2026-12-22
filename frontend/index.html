@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Roadmap #17: maximum-scale=1 removed. It blocks pinch-zoom, which is an
+         accessibility failure on a phone and is not needed now that the review
+         screen has a real responsive layout. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sciagen CMS</title>
+    <meta name="description" content="Sciagen CMS — pharma promotional content &amp; MLR compliance platform by Sciagen.ai." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Sciagen CMS" />
+    <meta property="og:description" content="Sciagen CMS — pharma promotional content &amp; MLR compliance platform by Sciagen.ai." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sciagen CMS" />
+    <meta name="twitter:description" content="Sciagen CMS — pharma promotional content &amp; MLR compliance platform by Sciagen.ai." />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- Roadmap #17 — Progressive Web App. The manifest is what makes the app
+         installable; theme-color tints the phone's status bar in standalone
+         mode. iOS still reads the apple-* meta tags above/below rather than the
+         manifest, so both are present. -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#FF3C00" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sciagen" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

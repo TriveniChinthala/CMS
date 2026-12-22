@@ -1,0 +1,79 @@
+{
+  "ready": false,
+  "checks": [
+    {
+      "code": "explicit_isolated_database",
+      "passed": true
+    },
+    {
+      "code": "same_database",
+      "passed": true
+    },
+    {
+      "code": "target_postgresql_runtime",
+      "passed": false
+    },
+    {
+      "code": "worker_identity_distinct_from_cms",
+      "passed": false
+    },
+    {
+      "code": "queue_configuration_valid",
+      "passed": false
+    },
+    {
+      "code": "same_request_queue",
+      "passed": false
+    },
+    {
+      "code": "same_response_queue",
+      "passed": false
+    },
+    {
+      "code": "same_queue_region",
+      "passed": false
+    },
+    {
+      "code": "same_artifact_storage",
+      "passed": false
+    },
+    {
+      "code": "same_source_storage",
+      "passed": false
+    },
+    {
+      "code": "exact_pdf_v2_metadata",
+      "passed": false
+    },
+    {
+      "code": "immutable_manifest_enabled_on_both",
+      "passed": false
+    },
+    {
+      "code": "resolver_approval_receipts",
+      "passed": false
+    },
+    {
+      "code": "source_contract_approval_receipts",
+      "passed": false
+    },
+    {
+      "code": "retention_approval_receipts",
+      "passed": false
+    },
+    {
+      "code": "reported_worker_capabilities",
+      "passed": false
+    }
+  ],
+  "scope": "Offline receipt comparison only; operator approvals and reported worker capabilities require actual DBA/owner verification."
+}
+node : (node:10728) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` 
+instead.
+At line:13 char:1
++ node --import tsx/esm scripts/agentIntegrationPreflight.mts --cms ../ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:10728) [D...oks()` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)

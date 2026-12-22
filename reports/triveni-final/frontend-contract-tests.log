@@ -1,0 +1,20 @@
+(node:23096) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ discovers nested shapes independently of workflow/tool names (1.5408ms)
+✔ preserves claim source identity, checksum and exact result path (0.4753ms)
+✔ requires explicit nonempty selection (0.4358ms)
+✔ rejects blocked/pending and duplicate claim identities (0.1916ms)
+✔ preserves original PI indices despite selected-row order and edits (0.2868ms)
+✔ blocks import while waiting approval, after replay, without permission or checksum (0.2536ms)
+✔ does not allow pairing with unselected proposals (0.181ms)
+✔ stops polling at every terminal state and continues during approval/resume (0.1487ms)
+✔ separates shared query caches by tenant and authenticated user (0.2544ms)
+✔ discovers proposals inside array-valued outputs with exact index paths (0.2782ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.0723

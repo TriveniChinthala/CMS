@@ -1,0 +1,199 @@
+# CMS Technical Mapping Specification: CMS Integration with Pre-MLR Review
+
+**Scope:** 108 checklist items from `MLR_CMS_final_changes_v3_CMS_feature_guide.xlsx` (Sheet: `Final 484`) where column F `Checked in` is exactly `CMS`.  
+**Class Breakdown:** Class A: 4, Class B: 38, Class C: 65, Class D: 1 (Item 473).  
+**Workspace:** `CMS_dev` (read-only design step; no schema, code, or seed data changes).
+
+---
+
+## 1. Reuse Analysis
+
+### Existing CMS Services Inspected
+1. **`backend/src/services/ai/document-context.ts` (`buildDocumentContext`)**:
+   - **What it already builds:** Assembles a grounded per-document context for AI Chat (Feature 4) and Reviewer Summary (Feature 5). It queries `documents` (metadata, dates, stage, risk score), `claims` (via `document_claims` + `claim_pi_sections`), `pi_sections` (joined with `pi_documents` by `brand_id` and `status='active'`), `regulatory_rules` (filtered by document countries and checked statuses), `terminology` (via `loadEffectiveTerminology`), `ai_precheck_findings`, `mlr_check_results`, `document_translations`, `document_transitions`, and `annotations`.
+   - **What can be reused:** 
+     - The database connection pooling and SQL queries for `documents`, `document_claims`, `document_translations`, and `pi_sections`.
+     - The `documentCountries(doc)` helper from `services/analytics/risk-scorer.ts` which normalizes `target_country` and `countries_json` to ISO alpha-3.
+     - The `loadEffectiveTerminology(tdb, scope)` service from `services/terminologyRules.ts`.
+   - **What is missing and must be added:**
+     - Brand Design Guidelines (`brand_design_guidelines`) are not queried in `document-context.ts`.
+     - Brand Voice Guidelines (`brand_voice_guidelines`) are not queried in `document-context.ts`.
+     - Creative Briefs (`briefs`) and Campaigns (`campaigns`) are not linked or queried.
+     - HCP Personas (`hcp_personas`) are not queried.
+     - DAM Assets (`assets`, `asset_rights`, `asset_captions`) are only partially queried for annotations, missing rights/captions.
+     - PI section resolution currently relies on `s.ordinal` and raw `section_name` without section code normalization (`IND`, `CON`, `DOS`, `WAR`, `ADV`).
+
+2. **`backend/src/services/ai/claims-harvest.ts` (`claims-harvest-batch.ts`)**:
+   - Proposes draft claims using LLMs and calls `createClaimDraft`. For our review pipeline, harvesting is not needed; we consume *approved* claims and *claim pairings* (`claim_pairings`) already verified in the Claims Library.
+
+3. **`backend/src/mcp/tools.ts`**:
+   - Implements MCP tool functions: `getBrandGuidelines(ctx, { brandId })`, `getRegulatoryRules(ctx, { countryCode })`, `getPIDocument(ctx, { brandId, countryCode })`, `getDocumentDetails(ctx, { documentId })`, `checkClaimCompliance(ctx, { claimText, countryCode })`.
+   - These tools illustrate direct database service access using `ctx.tdb` without user session overhead. The new Pre-MLR context provider should mirror this internal service architecture.
+
+---
+
+## 2. Provider Specification (12 Modular Providers)
+
+The CMS backend gathers evidence **once per review** by invoking service functions directly using `TenantDb` (no HTTP routes, avoiding session/token overhead).
+
+### 2.1 Provider Summary Table
+
+| Provider Name | CMS Tables & Source Files | Input Parameters | Output Summary | Status Returns | Item Count |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`document_metadata`** | `documents`, `content_taxonomy`, `stages`<br>`services/ai/document-context.ts` | `document_id, tenant_id` | Document identifiers, brand, countries, languages, document type, stage | `configured`<br>`partially_configured`<br>`not_configured` | 8 (Class B) |
+| **`pi_document`** | `pi_documents`, `pi_sections`<br>`services/piPropagation.ts` | `document_id, tenant_id, brand_id, target_country` | Active PI version, effective date, normalized sections (IND, CON, DOS, WAR, ADV) | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 26 (Class B: 3, Class C: 23) |
+| **`claims_library`** | `claims`, `document_claims`, `claim_references`, `claim_pairings`<br>`services/claimLibrary.ts`, `services/fairBalance.ts` | `document_id, tenant_id, brand_id` | Approved claims, source document trial citations, PI section links, efficacy-safety pairings | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 6 (Class B: 3, Class C: 3) |
+| **`brand_design_guidelines`** | `brand_design_guidelines`<br>`services/brandDesignGuidelines.ts` | `tenant_id, brand_id` | Approved colors, fonts, font sizes, logo position, header/footer mm, safety section min %, disclaimer text | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 20 (Class B: 15, Class C: 5) |
+| **`brand_voice_guidelines`** | `brand_voice_guidelines`<br>`services/brandVoiceScoring.ts`, `mcp/tools.ts` | `tenant_id, brand_id` | Approved tone description, benchmark sample text, preferred terms, prohibited terms | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 3 (Class C) |
+| **`terminology_rules`** | `terminology_rules`<br>`services/terminologyRules.ts` | `tenant_id, brand_id, target_country, language` | Prohibited terms with reasons/severities, preferred replacements map | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 14 (Class C) |
+| **`regulatory_rules`** | `regulatory_rules`, `document_regulatory_checks`<br>`services/compliance/regulatory-engine.ts` | `document_id, tenant_id, target_country` | Country rules, check methods, statutory guidance, automated check results, required failures summary | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 14 (Class A: 2, Class C: 12) |
+| **`briefs_and_campaigns`** | `briefs`, `campaigns`<br>`services/briefs.ts`, `services/campaign.ts` | `document_id, tenant_id, brand_id` | Campaign positioning/objective, creative brief audience, key messages (KM-1..5), specs JSON | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 9 (Class B: 3, Class C: 6) |
+| **`hcp_personas`** | `hcp_personas`<br>`services/ai/personas.ts` | `tenant_id, document_id, brand_id` | Persona profiles: specialty, clinical depth, tone, terminology level, content preferences | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 4 (Class C) |
+| **`asset_rights_and_metadata`** | `assets`, `asset_rights`, `asset_captions`<br>`services/publishing/publish-validator.ts`, `services/dam/rights-manager.ts` | `document_id, tenant_id` | Dimensions, resolution DPI, alt text, captions, license expiry dates, Class A `asset_rights` validator | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 5 (Class A: 1, Class B: 4) |
+| **`publishing_channels`** | `publishing_channels`<br>`services/publishing/channels.ts` | `tenant_id` | Distribution channels, channel types (prescriber vs public), format & size constraints | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 1 (Class B) |
+| **`document_lifecycle_and_re_review`** | `documents`, `document_translations`<br>`services/publishing/publish-validator.ts` | `document_id, tenant_id, target_country` | `needs_re_review`, `needs_pi_rereview_since`, country translations, Class A `translation` validator | `configured`<br>`partially_configured`<br>`not_configured`<br>`feature_unavailable` | 2 (Class A: 1, Class D: 1) |
+
+---
+
+## 3. PI Sections Resolution Rule
+
+### 3.1 Selection and Hierarchy
+1. **Document-level link first:** If `documents.pi_document_id` is not null, load that exact PI document.
+2. **Brand & Country fallback:** If `documents.pi_document_id` is null, query `pi_documents WHERE brand_id = :brand_id AND country_code = :target_country AND status = 'active' ORDER BY id DESC LIMIT 1`.
+3. **Tenant Brand fallback:** If no country-specific PI exists, query `pi_documents WHERE brand_id = :brand_id AND status = 'active' ORDER BY id DESC LIMIT 1`.
+
+### 3.2 Two-Tier Section Resolution
+Each requested section code (`IND`, `CON`, `DOS`, `WAR`, `ADV`) is resolved against `pi_sections` using:
+1. **Tier 1 (Exact Code):** Exact case-insensitive match on `pi_sections.section_code`.
+2. **Tier 2 (Name Fallback):** If Tier 1 finds no row, match `pi_sections.section_name` using regex keywords:
+   - `IND`: `/indicat/i`
+   - `CON`: `/contraindicat/i`
+   - `DOS`: `/dos|administr/i`
+   - `WAR`: `/warn|precaut|boxed/i`
+   - `ADV`: `/advers|side effect|undesirable/i`
+
+### 3.3 Multi-Code Satisfaction (e.g., Warnings & Adverse Reactions)
+When a section is titled `"Warnings and Adverse Reactions"`, it matches **both** `WAR` (via `/warn/i`) and `ADV` (via `/advers/i`). Both codes point to the combined text, with `matched_by = "section_name_fallback"`.
+
+### 3.4 Missing Sections
+If neither code nor fallback name matches:
+- Return `{ section_id: null, section_code: target_code, section_name: null, content: null, matched_by: "none" }`.
+- Provider reports status `partially_configured` (or `not_configured` if 0 sections exist).
+- Pre-MLR engine evaluates any checklist item depending on that section as **`NEEDS_REVIEW`** with reason `not_configured`.
+
+### 3.5 Real Database Test: ACAROID (PI Document ID 1)
+- `IND`: `section_code = 'IND'` $\to$ Matched by `section_code` (ID: 9, name: `Indication`, 310 chars).
+- `CON`: `section_code = 'CON'` $\to$ Matched by `section_code` (ID: 10, name: `Contraindications`, 377 chars).
+- `DOS`: `section_code = 'DOS'` $\to$ Matched by `section_code` (ID: 11, name: `Dosage and Administration`, 309 chars).
+- `WAR`: `section_code = 'WAR'` $\to$ Matched by `section_code` (ID: 12, name: `Warnings and Adverse Reactions`, 329 chars).
+- `ADV`: `section_code = null` $\to$ Matched by `section_name_fallback` to ID 12 (`Warnings and Adverse Reactions`, 329 chars).
+- Unknown code (e.g. `BOX`): Matched by `none` (content: null).
+
+---
+
+## 4. Class A Items: Aggregation and Normalization
+
+Class A items rely on automated CMS validator engines. The Pre-MLR engine does not guess; it executes or reads the check result.
+
+| Item # | Category | Checklist Item | CMS Route / Engine | Exact Check Evaluated | Normalization Rule |
+| :---: | :---: | :--- | :--- | :--- | :--- |
+| **228** | Legal | If images/content licensed: Are all licenses in compliance (not expired)? | `publish-validator.ts`<br>`validateForPublish()` | Check: `asset_rights` | **pass:** All linked assets have active license with `license_expiry_date > now`.<br>**fail:** Any asset license has `license_expiry_date <= now` or is unlicensed.<br>**needs_review:** Document has zero linked assets or no rights records (`not_configured`). |
+| **256** | Regulatory | If distributed internationally: Is material compliant with local regulations? | `regulatory-engine.ts`<br>`runAutomatedChecks()` | Checks: `document_regulatory_checks`<br>where `check_method IN ('automated_text', 'automated_metadata')` for international target countries | **pass:** All automated rules for international countries return `pass`.<br>**fail:** Any required rule (`severity='must'`) returns `fail`.<br>**needs_review:** Rules are purely manual (`check_method='manual'`) or country has 0 rules (`not_configured`). |
+| **394** | Regulatory | Are different versions created for different markets? | `publish-validator.ts`<br>`validateForPublish()` | Check: `translation` | **pass:** Document has an approved translation (`translation_status='approved'`) for each target market.<br>**fail:** Translation exists but has `requires_update=1` or `translation_status='rejected'`.<br>**needs_review:** Document has no translation records for declared markets (`not_configured`). |
+| **444** | Regulatory | Is material compliant with national regulations? | `regulatory-engine.ts`<br>`runAutomatedChecks()` | Checks: `document_regulatory_checks`<br>where `country_code = doc.target_country` | **pass:** All automated national rules return `pass`.<br>**fail:** Any required national rule (`severity='must'`) returns `fail`.<br>**needs_review:** Zero automated rules exist for target country or all are manual (`not_configured`). |
+
+### Rules for Draft Documents in `publish-validator.ts`:
+- In `publish-validator.ts`, the checks `document_status` (checks if document is in an approved stage) and `approval_code` (checks if approval code has been issued) **fail by design on draft materials**.
+- When Pre-MLR invokes `publish-validator.ts`, it **strictly ignores** `document_status` and `approval_code`, evaluating **only** `asset_rights` (Item 228) and `translation` (Item 394).
+
+### Rules for `regulatory-engine.ts`:
+- Rules with `check_method = 'manual'` produce `status = 'not_checked'` during automated runs.
+- A manual rule does **not** fail the automated validator; it is flagged as `needs_review` so human reviewers can sign off on the Regulatory tab.
+
+---
+
+## 5. Layout Checks (Class B): Role of Pre-MLR Layout Analysis
+
+For Class B items comparing positions, order, font sizes, or layout areas (e.g. items 8, 28, 29, 77, 144, 166, 404, 406, 458, 477):
+1. **CMS Supplies Thresholds & Reference Text Only:**
+   - `brand_design_guidelines.safety_section_min_pct` (e.g., 15%).
+   - `brand_design_guidelines.logo_position` (e.g., `top-left`).
+   - `brand_design_guidelines.primary_font`, `approved_fonts`, `heading1_size`, `body_size`, `footnote_size`.
+   - `brand_design_guidelines.header_height_mm`, `footer_height_mm`.
+   - `brand_design_guidelines.disclaimer_text`.
+   - PI section text for `CON` and claims text for efficacy.
+2. **Pre-MLR Engine Supplies Spatial Coordinates:**
+   - The Pre-MLR vision/PDF layout analysis parser extracts bounding boxes, bounding polygon coordinates, font point sizes, and page reading order directly from document PDF bytes.
+   - For Item 8 & 29 (*"Contraindications before benefits"*): Pre-MLR layout parser detects the $(x, y)$ vertical page coordinates of the contraindication text vs. the efficacy claim text to verify reading precedence.
+3. **Is `claim_anchors` Needed?**
+   - **NO.** `claim_anchors` is a CMS interactive UI feature where human reviewers draw rectangles around claims in the web interface.
+   - For automated Pre-MLR review of freshly uploaded materials, `claim_anchors` does not yet exist. Pre-MLR uses its own PDF layout parser.
+
+---
+
+## 6. Weak Mappings Analysis & Recommendations
+
+| Item # | Area | Checklist Question | Mapped CMS Source | Root Cause of Weakness | Recommendation |
+| :---: | :---: | :--- | :--- | :--- | :--- |
+| **207** | Legal | Is material available to non-prescribers (not just prescribing physicians)? | `publishing_channels.channel_type` | `publishing_channels` defines tenant destinations (e.g. `clm`, `website`). A draft document does not carry a `publishing_channel_id` until publish time. Operational channel distribution is unknown during initial authoring. | **Keep as B with caution:** Read target channel from `briefs.specs.channels` or `briefs.audience`. If no brief is linked, return `needs_review` (`not_configured`). |
+| **290** | Marketing | Is material format appropriate (detail aid = 4-6 pages, email = scannable, web = interactive)? | `content_taxonomy.type_code`, `briefs.specs` | The workbook noted *"Needs approval stage; will not pass at pre-review."* However, `document_type_code` and page count *can* be extracted at draft stage. If `briefs.specs` is missing, format thresholds cannot be determined. | **Keep as B:** Compare PDF page count against `briefs.specs.max_pages` or standard taxonomy defaults. If specs are empty, return `needs_review`. |
+| **74, 180, 219, 221, 436** | Med / Legal | Disclaimers: Medical disclaimer (#74), Physician consultation (#219), FDA URL (#221), UK Yellow Card reporting (#436) | `brand_design_guidelines.disclaimer_text` | **Overloaded single text field:** The CMS has only one `disclaimer_text` textarea in Brand Guidelines. It cannot hold medical advice, doctor consult, FDA URL, and UK Yellow Card statements simultaneously unless pasted together. | **Fix in data model / extraction:** Statutory reporting statements (#436) should be sourced from `regulatory_rules.rule_text` for the target country (e.g. UK Yellow Card / BfArM). Brand disclaimer (#219, #74) should use `disclaimer_text`. If missing, return `needs_review`. |
+| **390, 443, 445** | Regulatory | EU requirements (e.g., EUR SmPC alignment, EU pharmacovigilance) | `regulatory_rules` (`country_code = 'EUR'`), `documents.target_country` | `EUR` is not a valid ISO 3166-1 alpha-2 or alpha-3 country code for `documents.target_country` (documents use `DEU`, `FRA`, etc.). The CMS `normalizeCountry` does not map EU member states to `EUR`. | **Fix country matching:** Define `EU_MEMBERS = ['AUT', 'BEL', 'DEU', 'DNK', 'ESP', 'FIN', 'FRA', 'IRL', 'ITA', 'NLD', 'PRT', 'SWE', ...]` in regulatory resolution. If document targets an EU country or `countries_json` contains EU states, match rules with `country_code IN ('EUR', 'EU')`. |
+| **473** | Medical | If previously approved, did PI change require re-review? | `documents.needs_re_review`, `documents.needs_pi_rereview_since` | Marked `CMS` in column F, but is Class D. It is a pure database audit timestamp, not an evaluative creative check. | **Keep as Class D:** Attach CMS timestamp to review audit package; never auto-pass or auto-fail content. |
+
+---
+
+## 7. Branch Availability & Detection (`get_from_main` vs `dev`)
+
+### Branch Comparison
+- **`dev` branch (active working branch):** Contains full feature migrations (050–063), including `regulatory_rules` engine (`document_regulatory_checks`), `publishing_channels`, `brand_design_guidelines`, `brand_voice_guidelines`, `hcp_personas`, `briefs`, `campaigns`, `dam` asset rights, and AI pre-review findings.
+- **`get_from_main` branch (older baseline):** Contains baseline documents, stages, lifecycles, and core taxonomy. It lacks `brand_design_guidelines`, `brand_voice_guidelines`, `regulatory_rules` auto-check execution, and `hcp_personas`.
+
+### Availability Detection Strategy
+To guarantee zero crashes regardless of branch deployment:
+1. **Schema Introspection at Startup / Query:**
+   Each provider runs a protected query or checks table existence:
+   ```ts
+   async function tableExists(tdb: TenantDb, tableName: string): Promise<boolean> {
+     const row = await tdb.get<{ exists: boolean }>(
+       "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = ?) AS exists",
+       [tableName]
+     );
+     return !!row?.exists;
+   }
+   ```
+2. **Graceful Fallback to `feature_unavailable`:**
+   If the backing table does not exist:
+   - Provider returns `{ status: "feature_unavailable", reason: "Table <name> does not exist on this deployment branch" }`.
+   - Pre-MLR engine flags affected checklist items as **`NEEDS_REVIEW`** with clear diagnostic note (`feature_unavailable`), preventing review aborts.
+
+---
+
+## 8. India Baseline Test Report (ACAROID Document 7 in `sciagencms_copy`)
+
+A read-only inspection was executed on the live development database for Document 7 (`magnesium-150`, Brand: `ACAROID` [ID: 2], Target Country: `IND`):
+
+| Provider | Status Returned | Details & Cause |
+| :--- | :---: | :--- |
+| **`document_metadata`** | **`configured`** | Document 7 found: `brand_id = 2`, `target_country = 'IND'`, `document_type = 'visual_aid'`, `stage = 'draft'`. |
+| **`pi_document`** | **`configured`** | PI Document ID 1 linked (`pi_document_id = 1`): `status = 'active'`, `country_code = 'IND'`. 4 sections resolved (`IND`, `CON`, `DOS`, `WAR` [also matching `ADV`]). |
+| **`claims_library`** | **`partially_configured`** | 3 claims attached to document (`claims 1, 3, 4` approved). 3 claim pairings exist. **0 claim references** exist in `claim_references` (Item 9 will report `not_configured` for evidence trial traceability). |
+| **`brand_design_guidelines`** | **`partially_configured`** | Tenant default row exists (`brand_id IS NULL`), but no brand-specific row exists for `brand_id = 2`. `disclaimer_text` is `NULL`. |
+| **`brand_voice_guidelines`** | **`not_configured`** | 0 rows in `brand_voice_guidelines` for `brand_id = 2`. |
+| **`terminology_rules`** | **`configured`** | 19 active rules match (18 global rules + 1 IND rule: `tablet -> film-coated tablet`). Prohibited terms include `cure`, `100%`, `miracle`, `safe`. |
+| **`regulatory_rules`** | **`configured`** | 8 rules exist for `IND`: 4 automated (`ind_ucpmp_generic`, `ind_ucpmp_disclaimer`, `ind_safety`, `ind_schedule_h`) and 4 manual (`ind_price`, `ind_references`, `ind_language`, `ind_ethics`). |
+| **`hcp_personas`** | **`configured`** | 1 persona exists: `dentist` (`dr_0012`, `specialty = 'orthodontics'`, `clinical_depth = 'standard'`, `preferred_tone = 'clinical'`). |
+| **`briefs_and_campaigns`** | **`not_configured`** | Brief 2 exists for ACAROID / IND, but `resulting_document_id` is `NULL` (not attached to Document 7). `documents.campaign_id` is `NULL`. |
+| **`asset_rights_and_metadata`** | **`partially_configured`** | Asset 11 (`Acaroid_iPad_eDA_vFinal_Hyperlink 1.pdf`) is linked with technical metadata. However, **0 rows** exist in `asset_rights` for Asset 11 (license validation will report `not_configured`). |
+| **`publishing_channels`** | **`configured`** | 10 active channels exist, including `clm` (prescriber) and `social_instagram`, `social_facebook`, `website` (public). |
+| **`document_lifecycle`** | **`configured`** | `needs_re_review = false`, `needs_pi_rereview_since = null`. 0 translation records. |
+
+---
+
+## 9. File Deliverables Summary
+
+1. `pre_mlr_review/mapping/docs/cms_technical_mapping.md`: This comprehensive technical specification document.
+2. `pre_mlr_review/mapping/generated/cms_mapping.json`: Complete 484-item mapping JSON generated from `pre_mlr_review/mapping/source/MLR_CMS_final_changes_v3_CMS_feature_guide.xlsx`.
+3. `pre_mlr_review/mapping/generated/cms_item_mapping.json`: Exact item-by-item routing specification for all 108 CMS-checked checklist items (Class A: 4, Class B: 38, Class C: 65, Class D: 1; originally compiled with `cms_item_mapping.csv`).
+4. `pre_mlr_review/mapping/schema/cms_context.schema.json`: Formal JSON Schema governing the unified `cms_context` payload delivered by CMS to `pre_mlr_review`.
+

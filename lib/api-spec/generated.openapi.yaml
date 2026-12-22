@@ -1,0 +1,268 @@
+# GENERATED FILE — DO NOT EDIT BY HAND.
+#
+# Produced by: backend/scripts/generate-openapi-fragment.ts
+# Source:      @openapi JSDoc blocks in backend/src/routes/**/*.ts
+#
+# This is a SUPPLEMENT to openapi.yaml, not a replacement. openapi.yaml is the
+# hand-maintained contract that Orval generates the frontend react-query client
+# and zod schemas from (see orval.config.ts) — nothing here feeds that pipeline.
+# To publish an operation below, copy it into openapi.yaml and review it there.
+#
+# Regenerate: cd backend && pnpm exec tsx scripts/generate-openapi-fragment.ts
+
+openapi: 3.1.0
+info:
+  title: Sciagen CMS API — generated fragment
+  version: 0.1.0
+  description: >-
+    Auto-generated from @openapi JSDoc blocks in backend/src/routes/. A SUPPLEMENT to
+    lib/api-spec/openapi.yaml, never a replacement: openapi.yaml is hand-maintained and is what
+    Orval generates the frontend client and zod schemas from. Fold entries from here into
+    openapi.yaml by hand once they are ready to be part of the contract.
+servers:
+  - url: /api
+    description: Base API path (original, unversioned)
+  - url: /api/v1
+    description: Versioned alias — identical router
+paths:
+  /admin/teams:
+    get:
+      tags:
+        - adminTeams
+      summary: List reviewer teams
+      description: >-
+        Every reviewer team in the tenant, active first then by name, each with its manager's
+        display name and current member count. Tenant Admin only.
+      responses:
+        '200':
+          description: The tenant's reviewer teams.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReviewerTeam'
+        '401':
+          description: Not signed in.
+        '403':
+          description: Not a Tenant Admin.
+    post:
+      tags:
+        - adminTeams
+      summary: Create a reviewer team
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - manager_user_id
+              properties:
+                name:
+                  type: string
+                  description: Display name; must be unique within the tenant.
+                manager_user_id:
+                  type: integer
+                  description: >-
+                    The user who owns this team's queue. Being a manager is what grants access to
+                    GET /team-tasks.
+                description:
+                  type: string
+                  nullable: true
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+        '400':
+          description: Missing name/manager_user_id, or the team is invalid.
+        '403':
+          description: Not a Tenant Admin.
+  /admin/teams/{id}/members:
+    get:
+      tags:
+        - adminTeams
+      summary: List a reviewer team's members
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Reviewer team id.
+      responses:
+        '200':
+          description: >-
+            The team's members, ordered by name. An unknown team id returns an empty array rather
+            than a 404 — the caller is a Tenant Admin browsing their own tenant, so there is nothing
+            to disclose.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReviewerTeamMember'
+        '400':
+          description: The id was not a number.
+        '403':
+          description: Not a Tenant Admin.
+  /admin/mcp-connectors:
+    get:
+      tags:
+        - adminMcpConnectors
+      summary: Connector configs rendered with a placeholder key
+      description: >-
+        Client configuration for Claude Desktop, Cursor and VS Code pointing at this tenant's MCP
+        endpoint, using a placeholder in place of an API key. Mints nothing. Tenant Admin only.
+      parameters:
+        - in: query
+          name: serverName
+          schema:
+            type: string
+          description: Identifier the client lists the server under. Defaults to "sciagen-cms".
+      responses:
+        '200':
+          description: The configs, plus a generated markdown walkthrough.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  configs:
+                    $ref: '#/components/schemas/McpConnectorConfigs'
+                  docs:
+                    type: string
+                  usesPlaceholderKey:
+                    type: boolean
+    post:
+      tags:
+        - adminMcpConnectors
+      summary: Mint a key and render the connector configs around it
+      description: >-
+        Creates a new MCP API key for this tenant and returns the Claude Desktop, Cursor and VS Code
+        configs with that key already substituted, so an admin can paste them without hand-editing.
+        The raw key is returned exactly once — it is stored only as a SHA-256 hash. Tenant Admin
+        only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  description: Label for the key, 1-120 characters.
+                serverName:
+                  type: string
+      responses:
+        '201':
+          description: The new key and the configs containing it.
+        '400':
+          description: invalid_name
+components:
+  schemas:
+    ReviewerTeam:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - name
+        - manager_user_id
+        - is_active
+        - created_at
+      properties:
+        id:
+          type: integer
+        tenant_id:
+          type: integer
+        name:
+          type: string
+        manager_user_id:
+          type: integer
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+        manager_name:
+          type: string
+          nullable: true
+          description: Denormalized display name of the manager, for list views.
+        member_count:
+          type: integer
+          description: Current membership count.
+    ReviewerTeamMember:
+      type: object
+      required:
+        - user_id
+        - name
+        - email
+        - joined_at
+      properties:
+        user_id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        joined_at:
+          type: string
+    McpConnectorConfigs:
+      type: object
+      required:
+        - endpointUrl
+        - serverName
+        - authHeaderName
+        - authScheme
+        - claudeDesktop
+        - cursor
+        - vscode
+        - chatgpt
+      properties:
+        endpointUrl:
+          type: string
+          description: Absolute URL of this tenant's MCP Streamable HTTP endpoint.
+        serverName:
+          type: string
+          description: Identifier the client lists the server under.
+        authHeaderName:
+          type: string
+          description: Always "Authorization".
+        authScheme:
+          type: string
+          description: Always "Bearer".
+        claudeDesktop:
+          type: object
+          description: claude_desktop_config.json content (mcp-remote stdio bridge).
+        cursor:
+          type: object
+          description: .cursor/mcp.json content (native remote).
+        vscode:
+          type: object
+          description: .vscode/mcp.json content (native remote, `servers` key).
+        chatgpt:
+          type: object
+          required:
+            - supported
+            - reason
+          properties:
+            supported:
+              type: boolean
+            reason:
+              type: string
+            openApiUrl:
+              type: string
+              nullable: true
+tags: []

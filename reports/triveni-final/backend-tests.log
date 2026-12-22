@@ -1,0 +1,26 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset — using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:20132) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ Triveni capabilities and task-scoped review
+  ✔ projects explicit custom-role capabilities, without role-name inference (144.3252ms)
+  ✔ reflects grant revocation and new explicit run/manage grants (55.3624ms)
+  ✔ preserves tenant-admin shortcut and blocks view-only/external designers (34.2871ms)
+[14:16:25.082] INFO (20132): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+  ✔ allows approve-only review without exposing general job or worker secrets (204.1929ms)
+  ✔ rejects wrong task eligibility including conjunctive role and user restrictions (61.5755ms)
+  ✔ isolates other-tenant and unrelated tasks and enforces authentication (32.9648ms)
+  ✔ rejects changed task and job state and expiry without writes (98.1574ms)
+  ✔ rejects disabled source access and secondary document access (72.541ms)
+  ✔ revokes disabled and password-revoked sessions for capabilities and review (6.6219ms)
+✔ Triveni capabilities and task-scoped review (5818.5808ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9049.6746

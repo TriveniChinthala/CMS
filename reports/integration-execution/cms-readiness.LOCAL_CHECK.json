@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "database": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "name": "cms_agent_cms_integration_test",
+    "role": "postgres",
+    "server_major": 19
+  },
+  "queues": {
+    "requests_url": "",
+    "responses_url": "",
+    "region": ""
+  },
+  "artifacts": {
+    "bucket": "",
+    "region": "",
+    "prefix": "agent-artifacts/"
+  },
+  "source": {
+    "bucket": "REPLACE_WITH_EXISTING_SOURCE_BUCKET",
+    "region": "REPLACE_WITH_APPROVED_REGION",
+    "prefixes": [
+      "REPLACE_WITH_TRUSTED_TENANT_PREFIX/"
+    ]
+  },
+  "tools": [
+    {
+      "name": "chunker",
+      "version": "1.0.0",
+      "metadata_sha256": "5ec1f8dc442879d9484fb0ac24f0bd4154c333f8bd0ebd3a9ac61a09d0927ced"
+    },
+    {
+      "name": "claim_finder",
+      "version": "1.0.0",
+      "metadata_sha256": "886f4a46405643a2386f51e4569967a25c9b9ae6d4a3c9be77a1b8261295c9cd"
+    },
+    {
+      "name": "coverage_validator",
+      "version": "1.0.0",
+      "metadata_sha256": "7576cdfe164f8b89f83179e41470c0d402a9fad6f62de83f8b04eeface0eb1b4"
+    },
+    {
+      "name": "duplicate_check",
+      "version": "1.0.0",
+      "metadata_sha256": "975e5f1b93abd05fee8aa896a05f3905d7dcb211d60e79eb1325bfcef738ec86"
+    },
+    {
+      "name": "evidence_evaluator",
+      "version": "1.0.0",
+      "metadata_sha256": "5949c1bf14704ba1901d6a268f2337ee4421be1d9705b4176818c01338a2d1c9"
+    },
+    {
+      "name": "llm_task",
+      "version": "1.0.0",
+      "metadata_sha256": "68a2d82904600aebfb42f3483293021d7fd7b40fe4e1b514235fca5e3d9ff337"
+    },
+    {
+      "name": "output_formatter",
+      "version": "1.0.0",
+      "metadata_sha256": "032b26f106e9a8ba1b09cc11ffd63046c55f08c8c02c4798f56cc510a358adc9"
+    },
+    {
+      "name": "pdf_extract",
+      "version": "2.0.0",
+      "metadata_sha256": "aa0de7ac59ec90be5ae47fa4474ecbb21f159cf9af68257977cfed57f6ad597d"
+    },
+    {
+      "name": "pi_section_extract",
+      "version": "2.0.0",
+      "metadata_sha256": "4bd575e4a29bd9465050edd78be44ff9d6df8f763cc9e416121b567c92421183"
+    },
+    {
+      "name": "safety_check",
+      "version": "1.0.0",
+      "metadata_sha256": "3f56a420dc5c39cc32bda17de24c26822e9e54e255ddecf0544c0fae22794e92"
+    },
+    {
+      "name": "source_verifier",
+      "version": "1.0.0",
+      "metadata_sha256": "874af365197073ba51f0cfd2093c3770d7af77d4685546d7ebeebe858ed2e03a"
+    }
+  ],
+  "pin_s3_versions": false,
+  "approvals": {
+    "resolver": {
+      "approved": false,
+      "evidence": ""
+    },
+    "source_contract": {
+      "approved": false,
+      "evidence": ""
+    },
+    "retention": {
+      "approved": false,
+      "evidence": ""
+    }
+  }
+}

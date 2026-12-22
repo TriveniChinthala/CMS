@@ -1,0 +1,19 @@
+# Parity baseline for web capture engines: the 17 sites used on 2026-11-02.
+# One URL per line; blank lines and lines starting with # are skipped.
+https://zaynich.com/
+http://zaynich.com/
+https://emrok.co.in/index.html
+https://miqnaf-1.vercel.app/
+https://www.wockhardt.com/
+https://www.novartis.com/
+https://www.gsk.com/en-gb/
+https://getbootstrap.com/docs/5.3/components/carousel/
+https://swiperjs.com/
+https://www.w3schools.com/html/html_youtube.asp
+https://react.dev/
+https://threejs.org/
+https://en.wikipedia.org/wiki/Paracetamol
+https://www.apple.com/
+https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf
+https://zaynich.com/this-page-does-not-exist
+https://zaynich.com/images/final-PI.pdf

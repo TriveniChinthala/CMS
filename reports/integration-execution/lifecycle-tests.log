@@ -1,0 +1,53 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:21836) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[17:35:08.783] INFO (21836): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+▶ CMS Agent Studio continuation: lifecycle, transport, approval and import safety
+  ✔ atomically creates one job/outbox under concurrent idempotent submissions (100.4631ms)
+  ✔ retries SQS sends and preserves stable minimal envelopes (43.3375ms)
+[17:35:09.033] WARN (21836): Agent outbox send failed
+    tenant_id: 1
+    job_id: "a3048c0e-acbf-4f88-bc7b-c0d927dd9379"
+    event_id: "581489a5-535b-44c2-a959-9512e951dee7"
+    attempt: 1
+[17:35:09.034] INFO (21836): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "b7a64372-991a-4b17-8397-3b7e6d4d6e41"
+    event_id: "1339c57a-bfa4-4675-92fa-74ab12411641"
+    type: "start"
+[17:35:09.037] INFO (21836): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "a3048c0e-acbf-4f88-bc7b-c0d927dd9379"
+    event_id: "581489a5-535b-44c2-a959-9512e951dee7"
+    type: "start"
+  ✔ retains malformed and premature responses; commits before acknowledgment and deduplicates completion (32.4419ms)
+  ✔ finalizes failed outcomes without claiming successful import (17.2938ms)
+  ✔ does not regress fast-worker RUNNING state after a successful SQS send (13.4637ms)
+[17:35:09.102] INFO (21836): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "ba693827-2cc3-471f-8aaf-b20effaf373e"
+    event_id: "33b6e287-8f0c-462a-9531-c66a9235a3d1"
+    type: "start"
+[17:35:09.103] INFO (21836): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "f23136b5-7e20-47fc-b8c4-2d2af89671d0"
+    event_id: "39908f54-8eac-4938-b4a9-5ce4305c390a"
+    type: "start"
+[17:35:09.104] INFO (21836): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "244d390d-f787-451f-92d5-6293cdd135e2"
+    event_id: "116b0500-9e47-4b0b-824e-c5130a8e2399"
+    type: "start"
+  ✔ rolls back failed completion processing and safely handles redelivery (42.3621ms)
+✔ CMS Agent Studio continuation: lifecycle, transport, approval and import safety (4172.4112ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6283.0597

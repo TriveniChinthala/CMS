@@ -1,0 +1,470 @@
+node : [config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD 
+before any non-local deployment.
+At line:63 char:1
++ node --import tsx/esm --import ./tests/helpers/loadTestEnv.ts scripts ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([config] WARNIN...cal deployment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(node:10284) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[16:09:53.895] INFO (10284): Migration applied
+    migration: "001_baseline.sql"
+[16:09:53.979] INFO (10284): Migration applied
+    migration: "002_immutability_triggers.sql"
+[16:09:53.984] INFO (10284): Migration applied
+    migration: "003_common_field_config.sql"
+[16:09:54.020] INFO (10284): Migration applied
+    migration: "004_claim_anchors.sql"
+[16:09:54.040] INFO (10284): Migration applied
+    migration: "005_claim_substantiation.sql"
+[16:09:54.053] INFO (10284): Migration applied
+    migration: "006_annotation_replies.sql"
+[16:09:54.092] INFO (10284): Migration applied
+    migration: "007_esignature_meanings.sql"
+[16:09:54.096] INFO (10284): Migration applied
+    migration: "008_stage_add_comment.sql"
+[16:09:54.099] INFO (10284): Migration applied
+    migration: "009_role_content_type_access.sql"
+[16:09:54.116] INFO (10284): Migration applied
+    migration: "010_email_config.sql"
+[16:09:54.119] INFO (10284): Migration applied
+    migration: "010_email_log_body_html_nullable.sql"
+[16:09:54.121] INFO (10284): Migration applied
+    migration: "010_tenant_max_upload_mb.sql"
+[16:09:54.128] INFO (10284): Migration applied
+    migration: "011_email_microsoft_graph.sql"
+[16:09:54.135] INFO (10284): Migration applied
+    migration: "011_object_type_content_flag.sql"
+[16:09:54.138] INFO (10284): Migration applied
+    migration: "012_document_assets_locked.sql"
+[16:09:54.140] INFO (10284): Migration applied
+    migration: "012_download_request_asset_scope.sql"
+[16:09:54.143] INFO (10284): Migration applied
+    migration: "012_molecule_therapy_area.sql"
+[16:09:54.148] INFO (10284): Migration applied
+    migration: "013_asset_major_minor_version.sql"
+[16:09:54.153] INFO (10284): Migration applied
+    migration: "013_brand_molecule.sql"
+[16:09:54.155] INFO (10284): Migration applied
+    migration: "014_pi_document_attachment.sql"
+[16:09:54.159] INFO (10284): Migration applied
+    migration: "014_reference_data_status.sql"
+[16:09:54.161] INFO (10284): Migration applied
+    migration: "014_system_audit_log_hash_chain.sql"
+[16:09:54.162] INFO (10284): Migration applied
+    migration: "015_document_disabled.sql"
+[16:09:54.186] INFO (10284): Migration applied
+    migration: "016_app_version.sql"
+[16:09:54.188] INFO (10284): Migration applied
+    migration: "016_tenant_max_users.sql"
+[16:09:54.211] INFO (10284): Migration applied
+    migration: "017_tenant_app_version.sql"
+[16:09:54.215] INFO (10284): Migration applied
+    migration: "018_sku_sequence.sql"
+[16:09:54.220] INFO (10284): Migration applied
+    migration: "019_content_taxonomy_flag_backfill.sql"
+[16:09:54.237] INFO (10284): Migration applied
+    migration: "020_division_brands.sql"
+[16:09:54.246] INFO (10284): Migration applied
+    migration: "021_duplicate_approval_stage_backfill.sql"
+[16:09:54.284] INFO (10284): Migration applied
+    migration: "024_mfa.sql"
+[16:09:54.293] INFO (10284): Migration applied
+    migration: "024_view_only_landing_backfill.sql"
+[16:09:54.318] INFO (10284): Migration applied
+    migration: "025_super_admin_mfa.sql"
+[16:09:54.331] INFO (10284): Migration applied
+    migration: "026_login_count_mfa.sql"
+[16:09:54.389] INFO (10284): Migration applied
+    migration: "027_audit_error_logs.sql"
+[16:09:54.392] INFO (10284): Migration applied
+    migration: "030_tenant_nav_feature_flag.sql"
+[16:09:54.407] INFO (10284): Migration applied
+    migration: "031_object_type_document_types.sql"
+[16:09:54.425] INFO (10284): Migration applied
+    migration: "032_crm_distribution.sql"
+[16:09:54.437] INFO (10284): Migration applied
+    migration: "032_session_store.sql"
+[16:09:54.455] INFO (10284): Migration applied
+    migration: "033_tenant_adoption_snapshots.sql"
+[16:09:54.458] INFO (10284): Migration applied
+    migration: "034_adoption_login_counts.sql"
+[16:09:54.460] INFO (10284): Migration applied
+    migration: "035_adoption_report_enabled.sql"
+[16:09:54.523] INFO (10284): Migration applied
+    migration: "035_mcp_server.sql"
+[16:09:54.539] INFO (10284): Migration applied
+    migration: "036_content_templates.sql"
+[16:09:54.551] INFO (10284): Migration applied
+    migration: "036_drop_tenant_adoption_snapshots.sql"
+[16:09:54.611] INFO (10284): Migration applied
+    migration: "037_content_taxonomy_and_design_tables.sql"
+[16:09:54.644] INFO (10284): Migration applied
+    migration: "038_standard_design_templates.sql"
+[16:09:54.716] INFO (10284): Migration applied
+    migration: "039_mlr_checklist.sql"
+[16:09:54.736] INFO (10284): Migration applied
+    migration: "040_compliance_screening_terms.sql"
+[16:09:54.746] INFO (10284): Migration applied
+    migration: "041_fix_design_template_mm_units.sql"
+[16:09:54.763] INFO (10284): Migration applied
+    migration: "042_design_instance_images.sql"
+[16:09:54.801] INFO (10284): Migration applied
+    migration: "043_document_translations.sql"
+[16:09:55.021] INFO (10284): Migration applied
+    migration: "044_dam_core.sql"
+[16:09:55.039] INFO (10284): Migration applied
+    migration: "045_dam_saved_searches.sql"
+[16:09:55.059] INFO (10284): Migration applied
+    migration: "046_dam_video_renditions_and_export_jobs.sql"
+[16:09:55.087] INFO (10284): Migration applied
+    migration: "047_document_claim_search.sql"
+[16:09:55.123] INFO (10284): Migration applied
+    migration: "048_parallel_review.sql"
+[16:09:55.160] INFO (10284): Migration applied
+    migration: "049_emergency_bypass_and_amendments.sql"
+[16:09:55.177] INFO (10284): Migration applied
+    migration: "050_approval_code_lifecycle.sql"
+[16:09:55.237] INFO (10284): Migration applied
+    migration: "051_task_priority_and_teams.sql"
+[16:09:55.247] INFO (10284): Migration applied
+    migration: "052_backup_runs.sql"
+[16:09:55.265] INFO (10284): Migration applied
+    migration: "053_compliance_risk_score.sql"
+[16:09:55.284] INFO (10284): Migration applied
+    migration: "054_velocity_snapshots.sql"
+[16:09:55.299] INFO (10284): Migration applied
+    migration: "055_sla_predictions.sql"
+[16:09:55.327] INFO (10284): Migration applied
+    migration: "056_regulatory_rules_engine.sql"
+[16:09:55.367] INFO (10284): Migration applied
+    migration: "057_content_reuse.sql"
+[16:09:55.392] INFO (10284): Migration applied
+    migration: "058_activity_feed.sql"
+[16:09:55.457] INFO (10284): Migration applied
+    migration: "059_agency_portal.sql"
+[16:09:55.500] INFO (10284): Migration applied
+    migration: "060_terminology_rules.sql"
+[16:09:55.538] INFO (10284): Migration applied
+    migration: "061_ai_precheck.sql"
+[16:09:55.552] INFO (10284): Migration applied
+    migration: "062_ai_chat_sessions.sql"
+[16:09:55.562] INFO (10284): Migration applied
+    migration: "063_ai_review_summaries.sql"
+[16:09:55.573] INFO (10284): Migration applied
+    migration: "064_document_saved_searches.sql"
+[16:09:55.589] INFO (10284): Migration applied
+    migration: "065_document_binders.sql"
+[16:09:55.603] INFO (10284): Migration applied
+    migration: "066_webhooks.sql"
+[16:09:55.612] INFO (10284): Migration applied
+    migration: "067_push_subscriptions.sql"
+[16:09:55.618] INFO (10284): Migration applied
+    migration: "068_document_pi_link.sql"
+[16:09:55.635] INFO (10284): Migration applied
+    migration: "069_controlled_vocabularies.sql"
+[16:09:55.653] INFO (10284): Migration applied
+    migration: "070_review_meetings.sql"
+[16:09:55.677] INFO (10284): Migration applied
+    migration: "071_advanced_claims_library.sql"
+[16:09:55.694] INFO (10284): Migration applied
+    migration: "072_document_claim_suggestions.sql"
+[16:09:55.719] INFO (10284): Migration applied
+    migration: "073_text_assets.sql"
+[16:09:55.721] INFO (10284): Migration applied
+    migration: "074_isi_pi_review_gate.sql"
+[16:09:55.731] INFO (10284): Migration applied
+    migration: "075_brief_type_guidance.sql"
+[16:09:55.748] INFO (10284): Migration applied
+    migration: "076_briefs.sql"
+[16:09:55.752] INFO (10284): Migration applied
+    migration: "077_sso_jit_provisioning.sql"
+[16:09:55.762] INFO (10284): Migration applied
+    migration: "078_document_categories.sql"
+[16:09:55.794] INFO (10284): Migration applied
+    migration: "079_canva_integration.sql"
+[16:09:55.808] INFO (10284): Migration applied
+    migration: "080_material_id_templates.sql"
+[16:09:55.819] INFO (10284): Migration applied
+    migration: "081_product_registrations.sql"
+[16:09:55.829] INFO (10284): Migration applied
+    migration: "082_saved_reports.sql"
+[16:09:55.843] INFO (10284): Migration applied
+    migration: "083_report_schedules.sql"
+[16:09:55.854] INFO (10284): Migration applied
+    migration: "084_metric_benchmarks.sql"
+[16:09:55.861] INFO (10284): Migration applied
+    migration: "085_search_query_log.sql"
+[16:09:55.864] INFO (10284): Migration applied
+    migration: "086_user_ui_language.sql"
+[16:09:55.876] INFO (10284): Migration applied
+    migration: "087_cross_tenant_document_copies.sql"
+[16:09:55.895] INFO (10284): Migration applied
+    migration: "088_events.sql"
+[16:09:55.907] INFO (10284): Migration applied
+    migration: "089_modular_content.sql"
+[16:09:55.952] INFO (10284): Migration applied
+    migration: "090_email_distribution.sql"
+[16:09:56.011] INFO (10284): Migration applied
+    migration: "091_publishing_channels.sql"
+[16:09:56.013] INFO (10284): Migration applied
+    migration: "092_publication_expiry_settings.sql"
+[16:09:56.019] INFO (10284): Migration applied
+    migration: "093_document_claims_linked_via.sql"
+[16:09:56.027] INFO (10284): Migration applied
+    migration: "094_text_asset_versioning.sql"
+[16:09:56.051] INFO (10284): Migration applied
+    migration: "095_text_asset_localizations.sql"
+[16:09:56.073] INFO (10284): Migration applied
+    migration: "096_module_esignatures_and_codes.sql"
+[16:09:56.081] INFO (10284): Migration applied
+    migration: "097_meeting_decisions.sql"
+[16:09:56.097] INFO (10284): Migration applied
+    migration: "098_amendment_routing_rules.sql"
+[16:09:56.106] INFO (10284): Migration applied
+    migration: "099_routing_conditions_demo.sql"
+[16:09:56.122] INFO (10284): Migration applied
+    migration: "100_ai_audit_trail.sql"
+[16:09:56.129] INFO (10284): Migration applied
+    migration: "101_ai_influence_tracking.sql"
+[16:09:56.156] INFO (10284): Migration applied
+    migration: "102_campaigns.sql"
+[16:09:56.169] INFO (10284): Migration applied
+    migration: "103_hcp_personas.sql"
+[16:09:56.175] INFO (10284): Migration applied
+    migration: "104_content_taxonomy_hierarchy.sql"
+[16:09:56.199] INFO (10284): Migration applied
+    migration: "105_retention_and_classification.sql"
+[16:09:56.213] INFO (10284): Migration applied
+    migration: "106_bulk_jobs.sql"
+[16:09:56.221] INFO (10284): Migration applied
+    migration: "106_regulatory_terminology_country_alpha3.sql"
+[16:09:56.229] INFO (10284): Migration applied
+    migration: "107_cart_items.sql"
+[16:09:56.244] INFO (10284): Migration applied
+    migration: "108_binder_sections_ordering.sql"
+[16:09:56.260] INFO (10284): Migration applied
+    migration: "109_binder_version_binding_lock.sql"
+[16:09:56.300] INFO (10284): Migration applied
+    migration: "110_binder_autofiling_templates.sql"
+[16:09:56.328] INFO (10284): Migration applied
+    migration: "111_compliance_packages.sql"
+[16:09:56.334] INFO (10284): Migration applied
+    migration: "112_binder_visibility_scope.sql"
+[16:09:56.344] INFO (10284): Migration applied
+    migration: "113_binder_lifecycle.sql"
+[16:09:56.347] INFO (10284): Migration applied
+    migration: "114_upload_limit_500mb.sql"
+[16:09:56.353] INFO (10284): Migration applied
+    migration: "115_asset_malware_scan.sql"
+[16:09:56.361] INFO (10284): Migration applied
+    migration: "116_binder_sibling_name_ci.sql"
+[16:09:56.364] INFO (10284): Migration applied
+    migration: "117_tenant_enabled_menu_items.sql"
+[16:09:56.366] INFO (10284): Migration applied
+    migration: "118_binders_manage_permission.sql"
+[16:09:56.371] INFO (10284): Migration applied
+    migration: "119_document_list_filter_helpers.sql"
+[16:09:56.519] INFO (10284): Migration applied
+    migration: "120_document_search_trigram.sql"
+[16:09:56.526] INFO (10284): Migration applied
+    migration: "121_legal_hold_item_origin.sql"
+[16:09:56.527] INFO (10284): Migration applied
+    migration: "122_bulk_job_notification_digest.sql"
+[16:09:56.530] INFO (10284): Migration applied
+    migration: "123_document_pending_upload.sql"
+[16:09:56.548] INFO (10284): Migration applied
+    migration: "124_country_code_equivalence.sql"
+[16:09:56.550] INFO (10284): Migration applied
+    migration: "125_binder_archived_from_status.sql"
+[16:09:56.552] INFO (10284): Migration applied
+    migration: "126_crm_api_keys.sql"
+[16:09:56.557] INFO (10284): Migration applied
+    migration: "126_distribution_training_persistence.sql"
+[16:09:56.559] INFO (10284): Migration applied
+    migration: "127_bulk_jobs_web_capture.sql"
+[16:09:56.583] INFO (10284): Migration applied
+    migration: "127_crm_email_templates.sql"
+[16:09:56.595] INFO (10284): Migration applied
+    migration: "128_crm_email_templates_fixes.sql"
+[16:09:56.605] INFO (10284): Migration applied
+    migration: "128_document_translation_country_alpha3.sql"
+[16:09:56.607] INFO (10284): Migration applied
+    migration: "129_crm_dynamic_endpoints.sql"
+[16:09:56.608] INFO (10284): Migration applied
+    migration: "129_document_claim_suggestions_unlinked.sql"
+[16:09:56.611] INFO (10284): Migration applied
+    migration: "130_crm_email_template_payload_fields.sql"
+[16:09:56.624] INFO (10284): Migration applied
+    migration: "130_mlr_ai_review.sql"
+[16:09:56.626] INFO (10284): Migration applied
+    migration: "131_crm_email_template_source_document.sql"
+[16:09:56.629] INFO (10284): Migration applied
+    migration: "132_crm_email_send_hardening.sql"
+[16:09:56.642] INFO (10284): Migration applied
+    migration: "133_crm_email_connections.sql"
+[16:09:56.651] INFO (10284): Migration applied
+    migration: "134_crm_email_connection_events.sql"
+[16:09:56.663] INFO (10284): Migration applied
+    migration: "135_crm_email_log_capture.sql"
+[16:09:56.684] INFO (10284): Migration applied
+    migration: "136_crm_email_view_links.sql"
+[16:09:56.695] INFO (10284): Migration applied
+    migration: "137_crm_email_view_sessions.sql"
+[16:09:56.696] INFO (10284): Migration applied
+    migration: "138_crm_email_template_fields.sql"
+[16:09:56.703] INFO (10284): Migration applied
+    migration: "139_crm_email_workspace.sql"
+[16:09:56.717] INFO (10284): Migration applied
+    migration: "140_crm_email_view_links_no_code.sql"
+[16:09:56.719] INFO (10284): Migration applied
+    migration: "141_crm_rich_templates_switch.sql"
+[16:09:56.721] INFO (10284): Migration applied
+    migration: "142_crm_approver_role.sql"
+[16:09:56.722] INFO (10284): Migration applied
+    migration: "143_crm_email_approver_permission.sql"
+[16:09:56.723] INFO (10284): Migration applied
+    migration: "144_crm_email_assigned_approver.sql"
+[16:09:56.725] INFO (10284): Migration applied
+    migration: "145_rich_templates_default_on.sql"
+[16:09:56.726] INFO (10284): Migration applied
+    migration: "146_crm_email_attachment_labels.sql"
+[16:09:56.727] INFO (10284): Migration applied
+    migration: "147_crm_email_publish_payload.sql"
+[16:09:56.728] INFO (10284): Migration applied
+    migration: "148_crm_email_publish_response.sql"
+[16:09:56.733] INFO (10284): Migration applied
+    migration: "149_crm_inline_document_links.sql"
+[16:09:56.735] INFO (10284): Migration applied
+    migration: "150_crm_email_theme.sql"
+[16:09:56.736] INFO (10284): Migration applied
+    migration: "151_crm_email_footer.sql"
+[16:09:56.737] INFO (10284): Migration applied
+    migration: "152_classify_object_types.sql"
+[16:09:56.757] INFO (10284): Migration applied
+    migration: "153_products.sql"
+[16:09:56.773] INFO (10284): Migration applied
+    migration: "154_sku_products_custom_codes.sql"
+[16:09:56.779] INFO (10284): Migration applied
+    migration: "155_document_product.sql"
+[16:09:56.785] INFO (10284): Migration applied
+    migration: "156_crm_email_template_product.sql"
+[16:09:56.821] INFO (10284): Migration applied
+    migration: "157_crm_email_mlr_review.sql"
+[16:09:56.824] INFO (10284): Migration applied
+    migration: "158_crm_email_mlr_setting.sql"
+[16:09:56.896] INFO (10284): Migration applied
+    migration: "161_fix_products_and_sku_template_columns.sql"
+[16:09:56.900] INFO (10284): Migration applied
+    migration: "162_repoint_product_links_after_old_design.sql"
+[16:09:56.911] INFO (10284): Migration applied
+    migration: "163_backfill_object_type_document_types.sql"
+[16:09:56.914] INFO (10284): Migration applied
+    migration: "163_crm_salesforce_preview_links.sql"
+[16:09:56.916] INFO (10284): Migration applied
+    migration: "164_mlr_items_277_278_brand_neutral.sql"
+[16:09:56.918] INFO (10284): Migration applied
+    migration: "164_products_per_tenant_switch.sql"
+[16:09:56.923] INFO (10284): Migration applied
+    migration: "165_custom_sku_without_product.sql"
+[16:09:56.933] INFO (10284): Migration applied
+    migration: "166_sku_variant.sql"
+[16:09:56.946] INFO (10284): Migration applied
+    migration: "167_dam_asset_approval_and_email_public_assets.sql"
+[16:09:56.950] INFO (10284): Migration applied
+    migration: "167_mlr_compliance_gate.sql"
+[16:09:56.969] INFO (10284): Migration applied
+    migration: "168_document_upload_batches.sql"
+[16:09:56.987] INFO (10284): Migration applied
+    migration: "168_email_layouts.sql"
+[16:09:56.993] INFO (10284): Migration applied
+    migration: "168_tenant_anthropic_settings.sql"
+[16:09:56.995] INFO (10284): Migration applied
+    migration: "169_crm_email_frozen_render.sql"
+[16:09:56.999] INFO (10284): Migration applied
+    migration: "170_crm_email_design_engine.sql"
+[16:09:57.003] INFO (10284): Migration applied
+    migration: "171_lifecycles_applies_to.sql"
+[16:09:57.033] INFO (10284): Migration applied
+    migration: "172_crm_workflow_engine.sql"
+[16:09:57.044] INFO (10284): Migration applied
+    migration: "173_crm_email_states.sql"
+[16:09:57.045] INFO (10284): Migration applied
+    migration: "174_crm_workflow_content_type.sql"
+[16:09:57.055] INFO (10284): Migration applied
+    migration: "175_crm_workflow_esignatures.sql"
+[16:09:57.059] INFO (10284): Migration applied
+    migration: "176_crm_email_retire_fixed_review_route.sql"
+[16:09:57.079] INFO (10284): Migration applied
+    migration: "177_crm_email_annotations.sql"
+[16:09:57.084] INFO (10284): Migration applied
+    migration: "178_crm_workflow_send_to_initiator.sql"
+[16:09:57.087] INFO (10284): Migration applied
+    migration: "179_crm_workflow_assignee.sql"
+[16:09:57.089] INFO (10284): Migration applied
+    migration: "180_email_html_import.sql"
+[16:09:57.091] INFO (10284): Migration applied
+    migration: "181_email_layout_change_note.sql"
+[16:09:57.096] INFO (10284): Migration applied
+    migration: "182_crm_email_document_mlr.sql"
+[16:09:57.113] INFO (10284): Migration applied
+    migration: "183_crm_email_unsubscribe.sql"
+[16:09:57.127] INFO (10284): Migration applied
+    migration: "184_crm_email_status_outbox.sql"
+[16:09:57.129] INFO (10284): Migration applied
+    migration: "185_crm_email_binding_hash.sql"
+[16:09:57.140] INFO (10284): Migration applied
+    migration: "186_crm_email_required_content.sql"
+[16:09:57.142] INFO (10284): Migration applied
+    migration: "187_crm_email_expiry_reminders.sql"
+[16:09:57.144] INFO (10284): Migration applied
+    migration: "188_email_layout_mlr_approval.sql"
+[16:09:57.149] INFO (10284): Migration applied
+    migration: "189_crm_email_market_sender_tracking.sql"
+[16:09:57.156] INFO (10284): Migration applied
+    migration: "190_crm_email_non_promotional.sql"
+[16:09:57.166] INFO (10284): Migration applied
+    migration: "191_crm_content_status_outbox.sql"
+[16:09:57.177] INFO (10284): Migration applied
+    migration: "192_crm_email_staging.sql"
+[16:09:57.182] INFO (10284): Migration applied
+    migration: "193_crm_email_fragments.sql"
+[16:09:57.195] INFO (10284): Migration applied
+    migration: "194_crm_email_send_log_fragments.sql"
+[16:09:57.197] INFO (10284): Migration applied
+    migration: "195_crm_functions_opt_in.sql"
+[16:09:57.199] INFO (10284): Migration applied
+    migration: "195_tenant_harvest_claims_enabled.sql"
+[16:09:57.212] INFO (10284): Migration applied
+    migration: "196_crm_email_publication_records.sql"
+[16:09:57.220] INFO (10284): Migration applied
+    migration: "197_audit_chain_pending_index.sql"
+[16:09:57.227] INFO (10284): Migration applied
+    migration: "198_crm_email_live_and_next_version.sql"
+[16:09:57.229] INFO (10284): Migration applied
+    migration: "199_approved_email_vs_mass_email_channels.sql"
+[16:09:57.377] INFO (10284): Migration applied
+    migration: "200_agent_schema.sql"
+[16:09:57.416] INFO (10284): Migration applied
+    migration: "201_agent_worker_permissions_and_pgtrgm.sql"
+[16:09:57.433] INFO (10284): Migration applied
+    migration: "202_agent_integrity_hardening.sql"
+[16:09:57.433] INFO (10284): Migrations complete
+    count: 221
+[16:09:57.437] INFO (10284): No new migrations to run
+{
+  "scenario": "fresh_CMS",
+  "runtime": {
+    "database": "cms_agent_cms_fresh_test",
+    "version": "19.0"
+  },
+  "migrations": 221,
+  "agent_tables": 13,
+  "forced_tenant_tables": 12,
+  "composite_constraints": "passed",
+  "restricted_worker": "passed",
+  "extension": "pg_trgm",
+  "repeat_runner": "passed",
+  "resolver_proposal_not_applied": true
+}

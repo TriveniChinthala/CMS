@@ -1,0 +1,18 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+const page = await ctx.newPage();
+await page.goto("http://localhost:80/login", { waitUntil: "networkidle" });
+await page.getByLabel("Organisation Slug").fill("hetero");
+await page.getByLabel("Email").fill("admin@hetero.com");
+await page.getByLabel("Password").fill("demo123");
+await Promise.all([page.waitForURL(/\/app/), page.getByRole("button", { name: "Sign In" }).click()]);
+await page.goto("http://localhost:80/app/admin/lifecycles", { waitUntil: "networkidle" });
+await page.locator('a[href^="/app/admin/lifecycles/"]').first().click();
+await page.waitForURL(/\/app\/admin\/lifecycles\/\d+/);
+await page.getByRole("tab", { name: /Stages/ }).click();
+await page.getByText("Job Intake").waitFor();
+await page.waitForTimeout(500);
+await page.screenshot({ path: "screenshots/D_stages_tab.png" });
+await browser.close();
+console.log("saved screenshots/D_stages_tab.png");

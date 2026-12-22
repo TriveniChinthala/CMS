@@ -1,0 +1,15 @@
+{
+  "path": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_CMS_INTEGRATION_HANDOFF.zip",
+  "bytes": 404143,
+  "sha256": "6aa13e0d636225e2be0d3bb90b9a1ec36fd18f0a14336dce777b489485581a13",
+  "files": 68,
+  "authored_changed_files": 23,
+  "zip_integrity": "passed",
+  "payload_hashes": "passed",
+  "exclusion_scan": "passed",
+  "primary_tests": 76,
+  "overlapping_browser_repeats": 4,
+  "PG15_16": "unavailable locally",
+  "worker_AWS_Claude": "not executed",
+  "prior_packages_unchanged": true
+}

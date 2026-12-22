@@ -1,0 +1,120 @@
+agent: harvest-claims-composable
+schema_version: 1
+version: 1
+description: Composable multi-document Harvest Claims workflow using reusable tools with bounded For Each and Collect (no feature-specific wrapper tools).
+trigger:
+  type: manual
+  feature: harvest_claims
+inputs:
+  documents: array
+  context: object
+steps:
+  - id: process_documents
+    type: for_each
+    for_each: ${inputs.documents}
+    on_error: skip_item
+    steps:
+      - id: read_pdf
+        type: pdf_extract
+        tool_version: "2.1.0"
+        config:
+          max_pages: 40
+          detect_tables: true
+        input:
+          document: ${item}
+      - id: safety
+        type: safety_check
+        tool_version: "1.0.0"
+        input:
+          document: ${read_pdf.output.document}
+      - id: chunk
+        type: chunker
+        tool_version: "1.1.0"
+        when: ${safety.output.safe}
+        config:
+          max_tokens: 800
+          overlap_tokens: 100
+        input:
+          document: ${read_pdf.output.document}
+      - id: find_claims
+        type: claim_finder
+        tool_version: "1.2.0"
+        when: ${safety.output.safe}
+        config:
+          max_chunk_tokens: 1500
+          max_tokens: 8192
+          max_retries: 2
+        input:
+          document_id: ${item.document_id}
+          chunks: ${chunk.output.chunks}
+      - id: verify_sources
+        type: source_verifier
+        tool_version: "1.1.0"
+        when: ${safety.output.safe}
+        input:
+          document: ${read_pdf.output.document}
+          claims: ${find_claims.output.claims}
+    output:
+      document_id: ${item.document_id}
+      source_index: ${item_index}
+      claims: ${find_claims.output.claims}
+      verified: ${verify_sources.output.verified}
+      flagged: ${verify_sources.output.flagged}
+      safe: ${safety.output.safe}
+      safety_flags: ${safety.output.flags}
+      total_pages: ${read_pdf.output.total_pages}
+      extracted_pages: ${read_pdf.output.extracted_pages}
+  - id: collect_claims
+    type: collect
+    input:
+      from: ${process_documents.output.items}
+      field: verified
+      flatten: true
+      tag_source_index: true
+      pick: [claim_id, claim_text, claim_type, page_number, source_block_ids, source_quote, source_kind, verification_status, source_index]
+  - id: collect_evidence_claims
+    type: collect
+    input:
+      from: ${process_documents.output.items}
+      field: verified
+      flatten: true
+      pick: [claim_id, claim_text, claim_type, source_quote]
+  - id: collect_duplicate_claims
+    type: collect
+    input:
+      from: ${process_documents.output.items}
+      field: verified
+      flatten: true
+      pick: [claim_id, claim_text, claim_type, page_number, source_block_ids, source_quote]
+  - id: evaluate_evidence
+    type: evidence_evaluator
+    tool_version: "1.2.0"
+    input:
+      claims: ${collect_evidence_claims.output.items}
+      brand_id: ${inputs.context.brand_id}
+      pi_document_id: ${inputs.context.selected_pi.reference_id}
+  - id: check_duplicates
+    type: duplicate_check
+    tool_version: "1.1.0"
+    input:
+      claims: ${collect_duplicate_claims.output.items}
+      brand_id: ${inputs.context.brand_id}
+      molecule_id: ${inputs.context.molecule_id}
+  - id: format_drafts
+    type: output_formatter
+    tool_version: "1.1.0"
+    config:
+      require_approval: false
+    input:
+      document_id: ${inputs.documents[0].document_id}
+      brand_id: ${inputs.context.brand_id}
+      molecule_id: ${inputs.context.molecule_id}
+      claims: ${collect_claims.output.items}
+      evidence_results: ${evaluate_evidence.output.results}
+      duplicate_results: ${check_duplicates.output.results}
+      duplicate_conflicts: ${check_duplicates.output.conflicts}
+      coverage_result:
+        complete: ${process_documents.output.complete}
+      safety_result:
+        safe: ${process_documents.output.safe}
+outputs: ${format_drafts.output}

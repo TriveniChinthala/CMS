@@ -1,0 +1,56 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset — using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:24708) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[14:05:37.018] INFO (24708): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+▶ CMS Agent Studio continuation: lifecycle, transport, approval and import safety
+  ✔ keeps tenant job details, steps, logs and results private (136.3223ms)
+  ✔ cancels undispatched jobs and prevents their dispatch (55.4668ms)
+  ✔ reports active cancellation as pending worker confirmation (39.7577ms)
+  ✔ requires eligible reviewers and makes approve/resume atomic and single-use (151.446ms)
+  ✔ rejects expired and regulated tasks without persisting decisions (46.9944ms)
+[14:05:37.376] INFO (24708): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "1f8f4026-615a-4747-9970-80c51e9cd178"
+    event_id: "cd20c64e-50d1-4a50-a811-4c703ef016f6"
+    type: "start"
+  ✔ requires confirmation and current checksum, appends PI sections once, and blocks replay (89.6462ms)
+  ✔ rolls back an entire failed claims import and preserves draft-only lifecycle on success (151.0364ms)
+  ✔ rejects blocked claims, forged source selections and missing PI provenance (94.6888ms)
+  ✔ returns persisted worker token usage and duration, without model cost estimates (25.7911ms)
+  ✔ rolls back imports when required audit insertion fails (119.4833ms)
+[14:05:38.087] ERROR (24708): audit write failed
+    action: "agent.claims_imported"
+    err: {
+      "type": "DatabaseError",
+      "message": "synthetic_required_audit_failure",
+      "stack":
+          error: synthetic_required_audit_failure
+              at C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\node_modules\.pnpm\pg@8.20.0\node_modules\pg\lib\client.js:631:17
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async qRun (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\db\pg\index.ts:89:15)
+              at async writeAudit (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\audit.ts:281:15)
+              at async writeRequiredAgentAudit (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\agentStudio\agentDb.ts:68:14)
+              at async <anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\agentStudio\importers.ts:343:5)
+              at async withTransaction (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\db\pg\index.ts:124:20)
+              at async <anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\routes\agentJobs.ts:248:20)
+      "length": 155,
+      "name": "error",
+      "severity": "ERROR",
+      "code": "P0001",
+      "where": "PL/pgSQL function codex_fail_import_audit() line 1 at RAISE",
+      "file": "pl_exec.c",
+      "line": "3979",
+      "routine": "exec_stmt_raise"
+    }
+✔ CMS Agent Studio continuation: lifecycle, transport, approval and import safety (6552.9447ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9678.515

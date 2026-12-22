@@ -1,0 +1,38 @@
+# Non-secret runtime configuration (version controlled).
+# Secrets (API keys, Vault creds) live in .env, which overrides this file;
+# OS environment variables override everything. See .env.example for secrets.
+
+# Models — values are **Azure deployment names** in this environment (rudhra-*),
+# not raw model ids. See doc/model-rationale.md for the conceptual pairing.
+# llm_model   = classification (1 call/review): o4-mini reasoning model.
+#               >>> REPLACE with your real o4-mini Azure deployment name <<<
+# check_model = per-sentence verdicts (high volume, correctness-critical):
+#               gpt-5.4-mini, i.e. the rudhra-gpt-5.4-mini deployment.
+
+llm_model: rudhra-o4-mini
+check_model: rudhra-gpt-5.4-mini
+
+# Retrieval
+rag_top_k: 3
+# Bound concurrent source-document retrievals globally to avoid overloading the RAG server.
+max_concurrent_retrievals: 3
+# HTTP read timeout for each RAG retrieve call, in seconds.
+# Lower than the default (30s) to fail fast and avoid blocking the pipeline.
+rag_timeout: 15.0
+# DEPRECATED (no longer used after removing prefetch): Max simultaneous RAG requests during prefetch.
+# RAG queries are now fetched lazily during agent execution with automatic deduplication.
+# This setting is preserved for backward compatibility but has no effect.
+rag_prefetch_max_concurrent: 5
+# Separate retry cap for RAG HTTP calls (lower than classifier/Veeva).
+rag_max_retries: 1
+
+# Retries
+# llm_max_retries: OpenAI/Azure SDK retries (exponential backoff, handled by SDK).
+# request_*: our own RAG / classifier / Veeva HTTP calls.
+#   backoff = multiplier per retry (1.0 = fixed interval, 2.0 = double each time)
+#   max_wait = cap on the per-retry wait in seconds
+llm_max_retries: 2
+request_max_retries: 2
+request_retry_wait_seconds: 2.0
+request_retry_backoff: 2.0
+request_retry_max_wait: 30.0

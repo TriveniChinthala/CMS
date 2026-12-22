@@ -1,0 +1,212 @@
+{
+  "root": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration",
+  "date": "2026-12-13",
+  "scope": "Current blocker-resolution task relative to pre-task baseline; dependency/build/env/report folders excluded",
+  "files": [
+    {
+      "path": "CMS_AGENT_BACKEND_API_HANDOFF.md",
+      "change": "modified",
+      "baseline_sha256": "75eda9c4e84bfea07a66f5e6890dee9ffc9424c9c2b5f15fc9d45a8c6740e61e",
+      "sha256": "df79eb170cb2d5f7cc5a47572fd2b781d848196a9eeac549cb5b1852eab5457c"
+    },
+    {
+      "path": "CMS_AGENT_CMS_INTEGRATION_REPORT.md",
+      "change": "modified",
+      "baseline_sha256": "e8f6d85a8e10a47c3f66a0ba3cc04431de2cbfa3ba446d973c23a859093e3599",
+      "sha256": "52df124e1bf0283c316fac5dbb9afd91927aa8a67f2df5d3e6f39e2411d2239e"
+    },
+    {
+      "path": "CMS_AGENT_CONFIGURATION_EXAMPLE.md",
+      "change": "modified",
+      "baseline_sha256": "3d487dc271d5969122f9b7d82171e42039a0f55360e35b53d9055796fc47c6a2",
+      "sha256": "e6d6fe9edeb6d1baf4bb839d59bf1fde8221dd2ce0477dd3c5ab1aa9041736b4"
+    },
+    {
+      "path": "CMS_AGENT_DEPLOYMENT_READINESS.md",
+      "change": "modified",
+      "baseline_sha256": "e534ed3d3d27336024175f84bf101b520a1ba3fb76c0a8199b9e455a7b0065e4",
+      "sha256": "58b3adf1ae86d2b637bb601baebac15910329a85a0dc46c7cbee0dbe37226a93"
+    },
+    {
+      "path": "CMS_AGENT_INTEGRATION_EXECUTION_PLAN.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "d803a2af186cc0046c543cd5aad543d67ff800e7cb20177fc6d9d7c40c29e635"
+    },
+    {
+      "path": "CMS_AGENT_INTEGRATION_PREFLIGHT.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "3dc963d12f029caf2a5aea20e2a411e987acd0bda4fdcb5559168cb5313dafee"
+    },
+    {
+      "path": "CMS_AGENT_PURSOTHAM_NEW_INTERFACES.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "ba421b21d201af6c0bccc11adf5397b8a2e6509886d1951b5d0af70dc8cd34ff"
+    },
+    {
+      "path": "CMS_AGENT_SHARED_CONTRACT_DECISIONS.md",
+      "change": "modified",
+      "baseline_sha256": "205ca62cce19b468ad73ecd4077f5d67dea830aaeb9c2ea922d490030815058f",
+      "sha256": "3bdb64802e0f109842aafb2eafdb0877f7b0adb106d1eb14040312f6c74bc0be"
+    },
+    {
+      "path": "backend/integration-fixtures/shared-contracts/CHECKSUM_VECTOR_README.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "f2d1aba3aeffb9899edf7c15e5ab6bce1b69d1d8321fd064a3738fad1aca791e"
+    },
+    {
+      "path": "backend/integration-fixtures/shared-contracts/STORAGE_APPROVAL_REQUEST.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "82c3e04f387b41bb4d03d42f2b3ae664146242e899c0103e8813d0ccaeed1407"
+    },
+    {
+      "path": "backend/integration-fixtures/shared-contracts/result-checksum-v1-vectors.json",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "f0071381316fcda3efab89548f6cdd5da398962ac2cbb2b3255295440201e9d0"
+    },
+    {
+      "path": "backend/integration-fixtures/shared-contracts/worker-readiness.example.json",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "240d5077eeacd5981df937e93876f9e9f827a739d3c39b4ee7c65f68879dbabb"
+    },
+    {
+      "path": "backend/proposals/agent-worker-access/DBA_APPROVAL_REQUEST.md",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "f0bff3a29a4d4f593ab2027d097810e7aecf4d23f727abe10e1890dbe465cfca"
+    },
+    {
+      "path": "backend/proposals/agent-worker-access/tenant_resolver.INTEGRATION_REVIEW.sql",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "f4789ba5ef13a85f83d44eae7b4ffce6dcb7cfde01214a127435cb767409f7c2"
+    },
+    {
+      "path": "backend/proposals/agent-worker-access/tenant_resolver.ROLLBACK_REVIEW.sql",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "dc0aae3feab09f20b793d1fc30a26e22521cf9e86c101144f4630d4d01cc0c3e"
+    },
+    {
+      "path": "backend/scripts/agentIntegrationPreflight.mts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "1e779756b9475900a35d031aed7dfc5aabbd5e1ce3297725374e05abfd637999"
+    },
+    {
+      "path": "backend/scripts/cmsAgentAcceptance.mts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "87b0bf32b2ab6855c7488e2cdaa9fd5598c2022fe60267d6f69cf62372dc591b"
+    },
+    {
+      "path": "backend/scripts/lib/cmsAcceptanceClient.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "11fa8072d27ffce2606b5aeff0e0c8511f7574c9150fc548c1aaaad07b7fb31e"
+    },
+    {
+      "path": "backend/scripts/verifyCmsIntegrationMigrations.mts",
+      "change": "modified",
+      "baseline_sha256": "df3b44d8055a33ed5c99c08c59e7b84dec160c9ec964e4ecc8d834a30cc56bec",
+      "sha256": "71499c710b9cbbc785b9c7ee9295437e87066f6fe436586af33861c1ca816e6d"
+    },
+    {
+      "path": "backend/src/config/env.ts",
+      "change": "modified",
+      "baseline_sha256": "1a2fcfa67de6a01cb308345b44d766634799b933629ba6db871b8fbbe92dde7a",
+      "sha256": "f141f224d7a8a94aec4bbbe860e8ead6e83e49bd1b0864b42be35ecb1d110077"
+    },
+    {
+      "path": "backend/src/routes/admin/reference/pi-documents.ts",
+      "change": "modified",
+      "baseline_sha256": "86a1b0b8608ce9f5d5a16eeae4d743d2b3fefb756b3e894a115f844c3a15292f",
+      "sha256": "ff6dd51ad8f2acfb75449ccb14f4965da7e475c5f8d4dcdf2e8b5acd025badb2"
+    },
+    {
+      "path": "backend/src/services/agentStudio/canonicalResultHash.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "cc06ec7952b5ce2bbe2fbba04b6c5cc4c85ed8488587c3d326cec29150158950"
+    },
+    {
+      "path": "backend/src/services/agentStudio/integrationPreflight.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "aecb4bcbe7610a5fca11e44c9218bfd434ed6d819425362d6dc8b5978177ca9e"
+    },
+    {
+      "path": "backend/src/services/agentStudio/jobs.ts",
+      "change": "modified",
+      "baseline_sha256": "c4dc0eb4e8b864ded59cca2f0882d51cfb434a465506c1df5f35a221423de8e6",
+      "sha256": "c43c2ccb1831c2b667050f4e3a8f779d7cb6b848d019c7fea11e84651a30e678"
+    },
+    {
+      "path": "backend/src/services/agentStudio/sourceIdentity.ts",
+      "change": "modified",
+      "baseline_sha256": "ce9e40273c8a558822cbf3b29ad1a2395f34a6e9696ca637cad8348e4f456704",
+      "sha256": "09c273b6d906a4e0cb606cc55df5934c7b3bdef3114f3e17d7ff7d397a7bd5ed"
+    },
+    {
+      "path": "backend/src/services/storageConfig.ts",
+      "change": "modified",
+      "baseline_sha256": "04c2394014f3e7700151d7f50a7b5f1642bfdb99d14ab8d44e95fe87fde565d1",
+      "sha256": "e517b67a33e86366872d44e298c1f56c641ce1c4aae4472e5d6776e2e6acca2c"
+    },
+    {
+      "path": "backend/tests/agentImmutableSourceJobs.test.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "2db8c01b47b4b48bc150c98ec3c36adaf3c51227875b792fd3eb2f0208c01aa8"
+    },
+    {
+      "path": "backend/tests/agentIntegrationPreflight.test.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "7affec4964004e2234436ff7eacbf5657c213ef1a6ae7b5707247695cb5a101e"
+    },
+    {
+      "path": "backend/tests/agentResultChecksum.test.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "94e5eb1508fa09255c41bd8e2d366e925213f2326722fedc396be642cdca1499"
+    },
+    {
+      "path": "backend/tests/agentStudioCmsIntegration.test.ts",
+      "change": "modified",
+      "baseline_sha256": "53503cb68361d433984b383e0c51f9dad0188dfb6f909b9750a7677a9a2ba1f7",
+      "sha256": "f7c3597ac6a88b11e134fddfa60b45c5adb5338e7f52da74fc72c08eae1c7fca"
+    },
+    {
+      "path": "backend/tests/agentVersionedSource.test.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "1e8fb923efa07f316d19651bd9d76beb28dcaa1b4fee0ca9a00eaa3f98604b2e"
+    },
+    {
+      "path": "backend/tests/cmsAcceptanceClient.test.ts",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "94d225423bac7fdf7a94b2da437a9988b22b682d737165d3d470f70b8eb46813"
+    },
+    {
+      "path": "backend/tests/storageConfig.test.ts",
+      "change": "modified",
+      "baseline_sha256": "de15b0bca49bcd7fec4d7043892c298ce46af70547237588803f5ae5d6910a9b",
+      "sha256": "6f0c488d15d1feb33899368f88719b3462b70f69a226e5078a9fbb19a2ff7dc0"
+    },
+    {
+      "path": "backend/tsconfig.integration-tools.json",
+      "change": "added",
+      "baseline_sha256": null,
+      "sha256": "f78ad9cb913afb288924f852ba7b5c90723dd108af4e3b5bd6df8790f9a49aac"
+    }
+  ],
+  "removed": []
+}

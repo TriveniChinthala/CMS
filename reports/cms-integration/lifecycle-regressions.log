@@ -1,0 +1,142 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:17972) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ CMS Agent Studio continuation: lifecycle, transport, approval and import safety
+  ✔ requires active authenticated non-view-only sessions and agent permission (110.4875ms)
+  ✔ atomically creates one job/outbox under concurrent idempotent submissions (275.8838ms)
+  ✔ rejects raw, nested and forged storage references and incorrect workflow input types (60.0657ms)
+  ✔ validates route pagination and job identifiers (38.7434ms)
+  ✔ retries SQS sends and preserves stable minimal envelopes (111.6852ms)
+[16:10:39.258] INFO (17972): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+[16:10:40.045] WARN (17972): Agent outbox send failed
+    tenant_id: 1
+    job_id: "5e14644d-2822-4080-839c-75fcc90c4f91"
+    event_id: "de495c15-f0e3-486e-b2d5-32b2484d613b"
+    attempt: 1
+[16:10:40.048] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "6b8381e3-0e5b-4e3b-bba5-c470d5e53142"
+    event_id: "6e63b35c-55ef-4304-95d8-9b728e2940ce"
+    type: "start"
+[16:10:40.064] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "5e14644d-2822-4080-839c-75fcc90c4f91"
+    event_id: "de495c15-f0e3-486e-b2d5-32b2484d613b"
+    type: "start"
+  ✔ retains malformed and premature responses; commits before acknowledgment and deduplicates completion (108.421ms)
+  ✔ finalizes failed outcomes without claiming successful import (56.6914ms)
+  ✔ keeps tenant job details, steps, logs and results private (116.8027ms)
+  ✔ cancels undispatched jobs and prevents their dispatch (72.6861ms)
+[16:10:40.440] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "9e04104b-5da5-4625-8f3e-a76821bccfb7"
+    event_id: "d17105a0-495e-46bb-ad6a-7fb9e801b727"
+    type: "start"
+[16:10:40.442] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "f7c4690c-cc2c-40b9-8428-d236b7944c57"
+    event_id: "a5486534-005c-483f-ba71-837c07f1b502"
+    type: "start"
+[16:10:40.443] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "b7a4bb27-12c5-437e-a998-dc5c5d849844"
+    event_id: "b430718b-b81a-4662-bd0e-2a940035fb42"
+    type: "start"
+  ✔ reports active cancellation as pending worker confirmation (97.2467ms)
+  ✔ requires eligible reviewers and makes approve/resume atomic and single-use (243.4451ms)
+  ✔ rejects expired and regulated tasks without persisting decisions (112.9726ms)
+  ✔ requires confirmation and current checksum, appends PI sections once, and blocks replay (212.5311ms)
+  ✔ rolls back an entire failed claims import and preserves draft-only lifecycle on success (339.6096ms)
+  ✔ rejects artifacts outside the tenant/job prefix (0.5338ms)
+  ✔ rejects blocked claims, forged source selections and missing PI provenance (282.1738ms)
+  ✔ does not regress fast-worker RUNNING state after a successful SQS send (45.3606ms)
+  ✔ retains mismatched event IDs and survives acknowledgment failure without duplicating completion (74.0723ms)
+  ✔ rolls back failed completion processing and safely handles redelivery (96.1694ms)
+  ✔ rolls back imports when required audit insertion fails (166.8111ms)
+  ✔ keeps deprecated published versions immutable at the database boundary (9.0709ms)
+[16:10:41.763] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "dad5d8e5-15cd-44b3-a853-323dd5369d29"
+    event_id: "c825e7ac-4d63-4da9-b30e-5c023fd5faa8"
+    type: "start"
+[16:10:41.765] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "0af2a90f-2f13-4a47-80b0-fac2d6dc1702"
+    event_id: "3c0dce18-e761-4e15-a3b0-7440bf9725ab"
+    type: "start"
+[16:10:41.766] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "0af2a90f-2f13-4a47-80b0-fac2d6dc1702"
+    event_id: "ce51ad53-4a43-4513-a60b-399932e8715f"
+    type: "resume"
+[16:10:41.768] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "2a977c8f-431c-47dc-938c-132b160dd880"
+    event_id: "eeae4bbc-9588-4cc7-aeb2-3d91f944149b"
+    type: "start"
+[16:10:41.769] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "0ac6271a-478a-4707-aa91-03e8a8653fd0"
+    event_id: "da8cbb78-f5e9-4bd8-95b2-7dbdb13c4872"
+    type: "start"
+[16:10:41.772] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "0008448a-0321-4002-94db-eecd2883ef4b"
+    event_id: "86df7fd2-7ec9-487f-b248-6a363aef27da"
+    type: "start"
+[16:10:41.773] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "dfb3528b-a096-4ccd-bb9a-a8f05aa94bbb"
+    event_id: "cc6bd672-cc9a-47ff-86d1-9d2f0b2c755c"
+    type: "start"
+[16:10:41.774] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "7a1e6ad6-cee5-48fc-9b90-5794d7c880ad"
+    event_id: "e245981b-8602-40dc-bcc2-b452822488dd"
+    type: "start"
+[16:10:41.776] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "3ab4c344-290b-457a-bca0-ae2a6ca16bd1"
+    event_id: "ba91befb-77c6-4be5-a38c-69fdffdeabd1"
+    type: "start"
+[16:10:41.778] INFO (17972): Agent outbox dispatched
+    tenant_id: 1
+    job_id: "5a84916f-aa06-4eac-b8dd-9548dffb89c4"
+    event_id: "f1a2dd81-0bed-4983-99fe-f37ccf50e511"
+    type: "start"
+[16:10:42.079] ERROR (17972): audit write failed
+    action: "agent.claims_imported"
+    err: {
+      "type": "DatabaseError",
+      "message": "synthetic_required_audit_failure",
+      "stack":
+          error: synthetic_required_audit_failure
+              at C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\node_modules\.pnpm\pg@8.20.0\node_modules\pg\lib\client.js:631:17
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async qRun (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\db\pg\index.ts:89:15)
+              at async writeAudit (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\audit.ts:281:15)
+              at async writeRequiredAgentAudit (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\agentStudio\agentDb.ts:68:14)
+              at async <anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\services\agentStudio\importers.ts:343:5)
+              at async withTransaction (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\db\pg\index.ts:124:20)
+              at async <anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\src\routes\agentJobs.ts:248:20)
+      "length": 155,
+      "name": "error",
+      "severity": "ERROR",
+      "code": "P0001",
+      "where": "PL/pgSQL function codex_fail_import_audit() line 1 at RAISE",
+      "file": "pl_exec.c",
+      "line": "3979",
+      "routine": "exec_stmt_raise"
+    }
+✔ CMS Agent Studio continuation: lifecycle, transport, approval and import safety (11745.57ms)
+ℹ tests 21
+ℹ suites 1
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17716.696

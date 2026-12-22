@@ -1,0 +1,654 @@
+[
+  {
+    "name": "canonical reference",
+    "type": "DocumentRef",
+    "value": {
+      "document_id": "21",
+      "object_key": "documents/1/fixture.pdf",
+      "version_id": "2.0",
+      "sha256": null
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "PDF alias",
+    "type": "pdf",
+    "value": {
+      "document_id": "21",
+      "object_key": "documents/1/fixture.pdf",
+      "version_id": "2.0",
+      "sha256": null
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "unknown reference field",
+    "type": "pdf",
+    "value": {
+      "document_id": "21",
+      "object_key": "documents/1/fixture.pdf",
+      "version_id": "2.0",
+      "sha256": null,
+      "bucket": "invalid"
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "incorrect optional version",
+    "type": "DocumentRef",
+    "value": {
+      "document_id": "21",
+      "object_key": "documents/1/fixture.pdf",
+      "version_id": 2,
+      "sha256": null
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "reference null",
+    "type": "DocumentRef",
+    "value": null,
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "taxonomy Unicode",
+    "type": "SectionTaxonomy",
+    "value": {
+      "taxonomy_id": "pi",
+      "version": "1",
+      "entries": [
+        {
+          "code": "4.1",
+          "title": "Indications",
+          "aliases": [
+            "indiqu\u00e9"
+          ]
+        }
+      ]
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "taxonomy duplicate code",
+    "type": "SectionTaxonomy",
+    "value": {
+      "taxonomy_id": "pi",
+      "version": "1",
+      "entries": [
+        {
+          "code": "4.1",
+          "title": "Indications",
+          "aliases": [
+            "indiqu\u00e9"
+          ]
+        },
+        {
+          "code": "4.1",
+          "title": "Indications",
+          "aliases": [
+            "indiqu\u00e9"
+          ]
+        }
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "taxonomy unknown nested property",
+    "type": "SectionTaxonomy",
+    "value": {
+      "taxonomy_id": "pi",
+      "version": "1",
+      "entries": [
+        {
+          "code": "4.1",
+          "title": "Indications",
+          "aliases": [
+            "indiqu\u00e9"
+          ],
+          "extra": true
+        }
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "expected array of string codes",
+    "type": "list[str]",
+    "value": [
+      "4.1",
+      "4.4"
+    ],
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "strict string elements",
+    "type": "list[str]",
+    "value": [
+      "4.1",
+      4
+    ],
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized tables with nested cells",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "unknown normalized block field",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ],
+              "unknown": true
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized mismatched page count",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized unknown provenance",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "missing"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized duplicate blocks",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            },
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized wrong block page",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 2,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  "\u5024",
+                  "\u00e9"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "normalized non-string nested cell",
+    "type": "NormalizedDocument",
+    "value": {
+      "document_id": "21",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "table",
+              "text": "\u5236\u5264 \u03bcg",
+              "page_number": 1,
+              "bbox": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "table_rows": [
+                [
+                  17
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "reading_order": [
+        "p1_b1"
+      ]
+    },
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "typed section array",
+    "type": "list[Section]",
+    "value": [
+      {
+        "section_id": "sec-001",
+        "title": "Safety",
+        "content": "Dose\nTable",
+        "page_start": 1,
+        "page_end": 2,
+        "source_block_ids": [
+          "p1_b1"
+        ]
+      }
+    ],
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "section array reversed ranges",
+    "type": "list[Section]",
+    "value": [
+      {
+        "section_id": "sec-001",
+        "title": "Safety",
+        "content": "Dose\nTable",
+        "page_start": 2,
+        "page_end": 1,
+        "source_block_ids": [
+          "p1_b1"
+        ]
+      }
+    ],
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "section array unknown properties",
+    "type": "list[Section]",
+    "value": [
+      {
+        "section_id": "sec-001",
+        "title": "Safety",
+        "content": "Dose\nTable",
+        "page_start": 1,
+        "page_end": 2,
+        "source_block_ids": [
+          "p1_b1"
+        ],
+        "secret": "fixture"
+      }
+    ],
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "open array with mixed nested shapes",
+    "type": "array",
+    "value": [
+      true,
+      12,
+      null,
+      [
+        "x"
+      ],
+      {
+        "nested": {
+          "ok": true
+        }
+      }
+    ],
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "object permits nested null and Unicode keys",
+    "type": "object",
+    "value": {
+      "nested": {
+        "\ue000": null,
+        "\ud83d\ude00": true,
+        "unicode": "e\u0301"
+      }
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "object is not array",
+    "type": "object",
+    "value": [],
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "object is not null",
+    "type": "object",
+    "value": null,
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "unicode string",
+    "type": "string",
+    "value": "\u00e9 e\u0301 \u6e2c\u8a66 \ud83d\ude00",
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "non-string scalar",
+    "type": "string",
+    "value": 3,
+    "cms": false,
+    "worker": false,
+    "manifest": true
+  },
+  {
+    "name": "Pydantic Boolean string coercion",
+    "type": "boolean",
+    "value": "true",
+    "cms": false,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "integer wire value",
+    "type": "integer",
+    "value": 7,
+    "cms": true,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "Pydantic integer string coercion",
+    "type": "integer",
+    "value": "7",
+    "cms": false,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "Pydantic bool to int coercion",
+    "type": "integer",
+    "value": true,
+    "cms": false,
+    "worker": true,
+    "manifest": true
+  },
+  {
+    "name": "fractional value fails integer schema",
+    "type": "integer",
+    "value": 1.25,
+    "cms": false,
+    "worker": false,
+    "manifest": false
+  },
+  {
+    "name": "published number type accepts fractional value",
+    "type": "number",
+    "value": 1.25,
+    "cms": true,
+    "worker": true,
+    "manifest": false
+  },
+  {
+    "name": "nested fractional value blocked by pinning",
+    "type": "object",
+    "value": {
+      "nested": [
+        {
+          "ratio": 0.25
+        }
+      ]
+    },
+    "cms": true,
+    "worker": true,
+    "manifest": false
+  },
+  {
+    "name": "unsafe integer blocked by pinning",
+    "type": "integer",
+    "value": 9007199254740992,
+    "cms": true,
+    "worker": true,
+    "manifest": false
+  },
+  {
+    "name": "malformed Unicode blocked by pinning",
+    "type": "string",
+    "value": "\ud800",
+    "cms": true,
+    "worker": true,
+    "manifest": false
+  },
+  {
+    "name": "NUL blocked by jsonb preflight",
+    "type": "string",
+    "value": "\u0000",
+    "cms": true,
+    "worker": true,
+    "manifest": false
+  }
+]

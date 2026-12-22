@@ -1,0 +1,325 @@
+{
+  "info": {
+    "_postman_id": "a7c3e1f0-9d24-4b8e-b2c1-cms-salesforce-crm",
+    "name": "Sciagen CMS — Salesforce CRM",
+    "description": "Salesforce token + Apex API, plus CMS Integrations and Distribution endpoints.\n\nHow to use:\n1. Import this file in Postman.\n2. Fill collection variables (client id/secret, passwords, tenant_id, document_id).\n3. Run **Salesforce → Get Access Token** first for direct Salesforce calls.\n4. For CMS APIs: run Super Admin or Tenant Admin login first (cookie session). Then Unlock before CRM GET/PUT/test.\n\nTest connection in the UI only hits the token URL. It does not POST to Salesforce API URL.\nSend for Distribution (`POST /api/distribution/documents/:id/send`) is not implemented yet (CMS-221d).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "cms_base_url", "value": "http://localhost:3000" },
+    { "key": "tenant_id", "value": "1" },
+    { "key": "tenant_slug", "value": "hetero-pharma" },
+    { "key": "document_id", "value": "1" },
+    { "key": "super_admin_email", "value": "admin@example.com" },
+    { "key": "super_admin_password", "value": "" },
+    { "key": "tenant_admin_email", "value": "tenant-admin@example.com" },
+    { "key": "tenant_admin_password", "value": "" },
+    { "key": "sf_instance", "value": "https://orgfarm-b7f9628495-dev-ed.develop.my.salesforce.com" },
+    { "key": "sf_token_url", "value": "https://orgfarm-b7f9628495-dev-ed.develop.my.salesforce.com/services/oauth2/token" },
+    { "key": "sf_api_url", "value": "https://orgfarm-b7f9628495-dev-ed.develop.my.salesforce.com/services/apexrest/presentations" },
+    { "key": "sf_client_id", "value": "" },
+    { "key": "sf_client_secret", "value": "" },
+    { "key": "sf_scope", "value": "" },
+    { "key": "sf_access_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Salesforce (direct)",
+      "item": [
+        {
+          "name": "Get Access Token (Basic Auth) — Test connection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.access_token) {",
+                  "  pm.collectionVariables.set('sf_access_token', json.access_token);",
+                  "}",
+                  "pm.test('token issued', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(json.access_token).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "{{sf_client_id}}", "type": "string" },
+                { "key": "password", "value": "{{sf_client_secret}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials", "type": "text" }
+              ]
+            },
+            "url": "{{sf_token_url}}",
+            "description": "Matches CMS Test connection when Client authentication = Send as Basic Auth header. Scope is omitted when empty."
+          }
+        },
+        {
+          "name": "Get Access Token (credentials in body)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.access_token) {",
+                  "  pm.collectionVariables.set('sf_access_token', json.access_token);",
+                  "}",
+                  "pm.test('token issued', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(json.access_token).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials", "type": "text" },
+                { "key": "client_id", "value": "{{sf_client_id}}", "type": "text" },
+                { "key": "client_secret", "value": "{{sf_client_secret}}", "type": "text" },
+                { "key": "scope", "value": "{{sf_scope}}", "type": "text", "disabled": true }
+              ]
+            },
+            "url": "{{sf_token_url}}",
+            "description": "Use this if Client authentication = Send in body."
+          }
+        },
+        {
+          "name": "POST Salesforce API URL — CLM Presentation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{sf_access_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Leave-behind\",\n  \"brand\": \"\",\n  \"clmExternalId\": \"WH-PROMO-0042\",\n  \"presentationCode\": \"WH-PROMO-0042\",\n  \"kind\": \"Standard\",\n  \"version\": \"1.0\",\n  \"slides\": [\n    {\n      \"name\": \"Leave-behind\",\n      \"slideNo\": 1,\n      \"resourceName\": \"leave-behind.pdf\",\n      \"fileType\": \"pdf\",\n      \"isVideo\": false,\n      \"brand\": \"\"\n    }\n  ]\n}"
+            },
+            "url": "{{sf_api_url}}",
+            "description": "POST target after the token is issued. Not used by CMS Test connection. Replace with the exact JSON Salesforce confirmed."
+          }
+        },
+        {
+          "name": "POST Salesforce API URL — CMS wrapper (proposed)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{sf_access_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"document\": {\n    \"id\": 0,\n    \"document_number\": \"WH-PROMO-0042\",\n    \"title\": \"Leave-behind\",\n    \"content_type\": \"promotional\",\n    \"approved_at\": \"2026-08-12T00:00:00.000Z\",\n    \"expires_at\": null,\n    \"approval_code\": null,\n    \"brand\": null,\n    \"countries\": [],\n    \"languages\": []\n  },\n  \"asset\": {\n    \"id\": 0,\n    \"file_name\": \"leave-behind.pdf\",\n    \"mime_type\": \"application/pdf\",\n    \"file_size\": 0,\n    \"version\": \"1.0\",\n    \"signed_url\": \"https://example-bucket.s3.amazonaws.com/file.pdf?X-Amz-Expires=900\",\n    \"signed_url_expires_at\": \"2026-08-25T12:15:00.000Z\"\n  },\n  \"salesforce_id\": null\n}"
+            },
+            "url": "{{sf_api_url}}",
+            "description": "Proposed CMS wrapper until Salesforce confirms the contract. Do not treat as production."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. CMS Auth",
+      "item": [
+        {
+          "name": "Super Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{super_admin_email}}\",\n  \"password\": \"{{super_admin_password}}\",\n  \"admin\": true\n}"
+            },
+            "url": "{{cms_base_url}}/api/auth/login",
+            "description": "Sets the session cookie. Required before platform CRM APIs."
+          }
+        },
+        {
+          "name": "Tenant Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{tenant_admin_email}}\",\n  \"password\": \"{{tenant_admin_password}}\",\n  \"tenantSlug\": \"{{tenant_slug}}\"\n}"
+            },
+            "url": "{{cms_base_url}}/api/auth/login",
+            "description": "Sets the session cookie. Required before Distribution APIs."
+          }
+        },
+        {
+          "name": "Who am I",
+          "request": {
+            "method": "GET",
+            "url": "{{cms_base_url}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. CMS Platform — Salesforce CRM",
+      "item": [
+        {
+          "name": "Unlock secrets (step-up password)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{super_admin_password}}\"\n}"
+            },
+            "url": "{{cms_base_url}}/api/platform/email-config/unlock",
+            "description": "Required before GET/PUT/test CRM OAuth. TTL is 10 minutes. Uses the super-admin password."
+          }
+        },
+        {
+          "name": "List integrations",
+          "request": {
+            "method": "GET",
+            "url": "{{cms_base_url}}/api/platform/integrations",
+            "description": "Tenants + CRM status flags. Super admin. No unlock required."
+          }
+        },
+        {
+          "name": "CRM OAuth summary",
+          "request": {
+            "method": "GET",
+            "url": "{{cms_base_url}}/api/platform/tenants/{{tenant_id}}/crm-oauth/summary",
+            "description": "Safe status only. Super admin. No unlock required."
+          }
+        },
+        {
+          "name": "Get CRM OAuth config",
+          "request": {
+            "method": "GET",
+            "url": "{{cms_base_url}}/api/platform/tenants/{{tenant_id}}/crm-oauth",
+            "description": "Full config, no secrets. Requires unlock."
+          }
+        },
+        {
+          "name": "Save CRM OAuth config",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token_name\": \"Salesforce\",\n  \"access_token_url\": \"{{sf_token_url}}\",\n  \"api_url\": \"{{sf_api_url}}\",\n  \"client_id\": \"{{sf_client_id}}\",\n  \"client_secret\": \"{{sf_client_secret}}\",\n  \"scope\": \"{{sf_scope}}\",\n  \"client_auth\": \"basic\",\n  \"enabled\": true\n}"
+            },
+            "url": "{{cms_base_url}}/api/platform/tenants/{{tenant_id}}/crm-oauth",
+            "description": "Write-only secrets: omit client_id / client_secret to keep stored values. client_auth is basic or body. enabled is ignored until config is complete."
+          }
+        },
+        {
+          "name": "Test connection (token only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"access_token_url\": \"{{sf_token_url}}\",\n  \"client_id\": \"{{sf_client_id}}\",\n  \"client_secret\": \"{{sf_client_secret}}\",\n  \"client_auth\": \"basic\",\n  \"scope\": \"{{sf_scope}}\"\n}"
+            },
+            "url": "{{cms_base_url}}/api/platform/tenants/{{tenant_id}}/crm-oauth/test",
+            "description": "CMS Test connection. Hits Salesforce token URL only. Empty client_id/secret fall back to stored values. Expected: { \"ok\": true }."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. CMS Distribution (tenant admin)",
+      "item": [
+        {
+          "name": "List approved documents",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cms_base_url}}/api/distribution/documents?status=all&q=",
+              "host": ["{{cms_base_url}}"],
+              "path": ["api", "distribution", "documents"],
+              "query": [
+                { "key": "status", "value": "all", "description": "all | not_sent | sent | failed" },
+                { "key": "q", "value": "", "description": "Search document number or title" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get document distribution detail",
+          "request": {
+            "method": "GET",
+            "url": "{{cms_base_url}}/api/distribution/documents/{{document_id}}"
+          }
+        },
+        {
+          "name": "Preview URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{cms_base_url}}/api/distribution/documents/{{document_id}}/preview-url",
+            "description": "Mints a 5-minute S3 GET URL. Tenant admin session required. Asset must be on S3."
+          }
+        },
+        {
+          "name": "Send for Distribution",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            },
+            "url": "{{cms_base_url}}/api/distribution/documents/{{document_id}}/send",
+            "description": "POSTs the CLM Presentation create body (name, presentationCode, clmExternalId, kind, slides[]) to the Super Admin configured Salesforce API URL. confirm is required on resend (409 ALREADY_DISTRIBUTED otherwise). Tenant admin session required. Signed S3 URL is not included in slides yet."
+          }
+        }
+      ]
+    }
+  ]
+}

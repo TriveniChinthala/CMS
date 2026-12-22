@@ -1,0 +1,1835 @@
+{
+  "template_version": 1,
+  "exported_at": "2026-05-20T05:26:55.480Z",
+  "source_tenant_slug": "hetero",
+  "include_data": true,
+  "structure": {
+    "object_types": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Promotional Material",
+          "slug": "promotional-material",
+          "icon": null,
+          "id_prefix": "HET",
+          "default_expiry_months": 24,
+          "description": "Promo assets for the Hetero portfolio",
+          "sequence_counter": 12
+        }
+      }
+    ],
+    "field_definitions": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Brand",
+          "slug": "brand",
+          "field_type": "brand_picker",
+          "required": 1,
+          "order_index": 0,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "object_type_id": 1,
+          "name": "Molecule",
+          "slug": "molecule",
+          "field_type": "molecule_picker",
+          "required": 1,
+          "order_index": 2,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "object_type_id": 1,
+          "name": "Therapy Area",
+          "slug": "therapy-area",
+          "field_type": "therapy_area_picker",
+          "required": 1,
+          "order_index": 1,
+          "config_json": "{}"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "object_type_id": 1,
+          "name": "Target Country",
+          "slug": "target-country",
+          "field_type": "country_picker",
+          "required": 1,
+          "order_index": 4,
+          "config_json": "{}"
+        }
+      }
+    ],
+    "roles": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Tenant Admin",
+          "slug": "tenant-admin",
+          "description": "Full access to tenant resources",
+          "is_system": 1
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "name": "Country SPOC",
+          "slug": "country-spoc",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "name": "Therapy Lead Marketing",
+          "slug": "therapy-lead-marketing",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "name": "Medical Reviewer",
+          "slug": "medical-reviewer",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "name": "Designer",
+          "slug": "designer",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "name": "Compliance Officer",
+          "slug": "compliance-officer",
+          "description": "Cross-stage compliance auditor",
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "name": "Gmt Head",
+          "slug": "gmt-head",
+          "description": null,
+          "is_system": 0
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "name": "Legal Reviewer",
+          "slug": "legal-reviewer",
+          "description": null,
+          "is_system": 0
+        }
+      }
+    ],
+    "approval_code_templates": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Hetero Promotional Code",
+          "template_string": "MED-{MOLECULE:3}-{COUNTRY:3}-{QTR}-{YY}-{SEQ:4}",
+          "is_default": 1,
+          "sequence_counter": 6
+        }
+      }
+    ],
+    "lifecycles": [
+      {
+        "_old_id": 1,
+        "row": {
+          "object_type_id": 1,
+          "name": "Hetero Standard Promo Workflow",
+          "slug": "hetero-standard-promo-workflow",
+          "version": 1,
+          "is_active": 1,
+          "applies_to_conditions_json": null
+        }
+      }
+    ],
+    "stages": [
+      {
+        "_old_id": 1,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Job Intake",
+          "slug": "job-intake",
+          "order_index": 0,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 2,
+          "sla_days": null,
+          "sla_warning_pct": 80,
+          "is_medical_review": 0,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 0,
+          "esign_meaning_required": 0,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 40,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Therapy Lead Briefing",
+          "slug": "therapy-lead-briefing",
+          "order_index": 1,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 3,
+          "sla_days": 5,
+          "sla_warning_pct": 80,
+          "is_medical_review": 0,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 0,
+          "esign_meaning_required": 0,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 340,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Medical Content Approval",
+          "slug": "medical-content-approval",
+          "order_index": 2,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 4,
+          "sla_days": 2,
+          "sla_warning_pct": 80,
+          "is_medical_review": 1,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 0,
+          "requires_esignature": 1,
+          "esign_meaning_required": 1,
+          "applies_watermark": 0,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 0,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 640,
+          "layout_y": 40
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "lifecycle_id": 1,
+          "name": "Final Approval",
+          "slug": "final-approval",
+          "order_index": 3,
+          "color": "#64748B",
+          "icon": "Circle",
+          "owner_role_id": 4,
+          "sla_days": 3,
+          "sla_warning_pct": 80,
+          "is_medical_review": 1,
+          "is_legal_review": 0,
+          "is_regulatory_review": 0,
+          "issues_approval_code": 1,
+          "requires_esignature": 1,
+          "esign_meaning_required": 1,
+          "applies_watermark": 1,
+          "parallel_approvers_required": 1,
+          "triggers_re_review": 1,
+          "re_review_months": 24,
+          "entry_actions_json": null,
+          "exit_actions_json": null,
+          "required_fields_json": null,
+          "required_attachments_json": null,
+          "layout_x": 940,
+          "layout_y": 40
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "_old_id": 1,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 1,
+          "to_stage_id": 2,
+          "action_label": "Submit",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 0,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 2,
+          "to_stage_id": 3,
+          "action_label": "Send for Medical Review",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 3,
+          "to_stage_id": 2,
+          "action_label": "Send Back",
+          "action_type": "send_back",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 0,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 3,
+          "to_stage_id": 4,
+          "action_label": "Approve",
+          "action_type": "forward",
+          "required_role_id": null,
+          "require_comment": 0,
+          "require_esignature": 1,
+          "conditions_json": null
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "lifecycle_id": 1,
+          "from_stage_id": 4,
+          "to_stage_id": 2,
+          "action_label": "Reject",
+          "action_type": "send_back",
+          "required_role_id": null,
+          "require_comment": 1,
+          "require_esignature": 1,
+          "conditions_json": null
+        }
+      }
+    ],
+    "stage_permissions": [
+      {
+        "_old_id": 9,
+        "row": {
+          "stage_id": 1,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "stage_id": 2,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "stage_id": 3,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "stage_id": 4,
+          "role_id": 8,
+          "action": "view",
+          "allowed": 1
+        }
+      }
+    ]
+  },
+  "data": {
+    "countries_in_scope": [
+      {
+        "_old_id": 1,
+        "row": {
+          "country_code": "MMR",
+          "country_name": "Myanmar",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "country_code": "KHM",
+          "country_name": "Cambodia",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "country_code": "LAO",
+          "country_name": "Laos",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "country_code": "VNM",
+          "country_name": "Vietnam",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "country_code": "THA",
+          "country_name": "Thailand",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "country_code": "IDN",
+          "country_name": "Indonesia",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "country_code": "PHL",
+          "country_name": "Philippines",
+          "is_home": 0
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "country_code": "IND",
+          "country_name": "India",
+          "is_home": 1
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "country_code": "NPL",
+          "country_name": "Nepal",
+          "is_home": 0
+        }
+      }
+    ],
+    "molecules": [
+      {
+        "_old_id": 1,
+        "row": {
+          "inn_name": "Empagliflozin",
+          "atc_code": "A10BK03",
+          "therapeutic_class": "SGLT-2 Inhibitor",
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "inn_name": "Linagliptin",
+          "atc_code": "A10BH05",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "inn_name": "Dapagliflozin",
+          "atc_code": "A10BK01",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "inn_name": "Sitagliptin",
+          "atc_code": "A10BH01",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "inn_name": "Glimepiride",
+          "atc_code": "A10BB12",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "inn_name": "Metformin",
+          "atc_code": "A10BA02",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "inn_name": "Atorvastatin",
+          "atc_code": "C10AA05",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "inn_name": "Trastuzumab",
+          "atc_code": "L01XC03",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "inn_name": "Tofacitinib",
+          "atc_code": "L04AA29",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "inn_name": "Hydrochlorothiazide",
+          "atc_code": "C03AA03",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "inn_name": "Bisoprolol",
+          "atc_code": "C07AB07",
+          "therapeutic_class": null,
+          "route_of_administration": null,
+          "strengths": "[]",
+          "is_combination": 0,
+          "parent_molecule_ids": "[]"
+        }
+      }
+    ],
+    "brands": [
+      {
+        "_old_id": 4,
+        "row": {
+          "name": "Empazox-L",
+          "status": "active",
+          "launch_year": 2024,
+          "registered_countries": "[\"MMR\",\"KHM\"]"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "name": "EmpaSure",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "name": "GlimeStar-M",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "name": "DapaXR",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "name": "SitaFlex",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "name": "CardiaGuard",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "name": "OncoMix-T",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "name": "RenaCare",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "name": "NeuroBalance",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      },
+      {
+        "_old_id": 13,
+        "row": {
+          "name": "ImmunoShield",
+          "status": "active",
+          "launch_year": null,
+          "registered_countries": "[]"
+        }
+      }
+    ],
+    "therapy_areas": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Diabetes",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "name": "Cardiovascular",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "name": "Oncology",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "name": "Renal",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "name": "Neurology",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "name": "Immunology",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "name": "Endocrinology",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "name": "Hypertension",
+          "parent_id": null
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "name": "Lipid Management",
+          "parent_id": null
+        }
+      }
+    ],
+    "regulatory_authorities": [
+      {
+        "_old_id": 1,
+        "row": {
+          "name": "Food and Drug Administration of Myanmar",
+          "country_code": "MMR",
+          "framework": "FDA-MM",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "name": "Cambodia Ministry of Health",
+          "country_code": "KHM",
+          "framework": "MOH-KH",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "name": "Lao Food and Drug Department",
+          "country_code": "LAO",
+          "framework": "FDD-LA",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "name": "Drug Administration of Vietnam",
+          "country_code": "VNM",
+          "framework": "DAV",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "name": "Thai Food and Drug Administration",
+          "country_code": "THA",
+          "framework": "TFDA",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "name": "Badan POM Indonesia",
+          "country_code": "IDN",
+          "framework": "BPOM",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "name": "Philippine FDA",
+          "country_code": "PHL",
+          "framework": "PFDA",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "name": "Central Drugs Standard Control Org.",
+          "country_code": "IND",
+          "framework": "CDSCO",
+          "region": "Asia-Pacific"
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "name": "Department of Drug Administration Nepal",
+          "country_code": "NPL",
+          "framework": "DDA-NP",
+          "region": "Asia-Pacific"
+        }
+      }
+    ],
+    "pi_documents": [
+      {
+        "_old_id": 2,
+        "row": {
+          "brand_id": 4,
+          "country_code": "MMR",
+          "version": "1.0",
+          "effective_date": "2024-01-01",
+          "source_url": null,
+          "supersedes_pi_id": null,
+          "status": "active"
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "brand_id": 4,
+          "country_code": "KHM",
+          "version": "1.0",
+          "effective_date": "2025-01-01",
+          "source_url": null,
+          "supersedes_pi_id": null,
+          "status": "active"
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "brand_id": 5,
+          "country_code": "VNM",
+          "version": "1.0",
+          "effective_date": "2025-01-01",
+          "source_url": null,
+          "supersedes_pi_id": null,
+          "status": "active"
+        }
+      }
+    ],
+    "pi_sections": [
+      {
+        "_old_id": 1,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Section 1",
+          "section_code": null,
+          "content": "Treatment of type 2 diabetes mellitus in adults as an adjunct to diet and exercise.",
+          "ordinal": 0
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Section 2",
+          "section_code": null,
+          "content": "10 mg once daily taken in the morning, with or without food. Dose may be increased to 25 mg once daily for additional glycaemic control.",
+          "ordinal": 1
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Section 3",
+          "section_code": null,
+          "content": "Hypersensitivity to empagliflozin or any excipients. Type 1 diabetes mellitus. Severe renal impairment (eGFR < 30 mL/min/1.73 m²).",
+          "ordinal": 2
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Indications",
+          "section_code": null,
+          "content": "",
+          "ordinal": 0
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Dosage and Administration",
+          "section_code": null,
+          "content": "",
+          "ordinal": 1
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Contraindications",
+          "section_code": null,
+          "content": "",
+          "ordinal": 2
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Warnings and Precautions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 3
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Adverse Reactions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 4
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Drug Interactions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 5
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Use in Specific Populations",
+          "section_code": null,
+          "content": "",
+          "ordinal": 6
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Overdosage",
+          "section_code": null,
+          "content": "",
+          "ordinal": 7
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "pi_document_id": 3,
+          "section_name": "Clinical Studies",
+          "section_code": null,
+          "content": "",
+          "ordinal": 8
+        }
+      },
+      {
+        "_old_id": 13,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Indications",
+          "section_code": null,
+          "content": "",
+          "ordinal": 0
+        }
+      },
+      {
+        "_old_id": 14,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Dosage and Administration",
+          "section_code": null,
+          "content": "",
+          "ordinal": 1
+        }
+      },
+      {
+        "_old_id": 15,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Contraindications",
+          "section_code": null,
+          "content": "",
+          "ordinal": 2
+        }
+      },
+      {
+        "_old_id": 16,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Warnings and Precautions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 3
+        }
+      },
+      {
+        "_old_id": 17,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Adverse Reactions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 4
+        }
+      },
+      {
+        "_old_id": 18,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Drug Interactions",
+          "section_code": null,
+          "content": "",
+          "ordinal": 5
+        }
+      },
+      {
+        "_old_id": 19,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Use in Specific Populations",
+          "section_code": null,
+          "content": "",
+          "ordinal": 6
+        }
+      },
+      {
+        "_old_id": 20,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Overdosage",
+          "section_code": null,
+          "content": "",
+          "ordinal": 7
+        }
+      },
+      {
+        "_old_id": 21,
+        "row": {
+          "pi_document_id": 4,
+          "section_name": "Clinical Studies",
+          "section_code": null,
+          "content": "",
+          "ordinal": 8
+        }
+      },
+      {
+        "_old_id": 22,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Indications",
+          "section_code": null,
+          "content": null,
+          "ordinal": 0
+        }
+      },
+      {
+        "_old_id": 23,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Dosage and Administration",
+          "section_code": null,
+          "content": null,
+          "ordinal": 1
+        }
+      },
+      {
+        "_old_id": 24,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Contraindications",
+          "section_code": null,
+          "content": null,
+          "ordinal": 2
+        }
+      },
+      {
+        "_old_id": 25,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Warnings and Precautions",
+          "section_code": null,
+          "content": null,
+          "ordinal": 3
+        }
+      },
+      {
+        "_old_id": 26,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Adverse Reactions",
+          "section_code": null,
+          "content": null,
+          "ordinal": 4
+        }
+      },
+      {
+        "_old_id": 27,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Drug Interactions",
+          "section_code": null,
+          "content": null,
+          "ordinal": 5
+        }
+      },
+      {
+        "_old_id": 28,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Use in Specific Populations",
+          "section_code": null,
+          "content": null,
+          "ordinal": 6
+        }
+      },
+      {
+        "_old_id": 29,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Overdosage",
+          "section_code": null,
+          "content": null,
+          "ordinal": 7
+        }
+      },
+      {
+        "_old_id": 30,
+        "row": {
+          "pi_document_id": 2,
+          "section_name": "Clinical Studies",
+          "section_code": null,
+          "content": null,
+          "ordinal": 8
+        }
+      }
+    ],
+    "claims": [
+      {
+        "_old_id": 3,
+        "row": {
+          "claim_text": "Most common adverse reactions include genital mycotic infections and increased urination.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "withdrawn",
+          "approved_at": "2026-05-20T03:37:28.940Z",
+          "approved_by": 1,
+          "expires_at": "2028-05-20T03:37:28.940Z",
+          "withdrawn_at": "2026-05-20T03:40:45.612Z",
+          "withdrawn_by": 1,
+          "withdrawn_reason": "Updated safety profile per PI Q2 2026",
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "claim_text": "Empazox-L 10mg reduces HbA1c by 0.7% vs placebo at 24 weeks.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-05-20T03:37:29.343Z",
+          "approved_by": 1,
+          "expires_at": "2028-05-20T03:37:29.343Z",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "claim_text": "Hypotension may occur, particularly in volume-depleted patients; assess volume status prior to initiation and monitor blood pressure.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-05-20T04:00:48.598Z",
+          "approved_by": 1,
+          "expires_at": "2028-05-20T04:00:48.598Z",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "claim_text": "Empazox-L 10mg reduces HbA1c by 0.7% vs placebo at 24 weeks in adults with type 2 diabetes inadequately controlled on metformin.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-15 10:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-15 10:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "claim_text": "Treatment with Empazox-L results in average weight reduction of 2.5 kg over 24 weeks vs placebo.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-16 14:15:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-16 14:15:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "claim_text": "Empazox-L reduces systolic blood pressure by approximately 4 mmHg vs placebo in patients with type 2 diabetes.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-17 11:45:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-17 11:45:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "claim_text": "In the EMPA-REG OUTCOME trial, empagliflozin reduced major adverse cardiovascular events by 14% in high-risk patients with type 2 diabetes.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-25 09:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-25 09:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "claim_text": "Empagliflozin demonstrated preservation of renal function with a 39% reduction in the composite renal endpoint in the EMPA-KIDNEY trial.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-28 16:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-28 16:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "claim_text": "Once-daily Empazox-L demonstrated non-inferiority to glimepiride on glycemic durability over 104 weeks.",
+          "claim_type": "efficacy",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-30 11:20:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-30 11:20:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 3
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "claim_text": "Most common adverse reactions include genital mycotic infections, urinary tract infections, and increased urination. Counsel patients on genital hygiene.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-18 09:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-18 09:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 13,
+        "row": {
+          "claim_text": "Diabetic ketoacidosis (DKA), including euglycemic DKA, has been reported. Discontinue if DKA is suspected.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-01-20 13:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-01-20 13:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 14,
+        "row": {
+          "claim_text": "Cases of lower limb amputation, primarily of the toe, have been reported with SGLT2 inhibitors. Monitor for signs of infection or ulceration.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-02 14:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-02 14:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 15,
+        "row": {
+          "claim_text": "Acute kidney injury has been reported. Assess renal function before initiation and periodically thereafter.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-04 11:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-04 11:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 16,
+        "row": {
+          "claim_text": "Hypoglycemia risk increases when used in combination with sulfonylureas or insulin; dose adjustment of the secretagogue may be required.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-06 15:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-06 15:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 17,
+        "row": {
+          "claim_text": "Acute pancreatitis has been reported in postmarketing surveillance of linagliptin. Discontinue if pancreatitis is suspected.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-09 10:15:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-09 10:15:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 18,
+        "row": {
+          "claim_text": "Severe hypersensitivity reactions including angioedema and anaphylaxis have been reported. Discontinue immediately if reactions occur.",
+          "claim_type": "safety",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-11 13:45:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-11 13:45:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 19,
+        "row": {
+          "claim_text": "Empazox-L combines SGLT2 inhibition (empagliflozin) reducing renal glucose reabsorption with DPP-4 inhibition (linagliptin) enhancing incretin-mediated insulin secretion.",
+          "claim_type": "mechanism",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-12 09:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-12 09:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 20,
+        "row": {
+          "claim_text": "Indicated for adults with type 2 diabetes mellitus inadequately controlled on metformin monotherapy or in combination with other oral antidiabetics.",
+          "claim_type": "patient_population",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-14 14:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-14 14:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 21,
+        "row": {
+          "claim_text": "Once-daily fixed-dose combination demonstrated non-inferiority to free-dose combination across primary glycemic endpoints with comparable safety profile.",
+          "claim_type": "comparative",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-16 11:00:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-16 11:00:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      },
+      {
+        "_old_id": 22,
+        "row": {
+          "claim_text": "Single combination tablet reduces pill burden versus separate components and is associated with improved medication adherence in real-world studies.",
+          "claim_type": "economic",
+          "brand_id": 4,
+          "molecule_id": 1,
+          "approval_status": "approved",
+          "approved_at": "2026-02-18 16:30:00",
+          "approved_by": 3,
+          "expires_at": "2028-02-18 16:30:00",
+          "withdrawn_at": null,
+          "withdrawn_by": null,
+          "withdrawn_reason": null,
+          "version": 1,
+          "superseded_by_claim_id": null,
+          "created_by": 1
+        }
+      }
+    ],
+    "claim_pi_sections": [
+      {
+        "_old_id": 3,
+        "row": {
+          "claim_id": 3,
+          "pi_section_id": 3,
+          "page_reference": "§4.8"
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "claim_id": 4,
+          "pi_section_id": 1,
+          "page_reference": "§4.1"
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "claim_id": 5,
+          "pi_section_id": 1,
+          "page_reference": null
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "claim_id": 6,
+          "pi_section_id": 22,
+          "page_reference": "Page 2, Section 1.1"
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "claim_id": 7,
+          "pi_section_id": 26,
+          "page_reference": "Page 12, Table 4"
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "claim_id": 8,
+          "pi_section_id": 30,
+          "page_reference": "Page 15, Section 14.2"
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "claim_id": 9,
+          "pi_section_id": 22,
+          "page_reference": "Page 1, Section 1.2"
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "claim_id": 10,
+          "pi_section_id": 30,
+          "page_reference": "Page 16, Section 14.3"
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "claim_id": 11,
+          "pi_section_id": 30,
+          "page_reference": "Page 17, Section 14.4"
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "claim_id": 12,
+          "pi_section_id": 26,
+          "page_reference": "Page 10, Section 6.1"
+        }
+      },
+      {
+        "_old_id": 13,
+        "row": {
+          "claim_id": 13,
+          "pi_section_id": 25,
+          "page_reference": "Page 6, Section 5.1"
+        }
+      },
+      {
+        "_old_id": 14,
+        "row": {
+          "claim_id": 14,
+          "pi_section_id": 25,
+          "page_reference": "Page 7, Section 5.3"
+        }
+      },
+      {
+        "_old_id": 15,
+        "row": {
+          "claim_id": 15,
+          "pi_section_id": 25,
+          "page_reference": "Page 8, Section 5.4"
+        }
+      },
+      {
+        "_old_id": 16,
+        "row": {
+          "claim_id": 16,
+          "pi_section_id": 27,
+          "page_reference": "Page 14, Section 7.1"
+        }
+      },
+      {
+        "_old_id": 17,
+        "row": {
+          "claim_id": 17,
+          "pi_section_id": 25,
+          "page_reference": "Page 8, Section 5.5"
+        }
+      },
+      {
+        "_old_id": 18,
+        "row": {
+          "claim_id": 18,
+          "pi_section_id": 25,
+          "page_reference": "Page 9, Section 5.6"
+        }
+      },
+      {
+        "_old_id": 19,
+        "row": {
+          "claim_id": 19,
+          "pi_section_id": 22,
+          "page_reference": "Page 1, Section 1.0"
+        }
+      },
+      {
+        "_old_id": 20,
+        "row": {
+          "claim_id": 20,
+          "pi_section_id": 22,
+          "page_reference": "Page 1, Section 1.1"
+        }
+      },
+      {
+        "_old_id": 21,
+        "row": {
+          "claim_id": 21,
+          "pi_section_id": 30,
+          "page_reference": "Page 18, Section 14.5"
+        }
+      },
+      {
+        "_old_id": 22,
+        "row": {
+          "claim_id": 22,
+          "pi_section_id": 30,
+          "page_reference": "Page 18, Section 14.6"
+        }
+      }
+    ],
+    "claim_pairings": [
+      {
+        "_old_id": 1,
+        "row": {
+          "efficacy_claim_id": 4,
+          "safety_claim_id": 3,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 2,
+        "row": {
+          "efficacy_claim_id": 4,
+          "safety_claim_id": 5,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 3,
+        "row": {
+          "efficacy_claim_id": 6,
+          "safety_claim_id": 16,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 4,
+        "row": {
+          "efficacy_claim_id": 6,
+          "safety_claim_id": 12,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 5,
+        "row": {
+          "efficacy_claim_id": 7,
+          "safety_claim_id": 5,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 6,
+        "row": {
+          "efficacy_claim_id": 8,
+          "safety_claim_id": 5,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 7,
+        "row": {
+          "efficacy_claim_id": 9,
+          "safety_claim_id": 13,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 8,
+        "row": {
+          "efficacy_claim_id": 9,
+          "safety_claim_id": 14,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 9,
+        "row": {
+          "efficacy_claim_id": 10,
+          "safety_claim_id": 15,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 10,
+        "row": {
+          "efficacy_claim_id": 10,
+          "safety_claim_id": 5,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 11,
+        "row": {
+          "efficacy_claim_id": 11,
+          "safety_claim_id": 16,
+          "pairing_reason": null
+        }
+      },
+      {
+        "_old_id": 12,
+        "row": {
+          "efficacy_claim_id": 11,
+          "safety_claim_id": 12,
+          "pairing_reason": null
+        }
+      }
+    ]
+  }
+}

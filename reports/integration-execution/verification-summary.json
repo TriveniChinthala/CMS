@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "runs": [
+    {
+      "log": "final-focused-tests.log",
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "scope": "Six isolated DB job/PI cases plus controlled source/hash/preflight/HTTP-client cases"
+    },
+    {
+      "log": "resolver-test.log",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "scope": "Restricted-session resolver prototype; DDL rolled back"
+    },
+    {
+      "log": "lifecycle-tests.log",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "scope": "Existing isolated lifecycle/dispatch/finalization/import regressions"
+    },
+    {
+      "log": "pi-storage-regressions.log",
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "scope": "Affected existing PI route and storage-driver regressions"
+    }
+  ],
+  "passed_checks_across_final_runs": 79,
+  "historical_overlap": "Some regression cases were executed in prior stages; counts are current executions,not 79 newly authored tests or additive historical coverage. Earlier overlapping development runs excluded.",
+  "checks": [
+    {
+      "name": "backend typecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "integration-tools typecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "backend production build",
+      "exit_code": 0
+    }
+  ],
+  "target_postgresql": "expected-major16 guard rejected actual19 before migrations; PG15/16 not executed",
+  "preflight": "BLOCKED/readyfalse; local probe and placeholder Worker receipt only",
+  "actual_worker_aws_claude": "not executed",
+  "frontend": "No source changes or rerun; prior stage results remain historical"
+}

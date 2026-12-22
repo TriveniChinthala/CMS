@@ -1,0 +1,214 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:25740) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[17:30:44.313] INFO (25740): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+▶ CMS integration milestone with controlled storage and worker fixtures
+  ✖ tests the resolver proposal under restricted role and rolls back all prototype DDL (134.4251ms)
+✖ CMS integration milestone with controlled storage and worker fixtures (4071.1491ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:28176) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ CMS Agent Studio continuation: lifecycle, transport, approval and import safety
+  ✖ requires active authenticated non-view-only sessions and agent permission
+  ✖ atomically creates one job/outbox under concurrent idempotent submissions
+  ✖ rejects raw, nested and forged storage references and incorrect workflow input types
+  ✖ rejects document versions without a parent document
+  ✖ validates route pagination and job identifiers
+  ✖ retries SQS sends and preserves stable minimal envelopes
+  ✖ retains malformed and premature responses; commits before acknowledgment and deduplicates completion
+  ✖ finalizes failed outcomes without claiming successful import
+  ✖ keeps tenant job details, steps, logs and results private
+  ✖ cancels undispatched jobs and prevents their dispatch
+  ✖ reports active cancellation as pending worker confirmation
+  ✖ requires eligible reviewers and makes approve/resume atomic and single-use
+  ✖ rejects expired and regulated tasks without persisting decisions
+  ✖ requires confirmation and current checksum, appends PI sections once, and blocks replay
+  ✖ rolls back an entire failed claims import and preserves draft-only lifecycle on success
+  ✖ validates generated drafts using the catalog and never persists or publishes them
+  ✖ rejects artifacts outside the tenant/job prefix
+  ✖ rejects blocked claims, forged source selections and missing PI provenance
+  ✖ does not regress fast-worker RUNNING state after a successful SQS send
+  ✖ retains mismatched event IDs and survives acknowledgment failure without duplicating completion
+  ✖ rolls back a job insert failure without leaving an outbox event
+  ✖ retrieves operational retry counts and reports unknown token usage as null
+  ✖ freezes canonical S3 DocumentRef values including the tenant storage prefix without accessing AWS
+  ✖ keeps the feature bridge inactive and stops an unconfigured runtime without network work
+  ✖ stops outbox retry after the bounded attempt budget
+  ✖ returns persisted worker token usage and duration, without model cost estimates
+  ✖ rolls back failed completion processing and safely handles redelivery
+  ✖ pins default model aliases and prompt revisions without hardcoded model fallback
+  ✖ rolls back imports when required audit insertion fails
+  ✖ keeps deprecated published versions immutable at the database boundary
+✖ CMS Agent Studio continuation: lifecycle, transport, approval and import safety (2032.3428ms)
+ℹ tests 31
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 30
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12523.9259
+
+✖ failing tests:
+
+test at tests\agentStudioCmsIntegration.test.ts:18:1745
+✖ tests the resolver proposal under restricted role and rolls back all prototype DDL (134.4251ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(responses.rows.some((r) => r.tenant_id === tenant))
+  
+      at TestContext.<anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\tests\agentStudioCmsIntegration.test.ts:769:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 13)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\agentStudioLifecycle.test.ts:17:4847
+✖ requires active authenticated non-view-only sessions and agent permission
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:5450
+✖ atomically creates one job/outbox under concurrent idempotent submissions
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:5916
+✖ rejects raw, nested and forged storage references and incorrect workflow input types
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:6234
+✖ rejects document versions without a parent document
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:6358
+✖ validates route pagination and job identifiers
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:6544
+✖ retries SQS sends and preserves stable minimal envelopes
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:7273
+✖ retains malformed and premature responses; commits before acknowledgment and deduplicates completion
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:8439
+✖ finalizes failed outcomes without claiming successful import
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:8754
+✖ keeps tenant job details, steps, logs and results private
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:9094
+✖ cancels undispatched jobs and prevents their dispatch
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:9436
+✖ reports active cancellation as pending worker confirmation
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:9799
+✖ requires eligible reviewers and makes approve/resume atomic and single-use
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:10817
+✖ rejects expired and regulated tasks without persisting decisions
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:11531
+✖ requires confirmation and current checksum, appends PI sections once, and blocks replay
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:12322
+✖ rolls back an entire failed claims import and preserves draft-only lifecycle on success
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:13442
+✖ validates generated drafts using the catalog and never persists or publishes them
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:14144
+✖ rejects artifacts outside the tenant/job prefix
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:14460
+✖ rejects blocked claims, forged source selections and missing PI provenance
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:15505
+✖ does not regress fast-worker RUNNING state after a successful SQS send
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:16035
+✖ retains mismatched event IDs and survives acknowledgment failure without duplicating completion
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:16797
+✖ rolls back a job insert failure without leaving an outbox event
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:17195
+✖ retrieves operational retry counts and reports unknown token usage as null
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:17496
+✖ freezes canonical S3 DocumentRef values including the tenant storage prefix without accessing AWS
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:19071
+✖ keeps the feature bridge inactive and stops an unconfigured runtime without network work
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:19308
+✖ stops outbox retry after the bounded attempt budget
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:19893
+✖ returns persisted worker token usage and duration, without model cost estimates
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:20497
+✖ rolls back failed completion processing and safely handles redelivery
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:18:858
+✖ pins default model aliases and prompt revisions without hardcoded model fallback
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:18:2353
+✖ rolls back imports when required audit insertion fails
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:18:3657
+✖ keeps deprecated published versions immutable at the database boundary
+  'test did not finish before its parent and was cancelled'
+
+test at tests\agentStudioLifecycle.test.ts:17:1833
+✖ CMS Agent Studio continuation: lifecycle, transport, approval and import safety (2032.3428ms)
+  AssertionError [ERR_ASSERTION]: This suite requires the isolated Codex database
+      at SuiteContext.<anonymous> (C:\Users\Chinthala Triveni\Desktop\CMS_Agent_Backend_Integration\backend\tests\agentStudioLifecycle.test.ts:152:12)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Suite.runHook (node:internal/test_runner/test:1289:20)
+      at Suite.run (node:internal/test_runner/test:1899:18)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/cms_agent_cms_integration_test',
+    expected: /cms_agent_codex_test$/,
+    operator: 'match',
+    diff: 'simple'
+  }

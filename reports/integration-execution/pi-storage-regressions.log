@@ -1,0 +1,54 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:6624) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ PI sections from PDF (routes)
+  ✔ refuses a view-only user on both routes (87.3006ms)
+  ✔ propose: 404 for an unknown PI, 409 when no PDF is attached (21.1704ms)
+Warning: Cannot polyfill `Path2D`, rendering may be broken.
+  ✔ propose: reads the attached PDF, flags names that already exist, and writes nothing (444.8429ms)
+  ✔ import: requires confirm_count to match, validates input, and creates nothing when refused (51.8364ms)
+  ✔ import: appends new sections, skips duplicates, and never touches an existing section (180.7346ms)
+  ✔ import: concurrent imports of the same name never 500 and leave exactly one row (241.9462ms)
+  ✔ import: an all-skipped request returns 200 and changes nothing (11.8918ms)
+✔ PI sections from PDF (routes) (6259.4824ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:29692) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ storageConfig — secret encryption
+  ✔ round-trips (2.8003ms)
+  ✔ unique ciphertext per call (random IV) (0.2856ms)
+  ✔ rejects tampered ciphertext (0.3093ms)
+  ✔ rejects bad format (0.2908ms)
+✔ storageConfig — secret encryption (4.5939ms)
+▶ storageConfig — region allowlist
+  ✔ accepts real AWS regions (0.1592ms)
+  ✔ rejects non-AWS values (0.1033ms)
+✔ storageConfig — region allowlist (0.4151ms)
+▶ storageConfig — object list sorting
+  ✔ sorts and filters S3 object rows by size and name (8.4836ms)
+✔ storageConfig — object list sorting (8.6631ms)
+▶ storageConfig — driver resolution
+  ✔ defaults to local when storage_provider=local (15.7566ms)
+  ✔ falls back to local when s3 selected but no config row (5.8014ms)
+  ✔ falls back to local when config present but disabled (4.146ms)
+  ✔ returns s3 driver when config complete + enabled (7.0726ms)
+  ✔ getDriverForAsset: local-stamped asset always resolves local (0.2011ms)
+  ✔ getDriverForAsset: s3-stamped asset resolves s3 even after config disabled (2.4557ms)
+  ✔ getDriverForAsset: throws when s3 asset but credentials deleted (0.8873ms)
+  ✔ migrateLocalAssetsToS3 rejects when S3 is not the tenant provider (0.834ms)
+  ✔ tenant isolation: tenant 2 config invisible to tenant 1 and vice versa (1.285ms)
+[17:38:22.191] WARN (29692): storage_provider=s3 but tenant_s3_settings incomplete/disabled — falling back to local disk
+    tenantId: 1
+[17:38:22.195] WARN (29692): storage_provider=s3 but tenant_s3_settings incomplete/disabled — falling back to local disk
+    tenantId: 1
+[17:38:22.206] WARN (29692): asset stored in s3 but tenant_s3_settings missing credentials — reads will fail
+    tenantId: 2
+✔ storageConfig — driver resolution (656.4022ms)
+ℹ tests 23
+ℹ suites 5
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9819.3714

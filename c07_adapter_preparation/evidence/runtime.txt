@@ -1,0 +1,2 @@
+3.12.16 (main, Dec  1 2026, 16:01:46) [MSC v.1944 64 bit (AMD64)]
+pytest 9.2.0 pytest_asyncio 1.5.0 boto3 1.44.23 botocore 1.44.23 pydantic 2.14.4

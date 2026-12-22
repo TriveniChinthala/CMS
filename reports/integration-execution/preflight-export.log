@@ -1,0 +1,11 @@
+node : [config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD 
+before any non-local deployment.
+At line:13 char:1
++ node --import tsx/esm --import ./tests/helpers/loadTestEnv.ts scripts ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([config] WARNIN...cal deployment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(node:28944) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Sanitized CMS configuration receipt created. Runtime major and actual DB catalog still require verification.

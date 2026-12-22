@@ -1,0 +1,104 @@
+{
+  "status": "proposed D04, not activated for persisted results",
+  "algorithm": "jcs-rfc8785-sha256-v1",
+  "encoding": "UTF-8, no BOM; no Unicode normalization; binary64 ECMAScript numbers; UTF-16 property ordering",
+  "preimage": "unredacted result_payload only, not job/result envelope",
+  "vectors": [
+    {
+      "name": "key-order",
+      "input_json": "{\"z\":1,\"a\":2}",
+      "canonical_json": "{\"a\":2,\"z\":1}",
+      "utf8_hex": "7b2261223a322c227a223a317d",
+      "sha256": "c2985c5ba6f7d2a55e768f92490ca09388e95bc4cccb9fdf11b15f4d42f93e73"
+    },
+    {
+      "name": "unicode-values",
+      "input_json": "{\"z\":\"\u00e9\",\"a\":\"e\u0301\",\"emoji\":\"\ud83d\ude00\"}",
+      "canonical_json": "{\"a\":\"e\u0301\",\"emoji\":\"\ud83d\ude00\",\"z\":\"\u00e9\"}",
+      "utf8_hex": "7b2261223a2265cc81222c22656d6f6a69223a22f09f9880222c227a223a22c3a9227d",
+      "sha256": "a66433ce4095c1848c8a7362a7e36d57bcc7850361b4d0d5073b91d02d9e47f4"
+    },
+    {
+      "name": "arrays",
+      "input_json": "[3,{\"b\":2,\"a\":1},null,true,false,\"\"]",
+      "canonical_json": "[3,{\"a\":1,\"b\":2},null,true,false,\"\"]",
+      "utf8_hex": "5b332c7b2261223a312c2262223a327d2c6e756c6c2c747275652c66616c73652c22225d",
+      "sha256": "9674b9eb3b851e23ed6547271c62b1a26b2d799ab3959ecb794c2fe2d7cb395a"
+    },
+    {
+      "name": "rfc-number-sample",
+      "input_json": "[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001,-0]",
+      "canonical_json": "[333333333.3333333,1e+30,4.5,0.002,1e-27,0]",
+      "utf8_hex": "5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32372c305d",
+      "sha256": "3c9384fb0690970a0df3b40b3cc762ff1b9c9efbd41daeda39db4b2eae1a6cb4"
+    },
+    {
+      "name": "numeric-boundaries",
+      "input_json": "[1e-7,1e-6,1e20,1e21,5e-324,1.7976931348623157e308]",
+      "canonical_json": "[1e-7,0.000001,100000000000000000000,1e+21,5e-324,1.7976931348623157e+308]",
+      "utf8_hex": "5b31652d372c302e3030303030312c3130303030303030303030303030303030303030302c31652b32312c35652d3332342c312e37393736393331333438363233313537652b3330385d",
+      "sha256": "fa9d915d3c9806c4cb69784aad46fbbebe3283421055ebadb430d9907a532146"
+    },
+    {
+      "name": "nested",
+      "input_json": "{\"outer\":{\"z\":[],\"a\":{\"d\":{},\"b\":null}},\"a\":false}",
+      "canonical_json": "{\"a\":false,\"outer\":{\"a\":{\"b\":null,\"d\":{}},\"z\":[]}}",
+      "utf8_hex": "7b2261223a66616c73652c226f75746572223a7b2261223a7b2262223a6e756c6c2c2264223a7b7d7d2c227a223a5b5d7d7d",
+      "sha256": "c8f3ce206dae265ed280f3c9cf451f6ddf37f677dee7ca6195153818855f7147"
+    },
+    {
+      "name": "empty-object",
+      "input_json": "{}",
+      "canonical_json": "{}",
+      "utf8_hex": "7b7d",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "empty-array",
+      "input_json": "[]",
+      "canonical_json": "[]",
+      "utf8_hex": "5b5d",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "empty-string",
+      "input_json": "\"\"",
+      "canonical_json": "\"\"",
+      "utf8_hex": "2222",
+      "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    {
+      "name": "null",
+      "input_json": "null",
+      "canonical_json": "null",
+      "utf8_hex": "6e756c6c",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "name": "utf16-key-order",
+      "input_json": "{\"\ue000\":3,\"\ud83d\ude00\":2,\"a\":1}",
+      "canonical_json": "{\"a\":1,\"\ud83d\ude00\":2,\"\ue000\":3}",
+      "utf8_hex": "7b2261223a312c22f09f9880223a322c22ee8080223a337d",
+      "sha256": "8043baa23995777ba780997c1db8282dbe99a54db473636cd9ff149f37e4853e"
+    },
+    {
+      "name": "controls",
+      "input_json": "{\"s\":\"line\\nquote\\\"slash/\\u0000\"}",
+      "canonical_json": "{\"s\":\"line\\nquote\\\"slash/\\u0000\"}",
+      "utf8_hex": "7b2273223a226c696e655c6e71756f74655c22736c6173682f5c7530303030227d",
+      "sha256": "4b751bf6f4901285df7fab37491f521037bc60916ccdc3056d7978076f22945b"
+    }
+  ],
+  "reject": [
+    "non-finite numbers",
+    "unpaired surrogates",
+    "undefined/bigint/functions/symbols",
+    "cycles",
+    "accessors/custom objects",
+    "sparse/extended arrays"
+  ],
+  "binary": {
+    "bytes_hex": "000102ff",
+    "sha256": "3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56"
+  }
+}

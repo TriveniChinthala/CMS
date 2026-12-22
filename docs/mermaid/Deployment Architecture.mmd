@@ -1,0 +1,47 @@
+flowchart LR
+
+Internet --> Route53
+
+Route53 --> CloudFront
+
+CloudFront --> ALB
+
+subgraph VPC
+
+subgraph Public_Subnet_A
+
+ALB
+
+end
+
+subgraph Private_Subnet_A
+
+ECS1[ECS Service]
+
+end
+
+subgraph Private_Subnet_B
+
+ECS2[ECS Service]
+
+end
+
+subgraph Database_Subnet
+
+Aurora[(Aurora PostgreSQL)]
+
+Redis[(Redis)]
+
+end
+
+end
+
+ALB --> ECS1
+
+ALB --> ECS2
+
+ECS1 --> Aurora
+ECS2 --> Aurora
+
+ECS1 --> Redis
+ECS2 --> Redis

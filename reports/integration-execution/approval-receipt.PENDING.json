@@ -1,0 +1,14 @@
+{
+  "resolver": {
+    "approved": false,
+    "evidence": ""
+  },
+  "source_contract": {
+    "approved": false,
+    "evidence": ""
+  },
+  "retention": {
+    "approved": false,
+    "evidence": ""
+  }
+}

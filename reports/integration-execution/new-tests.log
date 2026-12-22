@@ -1,0 +1,64 @@
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:26812) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ Versioned CMS source identity with controlled S3 storage
+  ✔ configures controlled versioned storage and a published canonical PDF workflow (65.0885ms)
+  ✔ uploads original PI, freezes VersionId/size/hash separately from CMS revision (188.9634ms)
+  ✔ replacement uses a distinct key and original pinned bytes remain verifiable (24.4038ms)
+  ✔ rejects a concurrently changed PI row before any job insertion (42.2353ms)
+  ✔ rejects other-tenant inputs before a storage read (10.9724ms)
+  ✔ refuses an unavailable retained version and keeps unsupported storage gated (22.4828ms)
+[17:22:29.906] INFO (26812): Agent tool registry seed verified
+    discovered: 11
+    inserted: 0
+    unchanged: 11
+✔ Versioned CMS source identity with controlled S3 storage (4321.5477ms)
+(node:26068) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ compares matching isolated config without contacting any service (2.1553ms)
+✔ blocks mismatched or unapproved database (0.2814ms)
+✔ blocks mismatched or unapproved queue (0.2984ms)
+✔ blocks mismatched or unapproved region (0.1947ms)
+✔ blocks mismatched or unapproved artifact (0.2858ms)
+✔ blocks mismatched or unapproved metadata (0.226ms)
+✔ blocks mismatched or unapproved approval (0.3238ms)
+✔ blocks mismatched or unapproved retention (0.2687ms)
+✔ blocks mismatched or unapproved versionMode (0.3596ms)
+✔ blocks mismatched or unapproved worker (0.9914ms)
+✔ blocks mismatched or unapproved target (0.1721ms)
+✔ fails closed on unknown secret-bearing shape and non-test database intent (0.8266ms)
+(node:9744) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ canonical JSON golden vector: key-order (1.0725ms)
+✔ canonical JSON golden vector: unicode-values (0.1472ms)
+✔ canonical JSON golden vector: arrays (0.1663ms)
+✔ canonical JSON golden vector: rfc-number-sample (0.1414ms)
+✔ canonical JSON golden vector: numeric-boundaries (0.1686ms)
+✔ canonical JSON golden vector: nested (0.1421ms)
+✔ canonical JSON golden vector: empty-object (0.1389ms)
+✔ canonical JSON golden vector: empty-array (0.1748ms)
+✔ canonical JSON golden vector: empty-string (0.1899ms)
+✔ canonical JSON golden vector: null (0.1806ms)
+✔ canonical JSON golden vector: utf16-key-order (0.1343ms)
+✔ canonical JSON golden vector: controls (0.0617ms)
+✔ binary artifact checksum is exact bytes, independently specified (0.1319ms)
+✔ rejects non-JSON, non-finite, custom and malformed Unicode values (1.1445ms)
+✔ preserves input objects and Unicode normalization distinctions (0.4708ms)
+[config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD before any non-local deployment.
+(node:23796) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ retains and verifies original version after current bytes are replaced (4.1808ms)
+✔ rejects concurrent CMS revision association changes (1.0076ms)
+✔ fails if a pinned version disappears without reading latest (0.7541ms)
+✔ rejects wrong checksum even if VersionId and byte count match (1.155ms)
+✔ rejects stores lacking immutable versions, null VersionId and unknown sizes (0.4157ms)
+✔ checks size limit before reading and rejects truncated version data (0.6535ms)
+✔ existing S3 driver requests the exact AWS VersionId and verifies returned identity (10.5016ms)
+ℹ tests 40
+ℹ suites 1
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9131.0257

@@ -1,0 +1,14 @@
+{
+  "required_files": [
+    "CMS_AGENT_INTEGRATION_EXECUTION_PLAN.md",
+    "CMS_AGENT_SHARED_CONTRACT_DECISIONS.md",
+    "CMS_AGENT_INTEGRATION_PREFLIGHT.md",
+    "CMS_AGENT_CMS_INTEGRATION_REPORT.md",
+    "CMS_AGENT_PURSOTHAM_NEW_INTERFACES.md"
+  ],
+  "changed_files": 34,
+  "sha256_manifest_verified": true,
+  "removed_files": [],
+  "literal_secret_scan_flagged_paths": [],
+  "limitations": "Pattern scan is supplementary,not proof against every possible secret. No environment/private document/cookie/dump/archive was created or packaged. Existing frozen packages unchanged."
+}

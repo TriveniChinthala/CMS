@@ -1,0 +1,33 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Everything the backend serves lives under /api (see backend/src/app.ts:
+    # app.use("/api", router)) — same-origin from the browser's perspective,
+    # matching frontend/src/lib/api.ts's relative-URL fetch calls.
+    location /api/ {
+        proxy_pass http://${BACKEND_HOST}:${BACKEND_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # File uploads can be large; keep in sync with the app's own
+        # max_upload_mb setting rather than nginx's small default.
+        client_max_body_size 2048m;
+    }
+
+    # SPA fallback: unknown paths resolve to index.html so client-side
+    # routing (wouter) handles them.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~* \.(?:css|js|mjs|svg|woff2?|ttf|eot|png|jpg|jpeg|gif|webp|ico)$ {
+        try_files $uri =404;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+}

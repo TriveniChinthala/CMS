@@ -1,0 +1,52 @@
+{
+  "zip_path": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+  "bytes": 2992243,
+  "mib": 2.854,
+  "sha256": "b3424cd1838814fa470df977676e17663f7eb7fdb82373e8d25ca27dafbb41da",
+  "files": 403,
+  "folders": {
+    "00_START_HERE": 8,
+    "01_PROJECT_REFERENCE": 7,
+    "02_SHARED_FOUNDATION": 42,
+    "03_REUSABLE_TOOLS": 178,
+    "04_DATABASE": 10,
+    "05_CMS_BACKEND": 69,
+    "06_SQS_S3_ADAPTERS": 14,
+    "07_CMS_FRONTEND": 23,
+    "08_UI_DESIGN": 8,
+    "09_INTEGRATION_CONTRACTS": 5,
+    "10_TEST_EVIDENCE": 39
+  },
+  "cumulative_changed_files": 71,
+  "backend_changed": 54,
+  "frontend_changed": 16,
+  "missing_references": [
+    "ORIGINAL_CMS_AGENT_INTEGRATION_ANALYSIS.md"
+  ],
+  "zip_crc": "passed",
+  "all_manifest_payload_hashes": "passed",
+  "latest_source_hash_comparison": "passed",
+  "required_paths": "passed",
+  "secret_pattern_scan": "passed",
+  "protected_scopes": [
+    {
+      "scope": "original",
+      "checked_files": 3750,
+      "changed_or_missing": 0,
+      "scope_note": "Prior source-only baseline exclusions apply; no environments/dependencies/caches/build reports."
+    },
+    {
+      "scope": "foundation",
+      "checked_files": 247,
+      "changed_or_missing": 0,
+      "scope_note": "Prior source-only baseline exclusions apply; no environments/dependencies/caches/build reports."
+    },
+    {
+      "scope": "owner_historical_snapshot",
+      "checked_files": 167,
+      "changed_or_missing": 0,
+      "note": "Historical local snapshot,not current remote-tip claim."
+    }
+  ],
+  "regressions_rerun": false
+}

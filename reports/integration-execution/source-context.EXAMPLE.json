@@ -1,0 +1,7 @@
+{
+  "bucket": "REPLACE_WITH_EXISTING_SOURCE_BUCKET",
+  "region": "REPLACE_WITH_APPROVED_REGION",
+  "prefixes": [
+    "REPLACE_WITH_TRUSTED_TENANT_PREFIX/"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "database_identity_verified": true,
+  "actual_major": 19,
+  "agent_tables": 13,
+  "resolver_present": false,
+  "worker_role_login_flags_verified": false,
+  "note": "Read-only metadata probe; no migrations,role provisioning,Worker execution or cloud calls."
+}

@@ -1,0 +1,86 @@
+-- ---------------------------------------------------------------------------
+-- 074 — Formal ISI / PI linking with a review-gate presence check (Roadmap #28)
+--
+-- "Formal ISI and PI document linking. Validate presence during review.
+--  Auto-notification on PI update."
+--
+-- TWO OF THOSE THREE ARE ALREADY BUILT and are deliberately untouched here:
+--
+--   * The document-level PI link is documents.pi_document_id, added by
+--     068_document_pi_link.sql. That migration explicitly anticipated this one
+--     — "Roadmap #28 ... will want to extend this same link with
+--     presence-validation during review. Keeping this as a nullable column
+--     with no CHECK, no NOT NULL and no trigger means that work EXTENDS this
+--     rather than conflicting with it." This migration takes it up on that: it
+--     adds validation ON TOP and changes nothing about the column.
+--
+--   * The auto-notification on PI update/supersede already fires, via the
+--     needs_re_review / re_review_reason / needs_pi_rereview_since machinery
+--     and the pi_updated_rereview notification event.
+--
+-- So this migration adds exactly two things: a place to record the ISI link,
+-- and a per-stage switch for the gate.
+--
+--
+-- ---------------------------------------------------------------------------
+-- 1. ISI linking — NO NEW TABLE
+-- ---------------------------------------------------------------------------
+-- An Important Safety Information document is a real `documents` row whose
+-- content subtype is 'important_safety_information', not master data and not a
+-- special kind of object.
+--
+-- Precisely: "content subtype" is the `content_taxonomy` table — 037's own
+-- header states that the spec's "content_subtypes" IS content_taxonomy — and
+-- 'important_safety_information' has been a Reference-category row in it since
+-- that migration. There is NO documents.content_subtype column; a document
+-- declares its subtype through documents.document_type_id, so every check in
+-- services/isiPiLinkage.ts joins content_taxonomy rather than reading a column
+-- off the document row. Spelled out because assuming the column exists is the
+-- obvious mistake here, and it is one this work made and had to correct.
+--
+-- So "this promotional piece carries that ISI" is a
+-- document-to-document relationship, and this codebase already has exactly one
+-- table for those: document_references (001_baseline.sql), with its free-text
+-- reference_type, already carrying 'localization' for translations.ts and
+-- aiLocalization.ts and its own types for approvalCodeRegistry.ts.
+--
+-- This feature therefore adds a new reference_type VALUE, 'isi', and no
+-- schema at all. A parallel document_isi_links table would have duplicated
+-- document_references' shape, its UNIQUE (source_document_id,
+-- target_document_id) key and its ON DELETE CASCADE, and would have silently
+-- excluded ISI links from every existing consumer of document_references —
+-- most visibly "Where Used", which is precisely where a safety dependency
+-- ought to show up.
+--
+-- Recorded here rather than left implicit because the absence of a migration
+-- is otherwise indistinguishable from the work not having been done.
+--
+--
+-- ---------------------------------------------------------------------------
+-- 2. The per-stage gate switch
+-- ---------------------------------------------------------------------------
+-- Follows the existing stage-flag convention exactly: an integer column on
+-- `stages`, DEFAULT 0, read as `toStage.<flag> === 1` inside performTransition
+-- — the same shape as is_medical_review, requires_esignature,
+-- issues_approval_code and requires_claims_before_entry, and the same way Fair
+-- Balance is scoped (services/document.ts checks is_medical_review before
+-- calling validateFairBalance).
+--
+-- A NEW flag rather than reusing is_medical_review, which Fair Balance already
+-- borrows. The two requirements genuinely do not coincide: plenty of
+-- lifecycles want the safety-linkage check at a Regulatory or final-approval
+-- stage, or at more than one stage, and some medical-review stages (internal
+-- training material, medical affairs summaries) have no ISI or PI to link at
+-- all. Overloading is_medical_review would have made the gate unconfigurable
+-- in exactly the cases where it matters, and there is no way to opt out of a
+-- flag that means something else.
+--
+-- DEFAULT 0 is the load-bearing part of the migration's safety: no existing
+-- stage in any tenant changes behaviour when this ships. The gate is strictly
+-- opt-in, per stage, through the lifecycle designer — a tenant turns it on
+-- where their SOP says the check belongs. A gate that switched itself on for
+-- every review stage would have blocked in-flight documents across every
+-- tenant on deploy, which for a compliance control is the worst possible way
+-- to introduce it.
+ALTER TABLE stages
+  ADD COLUMN IF NOT EXISTS requires_isi_pi_link integer NOT NULL DEFAULT 0;

@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "sciagen-ai",
+        "projectKey": "Sciagen-ai_CMS"
+    }
+}

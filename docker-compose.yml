@@ -1,0 +1,78 @@
+version: "3.8"
+
+services:
+  cms-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-root}@postgres:5432/${POSTGRES_DB:-sciagencms}
+      - SESSION_SECRET=${SESSION_SECRET:-change-me-to-a-long-random-string}
+      - PRE_MLR_API_URL=http://pre-mlr:8090
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pre-mlr:
+        condition: service_started
+    restart: unless-stopped
+
+  cms-frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - BACKEND_HOST=cms-backend
+      - BACKEND_PORT=3000
+    depends_on:
+      - cms-backend
+    restart: unless-stopped
+
+  pre-mlr:
+    build:
+      context: ./pre_mlr_review
+      dockerfile: Dockerfile
+    ports:
+      - "8090:8090"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - RAG_BASE_URL=${RAG_BASE_URL:-http://localhost:8088}
+      - IKM_BASE_URL=${IKM_BASE_URL:-http://16.113.145.53:8088}
+      - MAX_CONCURRENT_CHECKS=5
+      - DB_PATH=/app/data/mlr_reviews.db
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-root}@postgres:5432/${POSTGRES_DB:-sciagencms}
+    volumes:
+      - premlr-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-root}
+      - POSTGRES_DB=${POSTGRES_DB:-sciagencms}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-sciagencms}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  premlr-data:

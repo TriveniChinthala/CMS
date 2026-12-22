@@ -1,0 +1,976 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CmsContextPayload",
+  "description": "Per-document CMS context payload assembled once per review by CMS backend providers for pre_mlr_review.",
+  "type": "object",
+  "required": [
+    "document",
+    "provider_statuses"
+  ],
+  "properties": {
+    "provider_statuses": {
+      "type": "object",
+      "description": "Status of each provider (configured, partially_configured, not_configured, feature_unavailable) and reason.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "configured",
+              "partially_configured",
+              "not_configured",
+              "feature_unavailable"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "id",
+        "document_number",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "document_number": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "brand_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "brand_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "molecule_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "document_type_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_type_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_number": {
+          "type": "integer"
+        },
+        "stage_name": {
+          "type": "string"
+        },
+        "stage_is_review": {
+          "type": "boolean"
+        },
+        "needs_re_review": {
+          "type": "boolean"
+        },
+        "needs_pi_rereview_since": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pi_document_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "pi": {
+      "type": "object",
+      "properties": {
+        "pi_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pi_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sections": {
+          "type": "object",
+          "description": "Normalized sections keyed by code (IND, CON, DOS, WAR, ADV).",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "section_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "section_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "content": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "matched_by": {
+                "type": "string",
+                "enum": [
+                  "section_code",
+                  "section_name_fallback",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "claim_text": {
+                "type": "string"
+              },
+              "claim_type": {
+                "type": "string"
+              },
+              "approval_status": {
+                "type": "string"
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ref_type": {
+                      "type": "string"
+                    },
+                    "ref_document_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "ref_pi_section_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "version_label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "pairings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "safety_claim_id": {
+                      "type": "integer"
+                    },
+                    "safety_claim_text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fair_balance_pairings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "efficacy_claim_id": {
+                "type": "integer"
+              },
+              "safety_claim_id": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "brand_design": {
+      "type": "object",
+      "properties": {
+        "brand_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "primary_color": {
+          "type": "string"
+        },
+        "secondary_color": {
+          "type": "string"
+        },
+        "accent_color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primary_font": {
+          "type": "string"
+        },
+        "secondary_font": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_fonts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "heading1_size": {
+          "type": "number"
+        },
+        "heading2_size": {
+          "type": "number"
+        },
+        "heading3_size": {
+          "type": "number"
+        },
+        "body_size": {
+          "type": "number"
+        },
+        "caption_size": {
+          "type": "number"
+        },
+        "footnote_size": {
+          "type": "number"
+        },
+        "logo_position": {
+          "type": "string"
+        },
+        "header_height_mm": {
+          "type": "number"
+        },
+        "footer_height_mm": {
+          "type": "number"
+        },
+        "safety_section_min_pct": {
+          "type": "number"
+        },
+        "approval_code_position": {
+          "type": "string"
+        },
+        "disclaimer_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "copyright_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "brand_voice": {
+      "type": "object",
+      "properties": {
+        "brand_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preferred_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prohibited_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "terminology": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "term": {
+                "type": "string"
+              },
+              "term_type": {
+                "type": "string"
+              },
+              "preferred_alternative": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "severity": {
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "prohibited_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferred_map": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "regulatory": {
+      "type": "object",
+      "properties": {
+        "country_code": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "rule_key": {
+                "type": "string"
+              },
+              "rule_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rule_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rule_text": {
+                "type": "string"
+              },
+              "rule_type": {
+                "type": "string"
+              },
+              "check_method": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "automated_check_config": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "auto_check_result": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer"
+            },
+            "passed": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "required_failures": {
+              "type": "integer"
+            },
+            "completion_pct": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audience": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "key_messages": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "supporting": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "specs": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "creative_direction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_audience": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "personas": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "persona_code": {
+                "type": "string"
+              },
+              "persona_name": {
+                "type": "string"
+              },
+              "specialty": {
+                "type": "string"
+              },
+              "sub_specialty": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "clinical_depth": {
+                "type": "string"
+              },
+              "preferred_tone": {
+                "type": "string"
+              },
+              "terminology_level": {
+                "type": "string"
+              },
+              "content_preferences": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "matched_persona": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "persona_code": {
+              "type": "string"
+            },
+            "specialty": {
+              "type": "string"
+            },
+            "clinical_depth": {
+              "type": "string"
+            },
+            "terminology_level": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "file_name": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "width_px": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "height_px": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "resolution_dpi": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "alt_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "captions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rights": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "license_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "license_expiry_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "is_expired": {
+                    "type": "boolean"
+                  },
+                  "is_active": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "publishing_channels": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "channel_code": {
+                "type": "string"
+              },
+              "channel_name": {
+                "type": "string"
+              },
+              "channel_type": {
+                "type": "string"
+              },
+              "is_active": {
+                "type": "boolean"
+              },
+              "output_format": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "max_file_size_mb": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "supported_content_types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "is_public_channel": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "needs_re_review": {
+          "type": "boolean"
+        },
+        "needs_pi_rereview_since": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "translations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_country_code": {
+                "type": "string"
+              },
+              "target_language_code": {
+                "type": "string"
+              },
+              "target_language_label": {
+                "type": "string"
+              },
+              "translation_status": {
+                "type": "string"
+              },
+              "requires_update": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validators": {
+      "type": "object",
+      "description": "Pre-evaluated Class A validator check results from CMS backend engines.",
+      "properties": {
+        "asset_rights": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "warning"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          }
+        },
+        "translation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "warning"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          }
+        },
+        "regulatory_checks_international": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "needs_review"
+              ]
+            },
+            "failed_rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "regulatory_checks_national": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "needs_review"
+              ]
+            },
+            "failed_rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "description": "Document references, citations, and linked ISI / PI documents",
+      "properties": {
+        "pi_document_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isi_link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref_document_id": {
+                "type": "integer"
+              },
+              "reference_type": {
+                "type": "string"
+              },
+              "citation_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

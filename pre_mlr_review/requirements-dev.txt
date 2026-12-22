@@ -1,0 +1,6 @@
+# Dev/CI dependencies: runtime + test tooling. Compile to requirements-dev.lock:
+#   pip-compile --generate-hashes -o requirements-dev.lock requirements-dev.txt
+-r requirements.txt
+pytest
+pytest-cov
+pytest-asyncio

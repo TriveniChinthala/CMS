@@ -1,0 +1,25 @@
+{
+  "typecheck": {
+    "exit_code": 0
+  },
+  "build": {
+    "exit_code": 0
+  },
+  "assets": [
+    {
+      "source": "src/assets/agent-studio/agent-spec.schema.json",
+      "built": "assets/agent-studio/agent-spec.schema.json",
+      "identical": true
+    },
+    {
+      "source": "src/assets/agent-studio/tool_registry_seed.json",
+      "built": "assets/agent-studio/tool_registry_seed.json",
+      "identical": true
+    },
+    {
+      "source": "src/db/pg-migrations/202_agent_integrity_hardening.sql",
+      "built": "pg-migrations/202_agent_integrity_hardening.sql",
+      "identical": true
+    }
+  ]
+}

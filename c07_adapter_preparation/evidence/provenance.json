@@ -1,0 +1,26 @@
+{
+  "source_repository": "https://github.com/rudhrainfosolution/Cms_agent",
+  "source_branch": "agent-studio",
+  "historically_recorded_revision": "268deb9",
+  "remote_tip_verified": false,
+  "source_snapshot": "C:/Users/Chinthala Triveni/Documents/ChatGPT/CMS-AGENTS/inspection-evidence/agent-studio/src",
+  "source_status_record": "C:/Users/Chinthala Triveni/Documents/ChatGPT/CMS-AGENTS/docs/PROJECT_STATUS.md",
+  "prepared_modules": [
+    {
+      "path": "patch\\src\\agent_studio\\adapters\\aws_clients.py",
+      "sha256": "b345f683e9aab51bd12238f967a67cb9af2514581dee5d9e85fdcfe48c0975b6"
+    },
+    {
+      "path": "patch\\src\\agent_studio\\adapters\\s3_storage.py",
+      "sha256": "54bde836c425060ab20f696a2c16b2f65e0a8af947e7732db3de3cdd470b64aa"
+    },
+    {
+      "path": "patch\\src\\agent_studio\\adapters\\sqs_job_queue.py",
+      "sha256": "66ebe9282a192459ebb22ebe22409c921e14f2e422d4bb3df81d0b0367a65c61"
+    },
+    {
+      "path": "patch\\src\\agent_studio\\ports\\job_queue.py",
+      "sha256": "6b0a6fc26d3899cf5f03a5182521b9fbd4f3698cdebaa928ece002e0358e42b2"
+    }
+  ]
+}

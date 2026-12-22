@@ -1,0 +1,23 @@
+agent: pdf-reader-v2
+schema_version: 1
+version: 1
+description: Read a CMS PDF into a normalized document with page layout and table detection.
+trigger:
+  type: manual
+  feature: pdf_reader
+inputs:
+  file: DocumentRef
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      max_pages: 200
+      detect_tables: true
+    input:
+      document: ${inputs.file}
+outputs:
+  document: ${extract.output.document}
+  total_pages: ${extract.output.total_pages}
+  extracted_pages: ${extract.output.extracted_pages}
+  truncated: ${extract.output.truncated}

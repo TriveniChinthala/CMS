@@ -1,0 +1,11 @@
+
+  dist\index.mjs                  18.6mb
+  dist\crm-pdf-split-worker.mjs  996.5kb
+  dist\pdf-metadata-worker.mjs   993.3kb
+  dist\pino-worker.mjs           153.3kb
+  dist\pino-file.mjs             141.9kb
+  ...and 9 more output files...
+
+Done in 7027ms
+
+EXIT_CODE=0

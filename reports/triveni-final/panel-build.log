@@ -1,0 +1,14 @@
+vite v7.3.3 building client environment for production...
+transforming...
+✓ 1807 modules transformed.
+rendering chunks...
+computing gzip size...
+../../reports/triveni-final/panel-build/index.html                   0.38 kB │ gzip:   0.28 kB
+../../reports/triveni-final/panel-build/assets/index-BRrXCbGy.css  219.14 kB │ gzip:  33.44 kB
+../../reports/triveni-final/panel-build/assets/index-NWb_Idix.js   335.34 kB │ gzip: 104.67 kB
+✓ built in 4.45s
+(node:7840) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+frontend/src/components/ui/sheet.tsx (2:0): Error when using sourcemap for reporting an error: Can't resolve original location of error.
+
+EXIT_CODE=0

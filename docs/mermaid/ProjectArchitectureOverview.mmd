@@ -1,0 +1,176 @@
+flowchart TB
+
+%% =========================
+%% USERS
+%% =========================
+User[Users]
+Admin[Administrators]
+
+User --> Route53
+Admin --> Route53
+
+%% =========================
+%% EDGE
+%% =========================
+
+Route53[Amazon Route53]
+WAF[AWS WAF]
+Shield[AWS Shield]
+CloudFront[Amazon CloudFront]
+
+Route53 --> WAF
+WAF --> Shield
+Shield --> CloudFront
+
+%% =========================
+%% FRONTEND
+%% =========================
+
+S3UI[S3 Bucket<br/>React/Vite UI]
+
+CloudFront --> S3UI
+
+CloudFront --> ALB
+
+%% =========================
+%% LOAD BALANCER
+%% =========================
+
+ALB[Application Load Balancer]
+
+%% =========================
+%% ECS SERVICES
+%% =========================
+
+subgraph ECS["Amazon ECS Fargate Cluster"]
+
+Auth[Authentication Service]
+
+Tenant[Tenant Service]
+
+Metadata[Metadata Service]
+
+Object[Dynamic Object Service]
+
+Workflow[Workflow Engine]
+
+Notification[Notification Service]
+
+Files[File Service]
+
+Audit[Audit Service]
+
+Worker[Background Worker]
+
+end
+
+ALB --> Auth
+ALB --> Tenant
+ALB --> Metadata
+ALB --> Object
+ALB --> Workflow
+ALB --> Notification
+ALB --> Files
+ALB --> Audit
+
+%% =========================
+%% CACHE
+%% =========================
+
+Redis[Amazon ElastiCache Redis]
+
+Metadata --> Redis
+Object --> Redis
+Workflow --> Redis
+
+%% =========================
+%% DATABASE
+%% =========================
+
+Aurora[(Amazon Aurora PostgreSQL<br/>Multi-AZ)]
+
+Auth --> Aurora
+Tenant --> Aurora
+Metadata --> Aurora
+Object --> Aurora
+Workflow --> Aurora
+Audit --> Aurora
+
+%% =========================
+%% STORAGE
+%% =========================
+
+S3Docs[S3 Document Storage]
+
+Files --> S3Docs
+
+%% =========================
+%% SEARCH
+%% =========================
+
+Search[Amazon OpenSearch]
+
+Object --> Search
+
+%% =========================
+%% QUEUE
+%% =========================
+
+SQS[Amazon SQS]
+
+Workflow --> SQS
+Notification --> SQS
+
+SQS --> Worker
+
+Worker --> Aurora
+Worker --> S3Docs
+
+%% =========================
+%% EMAIL
+%% =========================
+
+SES[Amazon SES]
+
+Worker --> SES
+
+%% =========================
+%% SECURITY
+%% =========================
+
+Secrets[AWS Secrets Manager]
+
+Auth --> Secrets
+
+%% =========================
+%% OBSERVABILITY
+%% =========================
+
+CW[Amazon CloudWatch]
+
+XR[X-Ray]
+
+Auth --> CW
+Tenant --> CW
+Metadata --> CW
+Workflow --> CW
+Worker --> CW
+
+Auth --> XR
+Workflow --> XR
+
+%% =========================
+%% CI/CD
+%% =========================
+
+GitHub[GitHub Repository]
+
+Actions[GitHub Actions]
+
+ECR[Amazon ECR]
+
+GitHub --> Actions
+
+Actions --> ECR
+
+ECR --> ECS

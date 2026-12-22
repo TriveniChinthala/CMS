@@ -1,0 +1,11 @@
+# First canonical PDF transport milestone
+
+pdf-reader-smoke.yaml is a configuration fixture, not a hardcoded production workflow. It uses actual registered pdf_extract@2.0.0 metadata, not the unapproved future rich Reader. trigger.feature is mandatory in the delivered schema; the interim handoff example omitted it. Create a draft through existing CMS APIs, use returned normalized YAML/revision, validate/publish, and submit the returned UUID with an authorized asset_id using the existing job endpoint. No seed auto-publishes or starts this fixture.
+
+Input intent: {agent_version_id:<published UUID>,idempotency_key:<stable intent>,document_id:<authorized integer>,inputs:{file:{asset_id:<authorized integer>}}}. No caller tenant_id, bucket or path. HTTP202 returns {job,deduplicated}. Duplicate identical intent returns existing job; conflicting manifest returns409.
+
+AGENT_VERIFY_SOURCE_SHA256=false is the compatibility default. After confirming worker checksum enforcement, isolated tests may set it true: CMS streams the authorized S3-backed source with a128MiB byte cap into the existing DocumentRef.sha256 field. Missing/empty/unreadable/oversized data fails before job insertion. CMS version_id stays CMS revision. Changed bytes under a mutable key then fail checksum verification in an aligned worker rather than silently producing a different result. This does NOT provide immutable retention/availability or actual S3 VersionId. Those shared storage decisions remain gated; do not claim this flag alone makes mutable PI storage production-safe.
+
+The controlled CMS suite mocks StorageDriver.readStream and inserts simulated worker results. It never runs the real PDF extractor/worker or calls AWS. For actual acceptance, Pursotham must invoke canonical BaseTool, verify supplied checksum before tool execution, persist fenced checkpoints and one authoritative result plus durable done outbox, then publish UUIDdone. CMS finalizes after matching records/commit. No automatic import.
+
+The resolver proposal is outside automatic migrations and deliberately refuses execution without an isolated-test transaction opt-in. It remains unapproved and must not be enabled in deployment. See CMS_AGENT_SHARED_CONTRACT_DECISIONS.md and the acceptance plan.

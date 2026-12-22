@@ -1,0 +1,2841 @@
+{
+  "package": "CMS_AGENT_TRIVENI_MASTER_HANDOFF.zip",
+  "date": "2026-12-13",
+  "timezone": "Asia/Calcutta",
+  "purpose": "Consolidated packaging/documentation only",
+  "file_count_excluding_self": 402,
+  "folder_counts_excluding_self": {
+    "00_START_HERE": 7,
+    "01_PROJECT_REFERENCE": 7,
+    "02_SHARED_FOUNDATION": 42,
+    "03_REUSABLE_TOOLS": 178,
+    "04_DATABASE": 10,
+    "05_CMS_BACKEND": 69,
+    "06_SQS_S3_ADAPTERS": 14,
+    "07_CMS_FRONTEND": 23,
+    "08_UI_DESIGN": 8,
+    "09_INTEGRATION_CONTRACTS": 5,
+    "10_TEST_EVIDENCE": 39
+  },
+  "hash": "SHA-256",
+  "self_exclusion": "00_START_HERE/Master_Manifest.json is excluded from its own file hashes; external archive SHA-256 covers it.",
+  "missing_references": [
+    "ORIGINAL_CMS_AGENT_INTEGRATION_ANALYSIS.md"
+  ],
+  "files": [
+    {
+      "path": "00_START_HERE/Frozen_Package_Inventory.json",
+      "origin": "generated packaging documentation",
+      "bytes": 5722,
+      "sha256": "2a27c528330ccb92b544b81d688f5b906b9d4817c415583c359e7e9241409c67",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/Implementation_Status.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1129,
+      "sha256": "ee1d4632dbd99afd6421c6ee6fc97cd646f9c7c301462a52899cd7e46075b4f5",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/Integration_Order.md",
+      "origin": "generated packaging documentation",
+      "bytes": 2251,
+      "sha256": "06a1c6b7b462be9920778a58cd8dfd002f16a1ea7c2c2a0d4435921c8589d0f6",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/Missing_References.json",
+      "origin": "generated packaging documentation",
+      "bytes": 169,
+      "sha256": "7f4c0c4415e147e0e429cb3e03b9141c96eb461b0fdcd178e449901387be8534",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/Package_Verification.json",
+      "origin": "generated packaging documentation",
+      "bytes": 1533,
+      "sha256": "679ae1bd2aeb41118f1f7675a27207d509c366867b43615cb0eb040fd01cd1a8",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 2037,
+      "sha256": "be56a5d6a804b698f9ee9077a4e280147f52c5963ebe1ddac45e8750e39b014f",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "00_START_HERE/Remaining_Blockers.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1627,
+      "sha256": "140b2ab1800820b50633e49f6a33c8002c971fccb265ad201e314c7d3f959dd8",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_AGENT_BACKEND_IMPLEMENTATION_PROMPT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_AGENT_BACKEND_IMPLEMENTATION_PROMPT.md",
+      "bytes": 22609,
+      "sha256": "a3f72b873f1905be58cc6e2b7b378e29fd0b0ce104b4d5601749135949c0d165",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_Agent_Studio_Complete_Implementation_Plan.docx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\CMS_Agent_Studio_Complete_Implementation_Plan.docx",
+      "bytes": 53027,
+      "sha256": "78edda8aaa1acf0702e0b4763aa8472708ed7539e5754247e56d852f0bb435e7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_Agent_Studio_Learning_Guide_v3.pdf",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\CMS_Agent_Studio_Learning_Guide_v3.pdf",
+      "bytes": 248217,
+      "sha256": "a3774d659845ea97312cc121f9d1d4b859785c311cdfb24017a5a7c4d9e13414",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_Agent_Studio_Parallel_Implementation_Plan.docx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\CMS_Agent_Studio_Parallel_Implementation_Plan.docx",
+      "bytes": 45493,
+      "sha256": "877e42488eead5589d249c3efa532e6c826ff32ca59c73afb49403772acbb6d4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_Agent_Studio_Plan.pdf",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\CMS_Agent_Studio_Plan.pdf",
+      "bytes": 37361,
+      "sha256": "90218af6374869c5448765808c720abf89dbac116e21b56a15aff9b8350b9b36",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/CMS_Agent_Studio_Revised_Work_Split.docx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\CMS_Agent_Studio_Revised_Work_Split.docx",
+      "bytes": 42343,
+      "sha256": "cdaa9355a4a055cb42ee2c8311703d00c209f7acbdd25919dff2817e409f451e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "01_PROJECT_REFERENCE/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 945,
+      "sha256": "27d949d3bf58a47c61a3df6e5638201d57c0a721f26ff0d15abcabb866ae0cd8",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 680,
+      "sha256": "1aea79f4821916b2bb2930942d98ebf135a784db332b4710651db84cfbdd047d",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/fixtures/workflow_first_four_tools.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\fixtures\\workflow_first_four_tools.yaml",
+      "bytes": 1219,
+      "sha256": "ffd10bbb5cf7df925fe895d60f81d948a6a9c7eb36af4ae4c71a27aad9ae4c7a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/fixtures/workflow_pdf_to_pi_sections.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\fixtures\\workflow_pdf_to_pi_sections.yaml",
+      "bytes": 915,
+      "sha256": "1342191f5d5ecf9178277caaabafa718981bc4140ca9001e99c641198caa7372",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/COMPATIBILITY_NOTES.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\COMPATIBILITY_NOTES.md",
+      "bytes": 2741,
+      "sha256": "419cb75ccd87f84b8f8a245f708b14fd4a2c630835c62c84b9d34e7dd3bce19b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\__init__.py",
+      "bytes": 2251,
+      "sha256": "a00d2eed7066863b873dc73373ffd68590a7283b02d9652c2e0c75434c162193",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/base_tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\base_tool.py",
+      "bytes": 3811,
+      "sha256": "9dcabd3d6a89e31c5c3632c91e95c38929040332ac00c0764862f346089374d6",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/contracts.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\contracts.py",
+      "bytes": 6452,
+      "sha256": "c5b20ebedff1b0ac185ccf11814e806fd61ace458264f2f59dd224419e9a0c3b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_duplicate_key.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_duplicate_key.yaml",
+      "bytes": 271,
+      "sha256": "e11356de524c4743f35d94bbad3e8e7051b07e6b47549c964fa7200a641649cd",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_duplicate_step.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_duplicate_step.yaml",
+      "bytes": 310,
+      "sha256": "771ef4f9486ec69b2b8e54bc48dce50f1b8cab57cafb89f954fd9d53e2eb1620",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_forward_ref.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_forward_ref.yaml",
+      "bytes": 385,
+      "sha256": "39e6758d1ee7621e0d39fe4f215eaf6ee7964e9a4e6060c6e5a2a65b76fb2c2c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_non_json_date.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_non_json_date.yaml",
+      "bytes": 284,
+      "sha256": "b8e0c3ee7b4c1c9c64681c74fc397f32e8e41307c84f722e7327cb515d9871e1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_structure.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_structure.yaml",
+      "bytes": 292,
+      "sha256": "c463bbb1f17e4ed93b00635b82c2ee24a874d940e50bd6cd67cfff7bd1ebc73d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_unsafe_when.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_unsafe_when.yaml",
+      "bytes": 351,
+      "sha256": "0973ff921de9b8371a7fa14b3adb6bcdf7ca4610f270a68c6c2a87a00560f6f5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/invalid_yaml_tag.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\invalid_yaml_tag.yaml",
+      "bytes": 272,
+      "sha256": "968671df92fdf540a2b81f5ddd732e49565ef6f8166f2ad89597a35d2e913632",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/sample_extracted_document.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\sample_extracted_document.json",
+      "bytes": 902,
+      "sha256": "4ec47e69302884ca3ccbb1b789f698cbf95fc2d186aa3c8dd155d8abbab3b2a8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/sample_normalized_document.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\sample_normalized_document.json",
+      "bytes": 941,
+      "sha256": "e03a1b2f6c076c6c53d005f34e256a2eddadce8cf084a8f25b44e6368bd36c06",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/sample_pdf_layout_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\sample_pdf_layout_output.json",
+      "bytes": 1049,
+      "sha256": "648c698078abe05740f36face81bc922334f00a373e8d7bf3211aa9dd0f18a7c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/sample_section_extraction_result.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\sample_section_extraction_result.json",
+      "bytes": 531,
+      "sha256": "92c3b2bb90f75ad0e46e4cbf3ea705be85e6484f161670e98f63412740f9710e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/valid_harvest_claims.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\valid_harvest_claims.yaml",
+      "bytes": 1106,
+      "sha256": "74ac2bcc29cbf4058fc75472f3975745c7f1e1652443d2500cf3e23accde4e88",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/fixtures/valid_pi_extraction.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\fixtures\\valid_pi_extraction.yaml",
+      "bytes": 663,
+      "sha256": "2e190f38653251cd2c87ba42d86f964c8cb5c933ce97dc6516d82cedf55eb9f1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/registry.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\registry.py",
+      "bytes": 8144,
+      "sha256": "0a916cd1ad297959c66b946915f2c1fae78f661914dc5b9b4113e402cb0902c4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/ExtractedDocument.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\ExtractedDocument.schema.json",
+      "bytes": 5354,
+      "sha256": "3b0821ebe17c277ee39f3038495356af3f8279e2b162154823ce2643f13055c3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/PdfExtractLayoutOutput.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\PdfExtractLayoutOutput.schema.json",
+      "bytes": 7707,
+      "sha256": "cea53ec2a796f23e4e360d1327bd33817b8bc7f3d8fb3e11ca66d31836e835e7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/PdfLayout.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\PdfLayout.schema.json",
+      "bytes": 1574,
+      "sha256": "faa94438107be47044588e6a7dd029027ffeb2609107d1d5c0412476cccb1ac6",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/Section.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\Section.schema.json",
+      "bytes": 1614,
+      "sha256": "f56555e5f8ad16017bc0cec4b88effefbb4154a51ebb69fe723841568130401d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/SectionExtractionResult.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\SectionExtractionResult.schema.json",
+      "bytes": 3686,
+      "sha256": "d378ed084eb3a10d168d16dcc830d5544ef0add7888115d27c0afcdbf6e4c0cf",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/agent-spec.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\agent-spec.schema.json",
+      "bytes": 3728,
+      "sha256": "4b2a5cfdc3829e3a1ff283f3de4685afedd99fc00a662b01c5591ebd08a154de",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/schemas/tool_registry_metadata.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\schemas\\tool_registry_metadata.json",
+      "bytes": 186012,
+      "sha256": "f6fc668b43f3ba9e91f2b7f4c26d21cfe4653b27de32c5c499f57cf63ff0879f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/scripts/ajv_runner/ajv_batch_validate.mjs",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\scripts\\ajv_runner\\ajv_batch_validate.mjs",
+      "bytes": 1616,
+      "sha256": "8b99894b022606f998586b17763730f5f9d16cc378fc32735df64446e93392e0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/scripts/ajv_runner/package.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\scripts\\ajv_runner\\package.json",
+      "bytes": 172,
+      "sha256": "0aab81ff25f5145a20a57c6a80abf62429444e46a77d6bdea0b3c40cc8b868e7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/scripts/ajv_runner/pnpm-lock.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\scripts\\ajv_runner\\pnpm-lock.yaml",
+      "bytes": 1709,
+      "sha256": "d4979406df1bfabeab037b93c8dfc7fb7de3e269deebfb05ba81286810d79ca3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/scripts/ajv_validate.mjs",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\scripts\\ajv_validate.mjs",
+      "bytes": 1224,
+      "sha256": "d5e8af1b836a38148ee0e3675501c79b6e1dd9a556f426bb4c79ad6d41e7d0c9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/tests/test_foundation.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\tests\\test_foundation.py",
+      "bytes": 11612,
+      "sha256": "6abc3dbf1a640431bfd2cb4842f5a92895a0c000cc49f47d7e5baf28edccee68",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/tests/test_registry_discovery.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\tests\\test_registry_discovery.py",
+      "bytes": 2110,
+      "sha256": "089ad3ed47753655fb09f1d7db4e5f73e1c4d2bfed57652cf188855fb498fcec",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/tool_context.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\tool_context.py",
+      "bytes": 5006,
+      "sha256": "7f2c634e081c84857b502df54e6b015764d5ff257e1f311dc0e00e6c680a5879",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/tool_errors.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\tool_errors.py",
+      "bytes": 2221,
+      "sha256": "bfc9965e964f06c91c5dd7a2838cd0091b2341e1e9f38c301375930944338255",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/foundation/yaml_validator.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\foundation\\yaml_validator.py",
+      "bytes": 16298,
+      "sha256": "916038c4b378dc43edfba273c24dd1683072ec0c0ecda625726fb0c2a3a2d749",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/integration_tests/claude_live_acceptance.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\integration_tests\\claude_live_acceptance.py",
+      "bytes": 7351,
+      "sha256": "c638e25e547034e5fc16b38d0dd6cf16ccf753fe821ed65efb239eeee9a32b1d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/integration_tests/test_ajv_parity.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\integration_tests\\test_ajv_parity.py",
+      "bytes": 3187,
+      "sha256": "a044d0f57b487bed827e523363aedbe3a596fdff46823ae9318aea1d2c481386",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/integration_tests/test_claude_adapter_contract.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\integration_tests\\test_claude_adapter_contract.py",
+      "bytes": 2975,
+      "sha256": "d9be04fd42404e1727958f2308b82b3ddc1101c268ac9a70de4cb405499cc402",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/integration_tests/test_cross_tool_sequences.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\integration_tests\\test_cross_tool_sequences.py",
+      "bytes": 19021,
+      "sha256": "b01528d3fe6af5c0cb2923cb02db7adf3c352a1c2c19edb311287f61024df80b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "02_SHARED_FOUNDATION/pyproject.toml",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\pyproject.toml",
+      "bytes": 758,
+      "sha256": "a30009fbc079dbfca492ea54b711e60b790861c1b78dc8ccb1762bc925885ee3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 818,
+      "sha256": "35a315473b98ee453932e974b3b267bb2972afdeb0a0eb3d009dcc32a84ededb",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/all_12_tools_catalog.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\handoff\\all_12_tools_catalog.json",
+      "bytes": 196696,
+      "sha256": "4ad3fdfa5c06b482cbda728155ab1a884c0159d7870507df443574722df68096",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/ALL_12_TOOLS_MANUAL_TEST_GUIDE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\ALL_12_TOOLS_MANUAL_TEST_GUIDE.md",
+      "bytes": 50483,
+      "sha256": "4bbce5131aa0a2df0588f35f0e44cbb21334f5cffe0b80523d332a3e759954e3",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/COMMANDS_QUICK_REFERENCE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\COMMANDS_QUICK_REFERENCE.md",
+      "bytes": 6246,
+      "sha256": "6dccdb831aad4ce4d5d11d73900affd9595f5e8905b41db0ca2b6bf84eb11138",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/CROSS_TOOL_MANUAL_TEST_GUIDE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\CROSS_TOOL_MANUAL_TEST_GUIDE.md",
+      "bytes": 9838,
+      "sha256": "18e6225856673854a1a20003c91139316b5b5f71a146f8c01d729cfb252105b7",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/DATABASE_MANUAL_TEST_GUIDE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\DATABASE_MANUAL_TEST_GUIDE.md",
+      "bytes": 25214,
+      "sha256": "9dbf510a17898498ca00830726c1dbf26a85befa779d343e823c83ba61c3623c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/MANUAL_ACCEPTANCE_CHECKLIST.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\MANUAL_ACCEPTANCE_CHECKLIST.md",
+      "bytes": 14606,
+      "sha256": "2fb86d4349f8f390028f28868e20874bfe6850409427cd299d3c2a3e5a8bee21",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/MANUAL_TESTING_AND_KT_GUIDE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\MANUAL_TESTING_AND_KT_GUIDE.md",
+      "bytes": 13780,
+      "sha256": "e3c359c3e2b096ea74dd89eaf3558abae9b3735f5d0e336921d4e8d594bf75f8",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/YAML_AND_FOUNDATION_TEST_GUIDE.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\YAML_AND_FOUNDATION_TEST_GUIDE.md",
+      "bytes": 15691,
+      "sha256": "73d8138665c2516f83e7fe3efef9b9845fc88cb241f3c310f913d630ca7740ca",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/01_pdf_extract_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\01_pdf_extract_config.json",
+      "bytes": 138,
+      "sha256": "e583a2ec1aa9c7377bb4049e545ff8e388ca580643ed04868ad57b665c8d5af9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/02_pi_section_extract_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\02_pi_section_extract_config.json",
+      "bytes": 124,
+      "sha256": "7ecb7fd4bed8947b0ea8321134cdcf3639a873292e4a0db7fe9e923c52d21e0e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/03_chunker_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\03_chunker_config.json",
+      "bytes": 124,
+      "sha256": "744dd3672cd5c064f78df2be5e56fe09bec8aa11637db5b7d0c245ca5533f884",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/04_llm_task_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\04_llm_task_config.json",
+      "bytes": 420,
+      "sha256": "1407ba519b1fbe3ed361f145e1cba3d9805046b3122949f30f6757f9e73bc669",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/05_claim_finder_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\05_claim_finder_config.json",
+      "bytes": 63,
+      "sha256": "a3022883b50f822e2ce032d9f906f09c7dbc8a868b7afa547ff3b554778abd12",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/06_source_verifier_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\06_source_verifier_config.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/07_evidence_evaluator_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\07_evidence_evaluator_config.json",
+      "bytes": 80,
+      "sha256": "74d14f071fa3842759653c48bc5b1f28ce309ae40f64db6d307d3e3ecc74d944",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/08_duplicate_check_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\08_duplicate_check_config.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/09_coverage_validator_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\09_coverage_validator_config.json",
+      "bytes": 56,
+      "sha256": "67e6b21a037ef9e5bf84fb0ecf8e8e5c9b1f4104ad513328df4d97aaa25b79af",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/10_safety_check_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\10_safety_check_config.json",
+      "bytes": 203,
+      "sha256": "be3a1652ac01eb8a4f70a9036657a6df8766d475889ab97e510570064977ad04",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/11_human_approval_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\11_human_approval_config.json",
+      "bytes": 135,
+      "sha256": "a92b4c814a54e8321d78328a1d6ca9e62e3fea5014863445e3eaf36328605162",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/configs/12_output_formatter_config.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\configs\\12_output_formatter_config.json",
+      "bytes": 202,
+      "sha256": "2551ce11fd142a264acddafc2ca0481371f51af5a98dd32ab444f1471ac63a82",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/01_pdf_extract_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\01_pdf_extract_expected.json",
+      "bytes": 7575,
+      "sha256": "64a4374b06a84288a6d15586b9b6b3d46cd9c4540cca3431ec990e9e789bcf6a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/02_pi_section_extract_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\02_pi_section_extract_expected.json",
+      "bytes": 1956,
+      "sha256": "4d501a1dcd90b927f922dad8a530373fc64857946744a4723c6bce668ff6320c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/03_chunker_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\03_chunker_expected.json",
+      "bytes": 4660,
+      "sha256": "0cb1f8a1538e30b651f0d45ae4fff4cf9c941f64c89ddceab829cefc2f9a277e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/04_llm_task_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\04_llm_task_expected.json",
+      "bytes": 303,
+      "sha256": "a8f80cc61b43b12d50b4c70fe2d0c37171c6360a80b4bfc39809e54468f4fb8f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/05_claim_finder_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\05_claim_finder_expected.json",
+      "bytes": 1454,
+      "sha256": "9a249692b08dcc81cd4c2dde1b8312ac8d48b5fe7554e1aaa7a8f3a33aee2fa3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/06_source_verifier_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\06_source_verifier_expected.json",
+      "bytes": 647,
+      "sha256": "8d4e4673924e6524616b41977128fe30230dd87fe8b0fbd037374a9a71b3d175",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/07_evidence_evaluator_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\07_evidence_evaluator_expected.json",
+      "bytes": 838,
+      "sha256": "b158683d70e8a2966212268f6e4fff12e29cf4ce1607a5939d2395de6b83e094",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/08_duplicate_check_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\08_duplicate_check_expected.json",
+      "bytes": 758,
+      "sha256": "f24ad83c3622aff03b29ab4121b8eb65af639e4a199436b502a1e63bcd2de6a3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/09_coverage_validator_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\09_coverage_validator_expected.json",
+      "bytes": 454,
+      "sha256": "a445e69d7adea6d9266c106a85440d2e661da5e39a1db73662fcf4c1ce4f6f07",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/10_safety_check_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\10_safety_check_expected.json",
+      "bytes": 884,
+      "sha256": "890687eab4dc847fdbdb218e1b80b20a189b4b3b5b0d192e2408b567544b2c9d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/11_human_approval_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\11_human_approval_expected.json",
+      "bytes": 1142,
+      "sha256": "001adc603d2d968593ff8dcb36e699982fb31153173f901c94acdd209a1e590c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/expected/12_output_formatter_expected.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\expected\\12_output_formatter_expected.json",
+      "bytes": 2546,
+      "sha256": "3154f5fc129699039ac7a7ac7113e9dfd7dfcdb9374781164ef908f3e6c0b35f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/01_pdf_extract_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\01_pdf_extract_input.json",
+      "bytes": 5321,
+      "sha256": "431ed2bc1f8bd4a6de96da294dc7955bba8e2ec4805d3296b4f286b504c1f0de",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/02_pi_section_extract_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\02_pi_section_extract_input.json",
+      "bytes": 7506,
+      "sha256": "4d78b256c7e7b1dd23bca74ff251361b8b80b5b74adf46498bc171149f6ab0a8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/03_chunker_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\03_chunker_input.json",
+      "bytes": 4648,
+      "sha256": "910508dba14185a80c8ddbde11a0a5c3890ec615d7671dbd988a167b1f8580bd",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/04_llm_task_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\04_llm_task_input.json",
+      "bytes": 200,
+      "sha256": "ded3449faf993f9552174346c559843cd9935e453bbe6ae11f2a3803b4320166",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/05_claim_finder_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\05_claim_finder_input.json",
+      "bytes": 522,
+      "sha256": "59d8623ee352f18aa8484f5b3b319fc708aa93eb4dd2ad448570aec88e31e354",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/06_source_verifier_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\06_source_verifier_input.json",
+      "bytes": 957,
+      "sha256": "f19eb8f46d7528fbae85de0c9ffc66be21bc936fa4d2af47666b88abd88d5b75",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/07_evidence_evaluator_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\07_evidence_evaluator_input.json",
+      "bytes": 649,
+      "sha256": "59c046b05b0e376d6dfb9ebad3046060301f58521238a1942996dee744bf4e89",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/08_duplicate_check_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\08_duplicate_check_input.json",
+      "bytes": 486,
+      "sha256": "046754dad558dc3b0bee560422189e1a64c5aff548ebcb88d610afa60717a34a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/08_duplicate_check_pgtrgm_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\08_duplicate_check_pgtrgm_input.json",
+      "bytes": 229,
+      "sha256": "d3aeb9db679c163e5d0e23aaf8050e6c707737136010601d301556418c472882",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/09_coverage_validator_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\09_coverage_validator_input.json",
+      "bytes": 654,
+      "sha256": "2b835bdcf4dd11b30a2e251a5abc8cc2847a8ee9c3c6076e71aaa4079e1cc14f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/10_safety_check_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\10_safety_check_input.json",
+      "bytes": 400,
+      "sha256": "78343ed7fc252b8349be816d5073b31569a932fa887e3c6402d23834450c386f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/11_human_approval_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\11_human_approval_input.json",
+      "bytes": 762,
+      "sha256": "03c76977c081cfd52b1534806e52cd5f9e5c3eebb869a28d185b6be50da2146f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/12_output_formatter_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\12_output_formatter_input.json",
+      "bytes": 3197,
+      "sha256": "83e5f213274877145482497b60bfb1fcccb322221954269bf5e5227fcf0a6541",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/mock_llm_claim_finder.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\mock_llm_claim_finder.json",
+      "bytes": 783,
+      "sha256": "fb80a3d6bcfab57c9e7500961e42ce8ee01d7d98d7e0062fb9e27f17123ea4bb",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/mock_llm_evidence_evaluator.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\mock_llm_evidence_evaluator.json",
+      "bytes": 541,
+      "sha256": "d813d836f7785d714aa89e3bd4617c62d20b34ab7484c64234b382391aebaacc",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/inputs/mock_llm_task.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\inputs\\mock_llm_task.json",
+      "bytes": 353,
+      "sha256": "a91490bd8b386aa7951058b48f7550953f587c6dd248007dc15dfccb01294990",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/manual_testing/manual_tool_runner.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\manual_testing\\manual_tool_runner.py",
+      "bytes": 8784,
+      "sha256": "1e2c1b66bc2cd8f57908e62f4920bdac5ebb198f0745f3f6c83239f2080335ba",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\__init__.py",
+      "bytes": 61,
+      "sha256": "239f07bb86dae40efc13febefbe9e76085f74d54b1931213c1c1d7747fafde9a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\README.md",
+      "bytes": 371,
+      "sha256": "3c2149e4f046dcbf373c4cf7cdd2debeb0343f0019f5f4f5e98457087bcf2a1a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\SOURCE_MAPPING.md",
+      "bytes": 1082,
+      "sha256": "e1b9ab14c0a8242537935a8b47f9b5d8ff5e62c8cb3e7b24c4e65462f1312bde",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\__init__.py",
+      "bytes": 406,
+      "sha256": "7c3ac906cc7f9aee4b824047e157706362589a13c23b22411fa42d66e0a238bd",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\fixtures\\expected_output.json",
+      "bytes": 129,
+      "sha256": "8c3c0db8faabe13b66aafd59c2ba08ee7497e3d5d9aed33b82e0524220408a53",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\fixtures\\sample_input.json",
+      "bytes": 1167,
+      "sha256": "cb5bc7bdcc9aa91e54153dfd0ebf16917b2a3c47a718ae575aa1b0b0c2c2f0f4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\models.py",
+      "bytes": 2611,
+      "sha256": "772b481bc4a2cfa606e48808dd1a9d165c943d00760ed3ee990ac0f5ab7a6e1f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\requirements.txt",
+      "bytes": 34,
+      "sha256": "a963a8829c2d9dbda668203c310caae9037c46be3d93a904690890375eea8cd5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\schemas\\config.schema.json",
+      "bytes": 740,
+      "sha256": "25f942119c5574962b1dc249163430d10be0d162165a54d246c410102da04f87",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\schemas\\input.schema.json",
+      "bytes": 8838,
+      "sha256": "e81b51bb54f982bc5e816d7ebc5f4d5315fb104ebf288af09e11277651d8ca9c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\schemas\\output.schema.json",
+      "bytes": 5324,
+      "sha256": "f995479c710e1b3a574a7b6b179246d368aec9461c2921516feaeaf60f7660af",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/tests/test_chunker.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\tests\\test_chunker.py",
+      "bytes": 5705,
+      "sha256": "685c2133b0c92f5845974b440088de386bf8fc67dc0731e98c95539e40122f8c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/chunker/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\chunker\\tool.py",
+      "bytes": 11106,
+      "sha256": "c71f391a29ca032b2c606a24ceed216181795a102d10a2cbfe20249b80cb6c7a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\README.md",
+      "bytes": 350,
+      "sha256": "3044e5795a125cea3e56553b4b1ab61e6ab5ebd2dc888b085ed77014f9379af1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\SOURCE_MAPPING.md",
+      "bytes": 1358,
+      "sha256": "a51751e0a63df45d9ad74ba6117bd85f97894f76c2b76842437a558d4e3631ee",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\__init__.py",
+      "bytes": 615,
+      "sha256": "8130a72efeb377b83ea73b47c8a564c1c9d8a99f67eef129c3ced34363298ac3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\fixtures\\expected_output.json",
+      "bytes": 158,
+      "sha256": "01734fcff469584285bb48a0d13eb0e572b89e12350e6f42dea40e9a5d84ea8e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\fixtures\\sample_input.json",
+      "bytes": 619,
+      "sha256": "0cf5995b083bfb899f859a0e5d686a8ff0ee15dc8d2aa0a42cc470f80ae23ad1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\models.py",
+      "bytes": 3622,
+      "sha256": "85e9040da38ec346cdc2e73a22500bf867eea337575018c485b56074af16ad5c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/prompt.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\prompt.py",
+      "bytes": 2694,
+      "sha256": "22c2430761c5a2c6f79e41d6a3037478026a551d58c938403f87bac7aa91e1a7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\requirements.txt",
+      "bytes": 34,
+      "sha256": "a963a8829c2d9dbda668203c310caae9037c46be3d93a904690890375eea8cd5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\schemas\\config.schema.json",
+      "bytes": 1114,
+      "sha256": "abab63d63a90098ca11eb3bedeb00dad0e09651d5618a046035a1ae1832807de",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\schemas\\input.schema.json",
+      "bytes": 12592,
+      "sha256": "70a8e0999c5398b405007f844e89c27365db25a0609743612333b320b8cd77a1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\schemas\\output.schema.json",
+      "bytes": 9176,
+      "sha256": "f7b5e0a19387dc3dda1d65c3c14cb4be5449cd826f81af31e9da4d568af2dc23",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/tests/test_claim_finder.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\tests\\test_claim_finder.py",
+      "bytes": 9679,
+      "sha256": "b19fe3defee8277ab69b350215737264a6e2cc93b3ed12eef8938b57d4f781a2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/claim_finder/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\claim_finder\\tool.py",
+      "bytes": 14322,
+      "sha256": "6d9fef31f3204b9e21a1370939b4c47728d79dc3be72f2a87b0378b92360f793",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\README.md",
+      "bytes": 269,
+      "sha256": "e1bd3bf508f579dd57eed6066a4ad88ad5fdc636685567e4ed7bb1950a00418e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\SOURCE_MAPPING.md",
+      "bytes": 994,
+      "sha256": "6a5f4c3ed451d0c1be525b641cbdbffdd8b2fe2089593b1a6b55f03c2784fd41",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\__init__.py",
+      "bytes": 517,
+      "sha256": "2fc79ea4180090b79ae83fa47c2231e1f7809b4a632762cf3b06dd313c61d2e5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\fixtures\\expected_output.json",
+      "bytes": 201,
+      "sha256": "6907d572818a4473214c717829006dc92849ade05faaa452e6e61daa67974e07",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\fixtures\\sample_input.json",
+      "bytes": 695,
+      "sha256": "9d8a7bff67c5650cd8887692dc23f86fdf18b0d796e50c23571d55dce78ed8b9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\models.py",
+      "bytes": 2708,
+      "sha256": "23f05ba8bed559c132118a7eb5d8cbdd11b425e14a85f23a7adf9ffb854b9bf0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\requirements.txt",
+      "bytes": 17,
+      "sha256": "16617bf37cb812d9fedea84ba097473d32f6e1fcbca2d0c5028064acf98816d8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\schemas\\config.schema.json",
+      "bytes": 730,
+      "sha256": "c53af53687b752360789b892480023b823170c4b79c05e35262953b67de2bf6f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\schemas\\input.schema.json",
+      "bytes": 8739,
+      "sha256": "efabee720b579039cb25d26b60d3e212813bec114dabe3b735279e19f6322bec",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\schemas\\output.schema.json",
+      "bytes": 3308,
+      "sha256": "2176d71d1b0378dce833f295480c114d939745f5f4001a9f4926449993063aa7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/tests/test_coverage_validator.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\tests\\test_coverage_validator.py",
+      "bytes": 4232,
+      "sha256": "eb3da085a8c963dd0e7015364b506118889fd9ed44a6f4b224aadd8856e43474",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/coverage_validator/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\coverage_validator\\tool.py",
+      "bytes": 9251,
+      "sha256": "05c630b6e8566174b044d9d3fe504521ede7a1bc249ccea541d20d0b901730a5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\README.md",
+      "bytes": 495,
+      "sha256": "76c781348cb025f35914ffcd6eb0351be72bbe29d78c78d29075968f7bec4cf2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\SOURCE_MAPPING.md",
+      "bytes": 1309,
+      "sha256": "86b18eb700c25eba716b4ef7d6b97cbf424c79cc8a12e51fc50bd2d0bda03514",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\__init__.py",
+      "bytes": 871,
+      "sha256": "7ca22a32b8941dc58eef93f83b12da5e591b324f06c0e35de068c7b8c35e3828",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/analyzer.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\analyzer.py",
+      "bytes": 16962,
+      "sha256": "4eda32eebe8ce48650020655a6169ff48d106fa6500cf60b43f023f1f44688d0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\fixtures\\expected_output.json",
+      "bytes": 141,
+      "sha256": "6543ced129d7330f8cecf213ce729619655d8296d58dc2047af5891cb2b5ab45",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\fixtures\\sample_input.json",
+      "bytes": 534,
+      "sha256": "ea7cc03a07a66a1067e033fbbba69ffa01775a5086dd54c126b4be7f9c9cf483",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\models.py",
+      "bytes": 2463,
+      "sha256": "7ff34d6d80b920315cc222b6bc68f0c4cf7876c8131570541b3c0e23dbf00ada",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/pg_trgm_provider.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\pg_trgm_provider.py",
+      "bytes": 4627,
+      "sha256": "82c653b0907bd347757960af8c57b92cd83a39d9b9af6b81d637501cea570fa1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\requirements.txt",
+      "bytes": 17,
+      "sha256": "16617bf37cb812d9fedea84ba097473d32f6e1fcbca2d0c5028064acf98816d8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\schemas\\config.schema.json",
+      "bytes": 770,
+      "sha256": "36692f3c28b6290f8da4ecf24dc64a2d3dcb88066d824c9804943d314e02bc2f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\schemas\\input.schema.json",
+      "bytes": 5763,
+      "sha256": "ccd694901964fa7d4283307eee7edb5e15ca1484ea4b50487d9a1936a311359c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\schemas\\output.schema.json",
+      "bytes": 4357,
+      "sha256": "2f7268360a3c4304b89c5700eed60cef0d1376840572252abf35f61d934427c5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/tests/test_duplicate_check.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\tests\\test_duplicate_check.py",
+      "bytes": 8798,
+      "sha256": "d7c3a0513ee5982aefe3ba330a7ef7d536ce45ca828b42b5faac367ae08a27d4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/duplicate_check/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\duplicate_check\\tool.py",
+      "bytes": 2836,
+      "sha256": "8dc5dd86aa651f1c71a8c813b402dca19f630b619e5ef84c1e415820d2c6e252",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\README.md",
+      "bytes": 567,
+      "sha256": "e824dcaf0f8234f0b365a2dd6dcc0356cca48941509817a30482799ae3e63bf2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\SOURCE_MAPPING.md",
+      "bytes": 1225,
+      "sha256": "87bf8926aebcfd241a72074c9ee5f551b9c4a321aec0bb78cd90a8e7479a346d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\__init__.py",
+      "bytes": 629,
+      "sha256": "70744da805a783c7db20adb0eacb41d42048664770e8987f4b887f9f9e15fbc2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\fixtures\\expected_output.json",
+      "bytes": 131,
+      "sha256": "ab3d3d4c934afec36a04728c86fdce1e461c7682a85a77b5b75d90f35ef3eb59",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\fixtures\\sample_input.json",
+      "bytes": 765,
+      "sha256": "2b7a920318410d804434b4b85feeeccdabcbe07d121d830a06d2a74094d89206",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\models.py",
+      "bytes": 3040,
+      "sha256": "7eff13551b78d9bac888f762e22c69247a0a543da1020085d826927664015b01",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\requirements.txt",
+      "bytes": 17,
+      "sha256": "16617bf37cb812d9fedea84ba097473d32f6e1fcbca2d0c5028064acf98816d8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\schemas\\config.schema.json",
+      "bytes": 1669,
+      "sha256": "73940dedeba8859ca121b500aee9216153c4411302576e78a2225b4fe7437582",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\schemas\\input.schema.json",
+      "bytes": 6842,
+      "sha256": "1908799b316dd09554340977214ea8aa84f7afbd0390208f3b275da79d3493e4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\schemas\\output.schema.json",
+      "bytes": 4847,
+      "sha256": "34305c707f398aa517427588d1965dc005eb1350b36505fbc9965f59b423768b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/tests/test_evidence_evaluator.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\tests\\test_evidence_evaluator.py",
+      "bytes": 10093,
+      "sha256": "2486d3e11cee906fd3a343bc9e9ac696959c7eba1507362a0365a4073f3f1172",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/evidence_evaluator/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\evidence_evaluator\\tool.py",
+      "bytes": 14228,
+      "sha256": "91e83d874ae442846891c0a30d477db32d0bf65ba37c8be026ef7e8e97c94b9a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\__init__.py",
+      "bytes": 173,
+      "sha256": "f591e831051d812ba7c445c3510bb0bd407585b59bf57505958d5795090ff7e7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\models.py",
+      "bytes": 2796,
+      "sha256": "38f7276f742896dd3275bfce93ebee73595647e48cb8145d75257c01acf91fba",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\schemas\\config.schema.json",
+      "bytes": 1116,
+      "sha256": "6c30dd12745e53b3aeb0c12adfbb3d71a523389e6a6ec0f393474c04d718c8c9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\schemas\\input.schema.json",
+      "bytes": 3240,
+      "sha256": "3e05eb8c761e4d281164ae4313dc2a7330493c755d0ee5ca947888dbb93f6ba4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\schemas\\output.schema.json",
+      "bytes": 4310,
+      "sha256": "1e6aa0ed9775ba22cf1d86848bd5e1a6ad7bc5aee1e1ebbfab54d449a675d9fa",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/tests/test_human_approval.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\tests\\test_human_approval.py",
+      "bytes": 4775,
+      "sha256": "6fa12202ff17b0c2d96eee225d7a9573d6e5ccce711db1596574197e38e5847f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/human_approval/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\human_approval\\tool.py",
+      "bytes": 5553,
+      "sha256": "e1fdbfbba1c73a61d8e5755856ea8291087dc02972d80178799039b83064d71f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\README.md",
+      "bytes": 881,
+      "sha256": "eda9cea366a65b423ae25542d6af6e613b8ffd3b2835e2f27cdb6af55c3cfe6e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\SOURCE_MAPPING.md",
+      "bytes": 1667,
+      "sha256": "122b4bd87160883edf8810a3d4d2f3f3b21519838eaf1e8862c596427ad0b8d8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\__init__.py",
+      "bytes": 508,
+      "sha256": "8baecb99fb1b4e0aec2d61952349c459b1aa5b49f893dc945629f8adc46c4263",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/anthropic_adapter.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\anthropic_adapter.py",
+      "bytes": 4812,
+      "sha256": "7a2ab061cda4a64c13e696e1d7f21bfc49172bff4da4798d22b628b4ee8454b8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\fixtures\\expected_output.json",
+      "bytes": 294,
+      "sha256": "4bc1c5c12c0763e9af284ac09f944837eec1d8b2ec71364188675e62c76e8895",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\fixtures\\sample_input.json",
+      "bytes": 610,
+      "sha256": "4d3446fbf73bc39f06df0a76de48b26004ab4ea31bea52f4016d830611b4b8e9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\models.py",
+      "bytes": 1720,
+      "sha256": "33834427412043aac18eec2e7d77014554e4508decb9dc34a2c8732d300a13eb",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\requirements.txt",
+      "bytes": 56,
+      "sha256": "8ba8701092b3fc323ad71c2201c13c4a2f03d7b2e562d7d37c1e6e9e622cb196",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\schemas\\config.schema.json",
+      "bytes": 1911,
+      "sha256": "ce4008b21847436a9db914ca9f7c7c153b183538320913d4b2c5f82cbcda22e5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\schemas\\input.schema.json",
+      "bytes": 405,
+      "sha256": "b9f8e77ea714b07f32985bf93933709636553011ac4b4772463d6c5cbd308373",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\schemas\\output.schema.json",
+      "bytes": 1309,
+      "sha256": "642e04148f5cc902a4a3139c90cebc36062e2d9767590bf4860938de09f7cb9e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/tests/test_llm_task.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\tests\\test_llm_task.py",
+      "bytes": 5631,
+      "sha256": "7adff9106fd8186c5e53da0dd919fdc6b806949f20de3abe11ff42a294a8bf59",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/llm_task/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\llm_task\\tool.py",
+      "bytes": 6974,
+      "sha256": "80067beaaec3d6f10b3ab062b6edbed60a34836b9dc1e676c6a9c6f9a6690dd2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\__init__.py",
+      "bytes": 144,
+      "sha256": "57b2ecfdca5c2dcf5461a9dc86e5db9464d5a1b8daa1e1dfc2f22d9f0acd3b1d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\models.py",
+      "bytes": 4701,
+      "sha256": "6a77c75c089206a17db3f3c6f6701cc02f02f372a7743257f406e4cc639a0cab",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\schemas\\config.schema.json",
+      "bytes": 886,
+      "sha256": "e0e7bbe4ffffd774200764c789478a4918b4f57c4d2d2dc2a2e507c514260ff0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\schemas\\input.schema.json",
+      "bytes": 7387,
+      "sha256": "489276a02b8ceaceed6fd65b9a8ee8302afc022afb2f41f8716ebf28880e996b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\schemas\\output.schema.json",
+      "bytes": 7730,
+      "sha256": "6c73dc73f981fb117ab7e4e46468f8d36c9073e6644a9b12396ab4c689209fa0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/tests/test_output_formatter.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\tests\\test_output_formatter.py",
+      "bytes": 4939,
+      "sha256": "7e83d0ba4f73e0c99ac90d18d7f78a0d1cf68fd997ac9433b1078f53e917df90",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/output_formatter/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\output_formatter\\tool.py",
+      "bytes": 10186,
+      "sha256": "51567350307f60a720c3ec8858b6e666babacf6993f9afabf168563fcba49ef6",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\__init__.py",
+      "bytes": 124,
+      "sha256": "3b9e90f6cb6d5dec3ec7a5ed2eaae1727b28a52d516ac4982c3f6bc00ea16484",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/extractor.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\extractor.py",
+      "bytes": 17699,
+      "sha256": "db84cf845e9a9afdd2ee03ae9caaaeff6ec95c8dcb7dfe744b0c3e9724127b18",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\models.py",
+      "bytes": 1462,
+      "sha256": "1d26497122355001d077063f728f3ac37c66e5c1d92828954a8f4d25447b1ebd",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\schemas\\config.schema.json",
+      "bytes": 967,
+      "sha256": "dfcde02b938ef9f348155d2ca9810b76f331d14efe960d7029ecd132e6d1fba1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\schemas\\input.schema.json",
+      "bytes": 1887,
+      "sha256": "b9d621619acc57f08580e0b41c440f808e515d100211f035806aa7c7ba4a142d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\schemas\\output.schema.json",
+      "bytes": 8252,
+      "sha256": "fca32804eda284c83f2e93b52b370de7e8c29d48c6bb488c419c8200a6025788",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/tests/test_pdf_extract.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\tests\\test_pdf_extract.py",
+      "bytes": 5824,
+      "sha256": "437e3dc132804dd86067bc4aa6bac8c8f50570fdb6a52c64bae282fd916c260d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pdf_extract/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pdf_extract\\tool.py",
+      "bytes": 1705,
+      "sha256": "8089aa2bef66b9d2eaa05593fac7475fd62cedb120f632c3ecbb4b9d05988692",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\__init__.py",
+      "bytes": 150,
+      "sha256": "3eeaa105d6ab2d08832d8d0e46b2d089228a69027ea6366659fe95a291cc58d2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/_splitter.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\_splitter.py",
+      "bytes": 24969,
+      "sha256": "668774474af1edf6c32bf4b7d1cbe70e13682b4cb7aafb0f3a100f869fe71f57",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/adapter.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\adapter.py",
+      "bytes": 7479,
+      "sha256": "76c948299f3065804d34f64857c37e6dc0ee96173e5322a22d6181fb9b22e8d5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\models.py",
+      "bytes": 674,
+      "sha256": "c8dd197e3e393adeca2f2ccbc753f87da6a5762c34854ebdd0fb0dff6e24296f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\schemas\\config.schema.json",
+      "bytes": 668,
+      "sha256": "cd53e18229efaf9094c898b2cf5f6d78414b94c2ec5e36a1e8bbdcc8676fc532",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\schemas\\input.schema.json",
+      "bytes": 10819,
+      "sha256": "22e82f6629dfbc0a8ade611a9cac7146bc4ea77e1fc858437d2c151e464d5f20",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\schemas\\output.schema.json",
+      "bytes": 3686,
+      "sha256": "d378ed084eb3a10d168d16dcc830d5544ef0add7888115d27c0afcdbf6e4c0cf",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/tests/test_pi_section_extract.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\tests\\test_pi_section_extract.py",
+      "bytes": 5338,
+      "sha256": "4fdeacf43d6cd22957cc27ca5d6699300595c35a9f83220eed32385135c667cf",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/pi_section_extract/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\pi_section_extract\\tool.py",
+      "bytes": 1134,
+      "sha256": "9f2dbddbf75fb23b8fd5ab500a71422e0ecbd24feadace9d60cbd8d097e34227",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\__init__.py",
+      "bytes": 128,
+      "sha256": "da3412431077db6f38efa23c9e732e9e0f2783b83a4f4c2b54a46cbb3f1ea161",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\models.py",
+      "bytes": 2573,
+      "sha256": "af4bda4af82b85ae3ce12e2bea9f8aeee22dec3a79154961d5698b92713e9fdb",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\schemas\\config.schema.json",
+      "bytes": 1910,
+      "sha256": "4f4224bbc984238cf7b6ba5935184c6e1a83127b5b7abb2b4cf860867c983bde",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\schemas\\input.schema.json",
+      "bytes": 10193,
+      "sha256": "221496e64f430f486255f6ceb3dd0f9daa11c1f9aee1e9dafa4ea47c9028bf41",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\schemas\\output.schema.json",
+      "bytes": 2750,
+      "sha256": "fe72d8383960f9c240baf90745165b157f91947637a994c9036dd99792dfc9d2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/tests/test_safety_check.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\tests\\test_safety_check.py",
+      "bytes": 4520,
+      "sha256": "2808d2043eca2d5c724eb58414a16a3b81dc5eb650bafba23ba190ef4372112f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/safety_check/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\safety_check\\tool.py",
+      "bytes": 11036,
+      "sha256": "8cdc39ae2672c95d7c916f023d946b5706e6ec05adb691c4f902d3cb17ae3850",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\README.md",
+      "bytes": 392,
+      "sha256": "f9fa7ee9ab61f51d1335b30d04e20a074a203aed9e235b32a65663b3a8a410fe",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/SOURCE_MAPPING.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\SOURCE_MAPPING.md",
+      "bytes": 1376,
+      "sha256": "80b54b26740494501a936df64e65b573611f9f6fdb2ad61851f9db03a745d6b4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\__init__.py",
+      "bytes": 951,
+      "sha256": "cd67f0a0cc6eaca05ddb958653e312f00af861d4207cb2b186cb4b57f58b81f2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/fixtures/expected_output.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\fixtures\\expected_output.json",
+      "bytes": 109,
+      "sha256": "5ea63288606bf193f67f7988f6bc90d2676911256017900569647ebef21c225c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/fixtures/sample_input.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\fixtures\\sample_input.json",
+      "bytes": 984,
+      "sha256": "74e742c9f202f758170c2c12851f76298ed24434b7ba09e2dde9c54772d10609",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/models.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\models.py",
+      "bytes": 2110,
+      "sha256": "64f4266142a65108b400653d3f4b9b3baf725e3cd73a2aa38b92e1cc93c270c7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/requirements.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\requirements.txt",
+      "bytes": 17,
+      "sha256": "16617bf37cb812d9fedea84ba097473d32f6e1fcbca2d0c5028064acf98816d8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/schemas/config.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\schemas\\config.schema.json",
+      "bytes": 994,
+      "sha256": "f4879db9a8b4289fa16a62b663696e6e7559707d6f3706e7b878c3f2a8a1d3df",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/schemas/input.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\schemas\\input.schema.json",
+      "bytes": 12953,
+      "sha256": "c648e05c207fe7a0e1212f84d1576fe3fc8d93507c1d01327fc8632a949bd7e5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/schemas/output.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\schemas\\output.schema.json",
+      "bytes": 4366,
+      "sha256": "0108c9f5ae02f5a18bd6673aac346cab1f6072e12a2ac30ebb8a76d4ca7c6889",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/tests/test_source_verifier.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\tests\\test_source_verifier.py",
+      "bytes": 9082,
+      "sha256": "204ebb9347dfff88af20fae626da0f7652b0760cc2d990fd5790f53ef779950f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/tool.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\tool.py",
+      "bytes": 13990,
+      "sha256": "53786d6ed7b4bc73fa9d2ada0e0772ce26b862c3fbeda997eb29d2b009b8cd63",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "03_REUSABLE_TOOLS/tools/source_verifier/verifier.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\tools\\source_verifier\\verifier.py",
+      "bytes": 13175,
+      "sha256": "26016c84bb728b1e8cd7e2bc27fdec8e27152fb1b3eadc359792a7370e55a783",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1390,
+      "sha256": "c0d14da8cf3a3680fb8ebd9dde2fa18e119b397aff733dd1130a9ca4d9b36cfa",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "04_DATABASE/backend/src/assets/agent-studio/agent-spec.schema.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\assets\\agent-studio\\agent-spec.schema.json",
+      "bytes": 3728,
+      "sha256": "4b2a5cfdc3829e3a1ff283f3de4685afedd99fc00a662b01c5591ebd08a154de",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/backend/src/assets/agent-studio/tool_registry_seed.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\assets\\agent-studio\\tool_registry_seed.json",
+      "bytes": 186012,
+      "sha256": "f6fc668b43f3ba9e91f2b7f4c26d21cfe4653b27de32c5c499f57cf63ff0879f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/backend/src/db/pg-migrations/200_agent_schema.sql",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\db\\pg-migrations\\200_agent_schema.sql",
+      "bytes": 23933,
+      "sha256": "3ab556b6b54a6fbac98ca6aa65ad3693496b6bb54473ac783eb00fd37e2e25ff",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/backend/src/db/pg-migrations/201_agent_worker_permissions_and_pgtrgm.sql",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\db\\pg-migrations\\201_agent_worker_permissions_and_pgtrgm.sql",
+      "bytes": 2238,
+      "sha256": "0d70136411137c8b96bf0e8ef222f60072ff06d0289b22ec290df9e832d0df2a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/backend/src/db/pg-migrations/202_agent_integrity_hardening.sql",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\db\\pg-migrations\\202_agent_integrity_hardening.sql",
+      "bytes": 1810,
+      "sha256": "58b4432fec7714dfe92dbe8c6ef873446ec433f449ae87d125ab7fdf16f9b335",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/backend/src/db/pg-privileged/agent_worker_role.sql",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\db\\pg-privileged\\agent_worker_role.sql",
+      "bytes": 1565,
+      "sha256": "fdc2c926dc9034fc2512aa460465fec130c63b8d7455bb3ada1ea6ad4f907973",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/python_seed_reference/seed/__init__.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\seed\\__init__.py",
+      "bytes": 58,
+      "sha256": "a84036217b07cac175a538e54c83480cc377f5452c70f552ad65ecbb2876e967",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/python_seed_reference/seed/registry_seed.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\seed\\registry_seed.py",
+      "bytes": 4193,
+      "sha256": "0327a2aab05c1f8d5944d03f91c66802158f0f26a8e6324f74888d21af227e58",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "04_DATABASE/python_seed_reference/seed/tool_registry_seed.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\seed\\tool_registry_seed.json",
+      "bytes": 186012,
+      "sha256": "f6fc668b43f3ba9e91f2b7f4c26d21cfe4653b27de32c5c499f57cf63ff0879f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/Cumulative_Change_Manifest.json",
+      "origin": "generated packaging documentation",
+      "bytes": 24354,
+      "sha256": "d6a3c56d780962987357bf067d0e4137a1eb5e33eafd01e41b570bb484dc6555",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "05_CMS_BACKEND/Protected_Backend_Baseline_SHA256.json",
+      "origin": "generated packaging documentation",
+      "bytes": 139686,
+      "sha256": "7fd5db401ee9f9cfd9baee65184d4e670002acef8f656db95d6e8d871c79aaca",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "05_CMS_BACKEND/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1734,
+      "sha256": "02ecd4666ff9416219ba7eced3095f218cc5e105243d6d62f1c5c430ef971f9d",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/package.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\package.json",
+      "bytes": 3295,
+      "sha256": "94ee5808342f723e4ddf24539a83cb76bfd30869e167141e5c038dddb6117865",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/scripts/verifyAgentMigrations.mts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\scripts\\verifyAgentMigrations.mts",
+      "bytes": 2773,
+      "sha256": "7513b8c623d3a52b503fb4c9e1fcd5dfdba9bbd4244c9a0485919f612a0672d2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/app.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\app.ts",
+      "bytes": 9269,
+      "sha256": "6db875b8dd9d5051e8b72b145d4e71ffbb2f2dc061271502cc474b9a817df765",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/config/env.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\config\\env.ts",
+      "bytes": 23918,
+      "sha256": "b0e0b9b4f6bcec5d789d60e720065f0e0d79ca19d9557379d532ee440ea1e291",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/index.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\index.ts",
+      "bytes": 16453,
+      "sha256": "97764020e34f5affad07b181cd5367df49add33e3e0232681bdf64808b70e277",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/lib/appPaths.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\lib\\appPaths.ts",
+      "bytes": 3478,
+      "sha256": "247b992eb92895814769caf1a357cd902914b4ed5de40c2169103ef249089198",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/mcp/tools.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\mcp\\tools.ts",
+      "bytes": 10021,
+      "sha256": "3b484bf5f4c7dab36b362f5b834e0b2232a6107652af4faa423cbef4de3a4c5e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/admin/reference/pi-documents.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\admin\\reference\\pi-documents.ts",
+      "bytes": 30239,
+      "sha256": "86a1b0b8608ce9f5d5a16eeae4d743d2b3fefb756b3e894a115f844c3a15292f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/agentApprovals.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\agentApprovals.ts",
+      "bytes": 2142,
+      "sha256": "63ee098c471eff2b0127cfe45170636d0c09d008099db336c0b2a2b0a6039350",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/agentJobs.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\agentJobs.ts",
+      "bytes": 7577,
+      "sha256": "83cf3f3fe2e1537d14a41f7eca581ab3d8fac79ea91591afecbe754259f4ba99",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/agentStudio.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\agentStudio.ts",
+      "bytes": 18371,
+      "sha256": "ec466265fcaa1a6f99abef8eadbb2518da847fa3f8fea2667885c0cc3698691a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/auth.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\auth.ts",
+      "bytes": 48474,
+      "sha256": "a41faf506ddf4419cd209bc27be5169a5bea721cad6a88a0968047088e184eae",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/routes/index.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\routes\\index.ts",
+      "bytes": 16894,
+      "sha256": "d857e03bd334ea9ccc147a441b14e19ce437a674500cf269c2cb612953f86d45",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/agentDb.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\agentDb.ts",
+      "bytes": 2617,
+      "sha256": "e73b20ed6d55caf8f30832986614f49165642172febe9b7b0ce935c172a12e49",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/agents.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\agents.ts",
+      "bytes": 14676,
+      "sha256": "dec03d8a9ce67a234fa8bdc59155a56d433126fd23071fe75cad7b9105d479e1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/approvals.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\approvals.ts",
+      "bytes": 9785,
+      "sha256": "8aa7466997f00944b5d787cbb1e7bd715aaad48e017e8fe034f897f0e1820e40",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/artifacts.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\artifacts.ts",
+      "bytes": 1443,
+      "sha256": "ddee7cfc87fdcce2f21ebbe2e680d1c468a382f846e251f200c9abf751bd1cfe",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/bindings.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\bindings.ts",
+      "bytes": 4668,
+      "sha256": "76e8f3ec15099aad5ae1a347136b9e8154dee0d1f469d5112f3a5fbc605d257e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/catalog.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\catalog.ts",
+      "bytes": 1311,
+      "sha256": "76d1d3ca3cd30c12e87081fd545376c68d73ddb38b6391703b7b4800b74de9ed",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/featureBridge.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\featureBridge.ts",
+      "bytes": 438,
+      "sha256": "da03c6eb87eb0e5d003a5462b8d538e55f73201a3255944d60a456536b3bbdf0",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/http.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\http.ts",
+      "bytes": 1070,
+      "sha256": "1c6f85ee8ebffbd0bf3eb96a23bf3bf27b97225d2066ce81a26d2eca9c04f77c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/importers.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\importers.ts",
+      "bytes": 12529,
+      "sha256": "d73cead1cd27ba2ebfbfdbfe6b647eb59b516aeb0fbc01464633578476195774",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/jobs.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\jobs.ts",
+      "bytes": 31950,
+      "sha256": "67833c9e7785e5b08ce36b8adceef348a64edc44559c58c47a4e710d8614263d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/modelsAndPrompts.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\modelsAndPrompts.ts",
+      "bytes": 4189,
+      "sha256": "7bda8d7dd96a993bfa208816d78b504c7206dc32837e9db699248e74141d1209",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/nlGenerator.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\nlGenerator.ts",
+      "bytes": 2057,
+      "sha256": "ee2f918cae138ef073b91903ef79f2d5366660b15d883d31fb17bec452486770",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/observability.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\observability.ts",
+      "bytes": 1552,
+      "sha256": "8298515c62ae24dcf8eb288d69a3aaf3a6deb16ee1333a13e7e7e3691fa51d6a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/outboxDispatcher.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\outboxDispatcher.ts",
+      "bytes": 3037,
+      "sha256": "8c9ba463af31da4ae156e82fcd9127f9edffad10dc80acccb09a501543fa2b9e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/permissions.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\permissions.ts",
+      "bytes": 2310,
+      "sha256": "2bae6b880b5c75893517be18aa0037c6283a2f12e73e59edcce708ebbb96c7e9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/responseConsumer.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\responseConsumer.ts",
+      "bytes": 4067,
+      "sha256": "89438ac77f3c74234f81b2a7dc4a01405bc37b3125c9e1fa9a163dcfc52cccab",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/runtime.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\runtime.ts",
+      "bytes": 1744,
+      "sha256": "83b839cfb76bace936250a5f6d0272b1ae8190b2c1d385e0f623d81f1392876d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/specValidator.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\specValidator.ts",
+      "bytes": 17995,
+      "sha256": "daecc88e3a893161c4f054d427ea143e6f4a6eacf4919e857cf2ff227870318c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/sqsAdapter.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\sqsAdapter.ts",
+      "bytes": 4302,
+      "sha256": "a5d0205941e7830adfcf711ad6a2f3690b329f56861d31868a497980d3a41cd2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/toolSeed.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\toolSeed.ts",
+      "bytes": 3407,
+      "sha256": "48f2b497faeaa87518ac456fdeedec8cab5870caada8adba9803c3a236c66831",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/agentStudio/usage.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\agentStudio\\usage.ts",
+      "bytes": 1439,
+      "sha256": "31201b61747470285cac705586e9f058b31f7d2c4aac9e9e2a29f8dfc9caadb9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/briefGenerator.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\briefGenerator.ts",
+      "bytes": 23270,
+      "sha256": "bc031c813ea850aa8cdeef9d5a1c3e3736c588432edcfd8d585ebc5a48255964",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/crossTenantCopy.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\crossTenantCopy.ts",
+      "bytes": 32220,
+      "sha256": "1f1147703ecf4be1446333704fefce7aa5cd89b9161ad2892733ec55699af977",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/documentBulkUpload.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\documentBulkUpload.ts",
+      "bytes": 76408,
+      "sha256": "20d0eb0a3e79743cb17a3201f8e684b75af592d711d51a40dc08786d5b38e6e1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/documentCopy.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\documentCopy.ts",
+      "bytes": 13631,
+      "sha256": "9fe0bc0adf9f59954eb41f12a092e893d15d6a600839a629cd381e88890e4acb",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/piDocuments.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\piDocuments.ts",
+      "bytes": 2905,
+      "sha256": "9b900643c3c46cbd0a3981ef34c89313423d546c0285d7049cb1e7959204c8e8",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/src/services/storageConfig.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\src\\services\\storageConfig.ts",
+      "bytes": 32309,
+      "sha256": "04c2394014f3e7700151d7f50a7b5f1642bfdb99d14ab8d44e95fe87fde565d1",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/adminAccountAudit.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\adminAccountAudit.test.ts",
+      "bytes": 24282,
+      "sha256": "bcbc45f98e91869dfd38c39279d9d1d3dd84a518e6833cb8025a9a98ddbc628f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentFoundationDb.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentFoundationDb.test.ts",
+      "bytes": 8839,
+      "sha256": "7ccba1f9397e11d3aef85f0bd1d684dd4c58c4cf435fc372092d73e4c3b0c3be",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentStudioC08.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentStudioC08.test.ts",
+      "bytes": 14699,
+      "sha256": "3ba91371f14957622e2efda666b8461f04863347a0b01e71f6a5079902b81ff2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentStudioLifecycle.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentStudioLifecycle.test.ts",
+      "bytes": 34705,
+      "sha256": "121d7031d5d3f612a43b64e19141254c8cef721b2e31d413c3f9856913938994",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentStudioMount.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentStudioMount.test.ts",
+      "bytes": 1950,
+      "sha256": "e35af84ba91ebf7b65d2c66d2bce05be5eafd16113cee082f4204a65439b4b88",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentStudioTriveni.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentStudioTriveni.test.ts",
+      "bytes": 19098,
+      "sha256": "3da2c5c73d317de5ff658008f18ffc8126880c01e9734cd86910e5a5568baa24",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/agentStudioYamlSafety.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\agentStudioYamlSafety.test.ts",
+      "bytes": 640,
+      "sha256": "2f039e1da8959ffcb7a8490421f475d8b65935cae3475a5d7a032aa420456abb",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/audit-log-unit.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\audit-log-unit.test.ts",
+      "bytes": 6765,
+      "sha256": "a6a6bd6690132e5ecfed6be2016d99e7409fa9c61af4e5c78c9c2c0f4cf97550",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/audit-tamper.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\audit-tamper.test.ts",
+      "bytes": 13316,
+      "sha256": "c307482166da30e170dbc1f50885639382ed0f216b3fabbbaab1940ea38d4481",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/claimsHarvestAcceptRoute.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\claimsHarvestAcceptRoute.test.ts",
+      "bytes": 11074,
+      "sha256": "c4b37754f70c9d68ddc0f83c9aaaaeb3e5fef0bcccd49ada8ecb113cae269402",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/claimsHarvestBatchRoute.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\claimsHarvestBatchRoute.test.ts",
+      "bytes": 9415,
+      "sha256": "f2029cd536c97b5a6b584c1cfbde3d04243f57f164dda3c768df6c98bff00e60",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/helpers/pgTestDb.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\helpers\\pgTestDb.ts",
+      "bytes": 5877,
+      "sha256": "a9e0767bc3d83e769eff924b8af3be6c75213b4dc48286fa9af94f27be42caa6",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/pg-migrations.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\pg-migrations.test.ts",
+      "bytes": 1054,
+      "sha256": "f5ba4f4911a6901b2e4196503913b8ee9ef56e542d008e9361eea545aac51194",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/piSectionSplitter.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\piSectionSplitter.test.ts",
+      "bytes": 14824,
+      "sha256": "1f2a865b8fa917e7438163382e1695340cdb8759aa13b3e9b2b464080a512899",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/piSectionsFromPdfRoute.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\piSectionsFromPdfRoute.test.ts",
+      "bytes": 12178,
+      "sha256": "3226775f6aae134048bd23fc7d370ed6c8842722855fff0078402094bdbd6565",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/backend/tests/storageConfig.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tests\\storageConfig.test.ts",
+      "bytes": 8158,
+      "sha256": "de15b0bca49bcd7fec4d7043892c298ce46af70547237588803f5ae5d6910a9b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/backend/build.mjs",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\build.mjs",
+      "bytes": 8848,
+      "sha256": "568cc96c774e85580200368906f113da2c0420110dcb02a1356f7b8f00397a6b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/backend/tsconfig.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\backend\\tsconfig.json",
+      "bytes": 279,
+      "sha256": "d1f7042d4692bcb6783bb027cb00210f8fa9df2e3a99762052f0e41407dd51ff",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/frontend/package.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\package.json",
+      "bytes": 3467,
+      "sha256": "496bc1ef398250e20cb4aa2e0bccbbe70bd4766d2d8a29d9d5015b2d13ed6fd5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/frontend/tsconfig.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\tsconfig.json",
+      "bytes": 536,
+      "sha256": "07e2b5da2b191b2e51ea706bed4b727ae5d52925a5babc044e946911b091439b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/frontend/vite.config.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\vite.config.ts",
+      "bytes": 5917,
+      "sha256": "facc5c6f09e424e86ec1e1b9ed8b3109ee084da52ea5287106ff55f8c1287ff7",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/package.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\package.json",
+      "bytes": 936,
+      "sha256": "3456daee3fd4edddc4b5e0296cad2fc36074512bb9324fc424a6d26a21fb6f15",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/pnpm-workspace.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\pnpm-workspace.yaml",
+      "bytes": 4936,
+      "sha256": "76ad8548a2a721323cfec14c6d145d3327ea8e3c6ba3d52cc2f4638b8f7e60ce",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/tsconfig.base.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\tsconfig.base.json",
+      "bytes": 692,
+      "sha256": "84e50c19fd4ce0c3753ab5eba09b6b9c6cbef8db5459cfc54f1b5965a8a4b7a9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/integration_context/tsconfig.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\tsconfig.json",
+      "bytes": 345,
+      "sha256": "bcf25ea6f332b4f5798084b1163045c37a345139e1fc7241714844d3f7ba80bd",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "05_CMS_BACKEND/pnpm-lock.yaml",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\pnpm-lock.yaml",
+      "bytes": 420417,
+      "sha256": "3e14067b79841ddc10e45e05961ac5ac4f9456f3cca2117a22b4a128480da91e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/C07_ADAPTER_CHANGES.diff",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\C07_ADAPTER_CHANGES.diff",
+      "bytes": 23322,
+      "sha256": "1c94731b2e42b18648f5a52c07bff9ffbfe49ae6a463df6b8f7112ac4a1af839",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\README.md",
+      "bytes": 8031,
+      "sha256": "f7e0a2c642267824b596492c0da787a56f18e3a8e4a51a41a080d673ee344a1e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/patch/src/agent_studio/adapters/aws_clients.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\patch\\src\\agent_studio\\adapters\\aws_clients.py",
+      "bytes": 2298,
+      "sha256": "b345f683e9aab51bd12238f967a67cb9af2514581dee5d9e85fdcfe48c0975b6",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/patch/src/agent_studio/adapters/s3_storage.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\patch\\src\\agent_studio\\adapters\\s3_storage.py",
+      "bytes": 11639,
+      "sha256": "54bde836c425060ab20f696a2c16b2f65e0a8af947e7732db3de3cdd470b64aa",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/patch/src/agent_studio/adapters/sqs_job_queue.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\patch\\src\\agent_studio\\adapters\\sqs_job_queue.py",
+      "bytes": 6603,
+      "sha256": "66ebe9282a192459ebb22ebe22409c921e14f2e422d4bb3df81d0b0367a65c61",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/patch/src/agent_studio/ports/job_queue.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\patch\\src\\agent_studio\\ports\\job_queue.py",
+      "bytes": 1739,
+      "sha256": "6b0a6fc26d3899cf5f03a5182521b9fbd4f3698cdebaa928ece002e0358e42b2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/pytest.ini",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\pytest.ini",
+      "bytes": 109,
+      "sha256": "7672831b342a23c8ba9b67a0d2ad985797365ae45a8d50e52809e2dc6916d686",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/requirements-test.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\requirements-test.txt",
+      "bytes": 82,
+      "sha256": "8371f5bd0af7fbcd41415b34f54ee8b5b7a9ce9ac9d792145f3bcc68c2e7426e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/ruff.toml",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\ruff.toml",
+      "bytes": 87,
+      "sha256": "b93bdb65daeef78defd96931973e13e58f6a0e718d424be649a1db594d9ea32e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/tests/conftest.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\tests\\conftest.py",
+      "bytes": 720,
+      "sha256": "211c8aa429657e3005583435491ce812f0ade77b5ca77d24220e2be84c34decf",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/tests/test_c07_adapters.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\tests\\test_c07_adapters.py",
+      "bytes": 17028,
+      "sha256": "4ca03e4ec20e1924b55991077bdb59a2a0d1429c8c2cfd4e307aa0b46977e6ce",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/upstream/adapters/s3_storage.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\upstream\\adapters\\s3_storage.py",
+      "bytes": 4049,
+      "sha256": "4535a7ccbdd11c0ae04e540740cba084b26a0f2df68d4bc758f5920624481f0e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/upstream/adapters/sqs_job_queue.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\upstream\\adapters\\sqs_job_queue.py",
+      "bytes": 3472,
+      "sha256": "17a716f4196665935afef2d254fadb060b2b5b1b98feeb2b4844b51d7fb475e4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "06_SQS_S3_ADAPTERS/upstream/ports/job_queue.py",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\upstream\\ports\\job_queue.py",
+      "bytes": 1424,
+      "sha256": "8c80b2edb00aef9c33d370d2a9b656fcb25a7f678ad02910e05fb3d0b7521600",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 938,
+      "sha256": "34316e91e8df80c72d652999268e7ea62600bfc794c8495af6693ff249d609d5",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/context/AuthContext.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\context\\AuthContext.tsx",
+      "bytes": 9396,
+      "sha256": "b31fcef97ffb8287ee6a3879997c740766ef6cb5c5712096c54726259f06c8f2",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/PanelState.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\PanelState.tsx",
+      "bytes": 1145,
+      "sha256": "bcf2fd07f804b2d49d96f84f8b0ad8a606d322df79b1c1200e59cf4796399dc5",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/api.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\api.ts",
+      "bytes": 2275,
+      "sha256": "2d0b0e5a02a27d08485479c225f873c8b4a11dd6897a8559994cc60146fdaac3",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/approvals/ApprovalReviewPanel.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\approvals\\ApprovalReviewPanel.tsx",
+      "bytes": 6816,
+      "sha256": "a615490aaee5c08f5efcd251e8eb438e8bda39a69ef8bf1cd3ce1a9a1fe22b1c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/approvals/ApprovalsPanel.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\approvals\\ApprovalsPanel.tsx",
+      "bytes": 2958,
+      "sha256": "685c34653f1767887282ab1b838d2568ad925ffd2334c38e952d168e31da7c5e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/index.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\index.ts",
+      "bytes": 383,
+      "sha256": "7304f8e710e5bcd6bebdac943390f02f8daa4f70726699fb750b079b4e849d7f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/jobs/JobDetailsPanel.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\jobs\\JobDetailsPanel.tsx",
+      "bytes": 8767,
+      "sha256": "0dc67f3e92db743df673868a32e788ada6cc457661fd44c48cfdbd1d1757ea16",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/jobs/JobLogs.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\jobs\\JobLogs.tsx",
+      "bytes": 2368,
+      "sha256": "6af8122150c08dfc0fbecc7ba562eea71d3d571cbfc2a8f95a414de4c849e5fc",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/jobs/JobResults.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\jobs\\JobResults.tsx",
+      "bytes": 3108,
+      "sha256": "66ad62625c01652b1b73054d644b6e4103d3c74099e38bb02ffa0408220fc22e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/jobs/JobSteps.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\jobs\\JobSteps.tsx",
+      "bytes": 1183,
+      "sha256": "5553761c2ceb3777d23c7959712558571912bd46dcb593541649e077a98f764e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/jobs/JobsPanel.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\jobs\\JobsPanel.tsx",
+      "bytes": 8259,
+      "sha256": "a8f1607d761930d5d6ad246eb23c03624592cde119ebd4095ca07b2b8977d38a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/queryKeys.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\queryKeys.ts",
+      "bytes": 847,
+      "sha256": "f5677357c4446e7b389ba6a38f236c53593f60c68b2b5aab9a5115d64aa89f0b",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/review/ReviewImportPanel.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\review\\ReviewImportPanel.tsx",
+      "bytes": 19235,
+      "sha256": "6b7dae64c7c2cdce8d7830ef6d8961b32dd239c53db2e5e0d6dbc367416120ba",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/review/importModel.test.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\review\\importModel.test.ts",
+      "bytes": 5113,
+      "sha256": "291f6e0bc0bd50b0feb28ae3e452a3a2a7636db9ddd274e0c6cc4438042a208e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/review/importModel.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\review\\importModel.ts",
+      "bytes": 6502,
+      "sha256": "83e81838b3e16e595ee42fa2a1ca4a65fa53b1d570a3c93830aa44c5c90c102c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/frontend/src/features/agent-studio/types.ts",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\frontend\\src\\features\\agent-studio\\types.ts",
+      "bytes": 2776,
+      "sha256": "7326ffa0f46c96bbfbfea5c2c3e433e4914f2c60a856efc2a06f4257a3c34b1e",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/README.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\README.md",
+      "bytes": 1035,
+      "sha256": "3b48875b38aa2e64656c33741289929a856aa4825d53e0f20081f304770637c4",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/browser.test.mjs",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\browser.test.mjs",
+      "bytes": 22839,
+      "sha256": "f153533a201f71dfe33832ca814af70688c75cfc608692fdb5664fdf3c445964",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/build.mjs",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\build.mjs",
+      "bytes": 977,
+      "sha256": "8c733ef671b6e47556783adda8ed2a606fc39d380735ffbc31f8ab92a06d85ff",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/entry.tsx",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\entry.tsx",
+      "bytes": 2458,
+      "sha256": "44d068222e70347780536d698af36b226e7224157ec8855d430863c1b30f867f",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/harness.css",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\harness.css",
+      "bytes": 96,
+      "sha256": "fc2784cce8a11193598cc4a47d93fed95a18e65795d39dbb315ba7acb954b194",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "07_CMS_FRONTEND/scratchpad/triveni-ui-harness/index.html",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\scratchpad\\triveni-ui-harness\\index.html",
+      "bytes": 275,
+      "sha256": "2cb792b295e2aa3f3353cfa88d435af0d6f972d6a4275adb020732d535cde730",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/CMS_AGENT_STUDIO_FRONTEND_ANALYSIS.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_STUDIO_FRONTEND_ANALYSIS.md",
+      "bytes": 24847,
+      "sha256": "4bc39eac694fb0e209e13da19a3834f0d89c8e8f5b78bd73baa8faad4a0f969f",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "08_UI_DESIGN/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 907,
+      "sha256": "93cef31f833e2b0f0b6bb55a759d7025d5ef03f12b22ee0dccabb5e30345aebb",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "08_UI_DESIGN/browser_verified/desktop-approval.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\desktop-approval.png",
+      "bytes": 52771,
+      "sha256": "fcf0e5a51d4ecea2eb4dbe41955540151fff50c3a9c6f4bd44a5cbff00d7b366",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/browser_verified/desktop-details.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\desktop-details.png",
+      "bytes": 95529,
+      "sha256": "d5cc9d8df395f8c7de231b0b4407d72739601f6d290ba4c638b0ed56c0708e7c",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/browser_verified/narrow-import.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\narrow-import.png",
+      "bytes": 32402,
+      "sha256": "a4426031ca529c813912849d6c3b59fa641338e224b600e68f50e3794e6ea176",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/browser_verified/narrow-jobs.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\narrow-jobs.png",
+      "bytes": 29952,
+      "sha256": "9ffb50f8d249ec0229dc130ec2f36aa4d642d0f5874c0ac0c9549611ba61d72d",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/browser_verified/narrow-review.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\narrow-review.png",
+      "bytes": 39274,
+      "sha256": "0aacb9bc11523c2456ea517e95bb21082ca7894ec8aa2e46e64d71bcf72c0f61",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "08_UI_DESIGN/conceptual_mockups/Sciagen CMS Agent Studio Designer-2.png",
+      "origin": "C:\\Users\\Chinthala Triveni\\Downloads\\Sciagen CMS Agent Studio Designer-2.png",
+      "bytes": 1674995,
+      "sha256": "49ec8c5896e8d04169896e8032695161f8398d5e9032e9a8df42e8425a337b2a",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "09_INTEGRATION_CONTRACTS/CMS_AGENT_BACKEND_API_HANDOFF.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_BACKEND_API_HANDOFF.md",
+      "bytes": 19302,
+      "sha256": "a29e8b9e4a388dcd9449290362a3256ee53b8a4595b2f6eb419355c25e99d713",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "09_INTEGRATION_CONTRACTS/CMS_AGENT_FRONTEND_HANDOFF.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_FRONTEND_HANDOFF.md",
+      "bytes": 9968,
+      "sha256": "1e601ac3413ecec1400331c93c101856efb07f699cbf46b2e69f58cedc60207e",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "09_INTEGRATION_CONTRACTS/PURSOTHAM_INTEGRATION_CONTRACT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\handoff\\PURSOTHAM_INTEGRATION_CONTRACT.md",
+      "bytes": 8618,
+      "sha256": "b36ca3f7f737b4eced94944b070d0561e8205c57c0223b1ed974e399fda1057c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "09_INTEGRATION_CONTRACTS/Precedence.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1457,
+      "sha256": "7a64d76309c609b65c3273c2fd6ff6d9993dcf03576341b884d91c8e6cf88f72",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "09_INTEGRATION_CONTRACTS/sqs_message_examples.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\handoff\\sqs_message_examples.json",
+      "bytes": 1116,
+      "sha256": "5d71bdadcad13559a6b0ae1aacf658c843a6ad8d532567d55c3ed3d6479a28f9",
+      "treatment": "byte-exact copy"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/01_foundation_tools/CMS_AGENT_FOUNDATION_AND_TOOLS_FINAL_REPORT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\CMS_AGENT_FOUNDATION_AND_TOOLS_FINAL_REPORT.md",
+      "bytes": 23999,
+      "sha256": "064685c3afbf4da8da8b0dcc3fcbcacabbec271329a96b7ccc1fb5c690f1a71c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/01_foundation_tools/CMS_AGENT_INDEPENDENT_ACCEPTANCE_REPORT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\CMS_AGENT_INDEPENDENT_ACCEPTANCE_REPORT.md",
+      "bytes": 40563,
+      "sha256": "3fee1ab02c4fa39ff05b0f665bc6ff2aa8f0e49e0d4c8b973a69301305ee07b9",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/01_foundation_tools/package_verification.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\reports\\package_verification.json",
+      "bytes": 2997,
+      "sha256": "093c75a54076cf11ab2e28f03491bb40c0f1daa40604df92846c8771864f9bd5",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/01_foundation_tools/protection_verification.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\CMS_Agent_Reusable_Tools\\CMS_Agent_Integration_Local\\reports\\protection_verification.json",
+      "bytes": 550,
+      "sha256": "ab69ef99512a64c3f3b0b8fcec259443ba88d1794a708a7f81e7fb69837e2e10",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/CMS_AGENT_BACKEND_IMPLEMENTATION_REPORT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_BACKEND_IMPLEMENTATION_REPORT.md",
+      "bytes": 22565,
+      "sha256": "4e13208e5bb21c045814e06abe009ed9c7cd2e2f57e59316831c456cebac008a",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/actual-migration-runner.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\actual-migration-runner.log",
+      "bytes": 21705,
+      "sha256": "6f4b976dbd050ad28937c189abe3c9a216b54528ee0ed240f83a627918492ee7",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/build-verification.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\build-verification.json",
+      "bytes": 605,
+      "sha256": "282495883ae45ed497eee5cdb4df0144bff6bb2cfb1e814b57af8d800105b5f9",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/build.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\build.log",
+      "bytes": 254,
+      "sha256": "e43057ad3b3c1bb6b73c16f0921a0d4b98c58fd1c1bf672f72726af185018a13",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/final-process-inventory.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\final-process-inventory.json",
+      "bytes": 7000,
+      "sha256": "899b0e0609a35bdec447efb44d63849c842ae8c4c41179ebd3461e4c91a3a310",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/final-targeted-tests.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\final-targeted-tests.log",
+      "bytes": 24468,
+      "sha256": "6cc046ea20f03a170fd4ea1ae900086a553fdbd47a8384a32ad2f05a21686b11",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/shared-asset-parity.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\shared-asset-parity.json",
+      "bytes": 468,
+      "sha256": "19d61ef39f15ca621b20f4b7580fa3e90fcb6dc6037662ce9faf0cc1666835a7",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/source-protection.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\source-protection.json",
+      "bytes": 323,
+      "sha256": "7d0360a7e3f289cd11603d886d814b58d3e46a8805b6388d89baba4b34d231d5",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/02_cms_backend/typecheck.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\agent-backend-recovery\\typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/CMS_AGENT_C07_ADAPTER_REPORT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_C07_ADAPTER_REPORT.md",
+      "bytes": 9545,
+      "sha256": "789842e6f969141e871053f2d6d7d33be35b7f62c4822729381351f5b2bc9b5c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/adapter-tests.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\adapter-tests.log",
+      "bytes": 101,
+      "sha256": "ffc3bee4d39c1c9c83d962778abfc1b0407f086529b8c93fe5075563b64d98af",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/delivery-verification.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\delivery-verification.json",
+      "bytes": 203,
+      "sha256": "90e4f176cbaade099bbd1ea2d552e4cb56dc68cef5b8a7a027c4d0a304412ff0",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/format.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\format.log",
+      "bytes": 27,
+      "sha256": "f57152af69ed696672a20f7a07dc500ce85005053092505a680768f611957e48",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/frontend-comparison.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\frontend-comparison.json",
+      "bytes": 92,
+      "sha256": "3a3a7bdb35974a5bd63e6e7442e07e8683655c21f993654677ed64534ea131ee",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/lint.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\lint.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/provenance.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\provenance.json",
+      "bytes": 1120,
+      "sha256": "e370314307ae0199f4d0a5f8806b8f245e59fb6e3cfb251df0495022d1fc3e23",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/runtime.txt",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\runtime.txt",
+      "bytes": 149,
+      "sha256": "665d1e1c7745707708a1591c9139bf190ad7d791f7778a7b7d77d43c54f43c6d",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/03_c07/source-protection.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\c07_adapter_preparation\\evidence\\source-protection.json",
+      "bytes": 520,
+      "sha256": "37ea33e84ef12631414f3f3977e8719eaa6887ff5f0282a25b8854ec8b40c314",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/CMS_AGENT_TRIVENI_FINAL_IMPLEMENTATION_REPORT.md",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\CMS_AGENT_TRIVENI_FINAL_IMPLEMENTATION_REPORT.md",
+      "bytes": 13456,
+      "sha256": "78f1a4a02f0e32cab35f2cb2444e3c7d86d61e4acc3f8e71a937d777423431d6",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/backend-build.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\backend-build.log",
+      "bytes": 278,
+      "sha256": "bdb92ec8a7057eedeab1e230e7426a2df0604acb4202db43d6c5a9c34b6d2565",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/backend-lifecycle-regression.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\backend-lifecycle-regression.log",
+      "bytes": 3542,
+      "sha256": "aad1250294174d13c8c219751366ebadc9a19ac7cd6f58c7e6bb2e7d7684100d",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/backend-tests.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\backend-tests.log",
+      "bytes": 1512,
+      "sha256": "e9cd9705800f40a4a65e35968116b8eb03fb1701e6b1dbf14db5b51dbcc92b8c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/backend-typecheck.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\backend-typecheck.log",
+      "bytes": 15,
+      "sha256": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/browser-tests.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\browser-tests.log",
+      "bytes": 1599,
+      "sha256": "b73025823769f08210fd06783a3d7922b2f83ecd793c5b06d281bc98c2d98801",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/frontend-build.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\frontend-build.log",
+      "bytes": 2082,
+      "sha256": "7c0ecaa96c36e6151f2fec6d07e57bd944ab53bb6defe6a1595cb27d44fa6b18",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/frontend-contract-tests.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\frontend-contract-tests.log",
+      "bytes": 1120,
+      "sha256": "dd75dc5e0e84c025e6b15e1540c55c9438af3cdf4659b078dc5fb9b3ea71e38b",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/frontend-typecheck.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\frontend-typecheck.log",
+      "bytes": 15,
+      "sha256": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/package-verification.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\package-verification.json",
+      "bytes": 3127,
+      "sha256": "c678646edbf399f2813b2d205365cd62269f5c6327ce1974e83c3e491c82cf2c",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/panel-build.log",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\panel-build.log",
+      "bytes": 811,
+      "sha256": "fa9edcaec3c73a0ca3652e0c211100bfffcc34474b444e1d8a8d1b7f68489b2a",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/preserved-integration-files.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\preserved-integration-files.json",
+      "bytes": 1266,
+      "sha256": "12891b18cefe38f73b9ff476c83f9e6547a17d655e660b3effa8ecf244a71828",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/source-protection.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\source-protection.json",
+      "bytes": 850,
+      "sha256": "61433d0ec9d79db326c5957cf99d08f7f3b3fed64e254c79c2c8cad22031f5a0",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/04_final_independent/test-database.json",
+      "origin": "C:\\Users\\Chinthala Triveni\\Desktop\\CMS_Agent_Backend_Integration\\reports\\triveni-final\\test-database.json",
+      "bytes": 217,
+      "sha256": "e2993fbc0f2e071b65ca4177725043d1a5570ed57aa1243173e1ba85a76339f7",
+      "treatment": "sanitized UTF-8 documentation/evidence"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/Packaging_Source_Protection.json",
+      "origin": "generated packaging documentation",
+      "bytes": 831,
+      "sha256": "0f40e3b2e81aca4d0949d0085ec43590d640adc265ffb485fae29fe200d6c5c5",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/README.md",
+      "origin": "generated packaging documentation",
+      "bytes": 1434,
+      "sha256": "5d0bb4dc339361d033fd8df6070ac2f0c068493d899c88a9ddece3bcfd4ae0bc",
+      "treatment": "generated documentation"
+    },
+    {
+      "path": "10_TEST_EVIDENCE/Sanitization_Record.json",
+      "origin": "generated packaging documentation",
+      "bytes": 1431,
+      "sha256": "a461ed7469b5cec72c7bb06ac91851724f80f7de9623e5a62db3f73cc2fdb5ea",
+      "treatment": "generated documentation"
+    }
+  ]
+}

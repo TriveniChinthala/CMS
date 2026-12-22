@@ -1,0 +1,24 @@
+(node:29128) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ job list applies only supported filters and server pagination (2739.6289ms)
+✔ shows loading, empty, request errors and permission-denied states (1738.3383ms)
+✔ hides forbidden panels and avoids unauthorized requests (466.7578ms)
+✔ details show revision/source, ordered steps, errors and reported usage (1219.7256ms)
+✔ structured logs filter and paginate without invented totals (1055.2852ms)
+✔ standalone output previews independently and download authorization errors are clear (1864.7987ms)
+✔ terminal detail stops polling and unmount removes active polling (1726.7753ms)
+✔ active cancellation stays requested pending worker confirmation (1894.8326ms)
+✔ approval-only review requires password and explicit confirmation, protecting pending mutation (2961.7966ms)
+✔ duplicate approval conflicts refresh task and do not retry decisions (1789.0261ms)
+✔ claims import preserves source ID and reviewed fields, requires count and disables replay (1323.6676ms)
+✔ PI review preserves selected source index and append-only duplicate handling (1326.6146ms)
+✔ waiting approval and blocked results keep final import disabled (713.2275ms)
+✔ narrow viewport contains tables and review forms without page overflow (1454.261ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23138.5005

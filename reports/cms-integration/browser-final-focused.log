@@ -1,0 +1,14 @@
+(node:26112) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ details show revision/source, ordered steps, errors and reported usage (4869.2435ms)
+✔ approval-only review requires password and explicit confirmation, protecting pending mutation (3372.8363ms)
+✔ narrow viewport contains tables and review forms without page overflow (2062.6126ms)
+✔ removes an expired authorized artifact link and permits explicit renewal (1171.4379ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12612.2695

@@ -1,0 +1,31 @@
+node : [config] WARNING: SUPERADMIN_PASSWORD unset â€” using insecure development default. Set SUPERADMIN_PASSWORD 
+before any non-local deployment.
+At line:5 char:1
++ node --import tsx/esm --import ./tests/helpers/loadTestEnv.ts scripts ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([config] WARNIN...cal deployment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(node:18480) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Target PostgreSQL is unavailable; do not run migrations on another major and claim 
+target compatibility.
+
+19 !== 16
+
+    at <anonymous> (C:\Users\Chinthala 
+Triveni\Desktop\CMS_Agent_Backend_Integration\backend\scripts\verifyCmsIntegrationMigrations.mts:20:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 19,
+  expected: 16,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
