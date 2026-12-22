@@ -1,0 +1,27 @@
+{
+  "config": {
+    "model_alias": "default-large",
+    "max_tokens": 2000
+  },
+  "data": {
+    "document_id": "doc-synth-001",
+    "document": {
+      "document_id": "doc-synth-001",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "paragraph",
+              "text": "Novara reduced perennial allergic rhinitis symptoms by 42% in adults aged 18 years and older (p < 0.05).",
+              "page_number": 1
+            }
+          ]
+        }
+      ],
+      "reading_order": ["p1_b1"]
+    }
+  }
+}

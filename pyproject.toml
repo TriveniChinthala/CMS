@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cms-agent"
+version = "0.1.0"
+description = "Independent AI Agent Studio: tools, workflow runtime and agent API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.4,<3",
+  "pyyaml>=6,<7",
+  "jsonschema>=4.20,<5",
+  "pymupdf>=1.26,<2",
+  "tiktoken>=0.7,<1",
+]
+
+[project.optional-dependencies]
+# Added by feature branches; tool developers do not need them.
+infra = ["sqlalchemy>=2,<3", "alembic>=1.13,<2", "psycopg[binary]>=3.2,<4", "boto3>=1.34,<2"]
+llm = ["anthropic>=2,<3"]
+result-checksum = ["rfc8785==0.1.4"]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.23,<2",
+    "httpx>=0.27,<1",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+agent-studio = "agent_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"agent_studio.contracts" = ["agent-spec.schema.json"]
+"agent_studio.tools.pharma.claim_extraction" = ["prompts/*.txt"]
+"agent_studio.tools.pharma.evidence_mapping" = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

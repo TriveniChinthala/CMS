@@ -1,0 +1,45 @@
+id: harvest_claims
+version: 1
+description: Identify claims in a promotional document and map them to reference PI sections.
+inputs:
+  document: DocumentRef
+  reference_sections: list[Section]
+steps:
+  - id: extract
+    tool: pdf.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+
+  - id: normalize
+    tool: document.normalize
+    version: "1.0.0"
+    inputs:
+      document: ${steps.extract.output}
+
+  - id: claims
+    tool: claim.extract
+    version: "1.0.0"
+    inputs:
+      document: ${steps.normalize.output}
+
+  - id: mapping
+    tool: evidence.map
+    version: "1.0.0"
+    inputs:
+      claims: ${steps.claims.output.claims}
+      sections: ${input.reference_sections}
+
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${steps.normalize.output}
+      sections: ${input.reference_sections}
+      claims: ${steps.claims.output.claims}
+      evidence: ${steps.mapping.output}
+
+output:
+  claims: ${steps.claims.output}
+  evidence: ${steps.mapping.output}
+  validation: ${steps.validate.output}

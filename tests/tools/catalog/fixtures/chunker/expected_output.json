@@ -1,0 +1,6 @@
+{
+  "document_id": "doc-synth-001",
+  "total_chunks": 1,
+  "source_blocks_count": 2,
+  "covered_block_ids": ["p1_b1", "p1_b2"]
+}

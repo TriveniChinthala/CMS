@@ -1,0 +1,36 @@
+{
+  "document": {
+    "document_id": "synthetic-pi-001",
+    "page_count": 2,
+    "pages": [
+      {
+        "page_number": 1,
+        "blocks": [
+          {"block_id": "p1_cover", "page_number": 1, "type": "paragraph", "text": "Synthetic example"},
+          {"block_id": "p1_indications", "page_number": 1, "type": "paragraph", "text": "4.1 Indications"},
+          {"block_id": "p1_body", "page_number": 1, "type": "paragraph", "text": "Synthetic text A."},
+          {"block_id": "p1_drop", "page_number": 1, "type": "paragraph", "text": "Discarded normalization fragment"}
+        ]
+      },
+      {
+        "page_number": 2,
+        "blocks": [
+          {"block_id": "p2_footer", "page_number": 2, "type": "footer", "text": "Page 2"},
+          {"block_id": "p2_table", "page_number": 2, "type": "table", "text": "", "table_rows": [["Item", "Value"], ["Sample", "A"]]},
+          {"block_id": "p2_safety", "page_number": 2, "type": "heading", "text": "SAFETY NOTES:\nSynthetic inline text."},
+          {"block_id": "p2_continued", "page_number": 2, "type": "paragraph", "text": "Synthetic continuation B."}
+        ]
+      }
+    ],
+    "reading_order": ["p1_cover", "p1_indications", "p1_body", "p2_continued", "p2_safety", "p2_table", "p2_footer"],
+    "warnings": [{"code": "synthetic_warning", "message": "Fixture warning", "page_number": 1}]
+  },
+  "taxonomy": {
+    "taxonomy_id": "example-pi-taxonomy",
+    "version": "1",
+    "entries": [
+      {"code": "4.1", "title": "Therapeutic indications", "aliases": ["Indications"]},
+      {"code": "4.4", "title": "Special warnings and precautions", "aliases": ["Safety notes"]}
+    ]
+  }
+}

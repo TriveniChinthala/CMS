@@ -1,0 +1,46 @@
+{
+  "input": {
+    "source": {
+      "document_id": "synthetic-harvest-validation",
+      "page_count": 2,
+      "pages": [
+        {"page_number": 1, "blocks": [
+          {"block_id": "promo-display", "type": "paragraph", "page_number": 1, "text": "The fictional demo display changes color."},
+          {"block_id": "promo-footer", "type": "footer", "page_number": 1, "text": "The fictional demo display changes color."},
+          {"block_id": "promo-discarded", "type": "paragraph", "page_number": 1, "text": "The fictional demo display changes color."}
+        ]},
+        {"page_number": 2, "blocks": [
+          {"block_id": "promo-case", "type": "paragraph", "page_number": 2, "text": "The fictional demo includes a carrying case."}
+        ]}
+      ],
+      "reading_order": ["promo-display", "promo-footer", "promo-case"]
+    },
+    "claims": [
+      {"claim_id": "demo-display", "claim_text": "The fictional demo display changes color.", "source_quote": "The fictional demo display changes color.", "page_number": 1, "source_block_ids": ["promo-display"]},
+      {"claim_id": "demo-case", "claim_text": "The fictional demo includes a carrying case.", "source_quote": "The fictional demo includes a carrying case.", "page_number": 2, "source_block_ids": ["promo-case"]}
+    ],
+    "sections": [
+      {"section_id": "pi-display", "title": "Display demonstration", "content": "The fictional display changes color during its demonstration.", "page_start": 9, "page_end": 9, "source_block_ids": ["pi-block-display"]},
+      {"section_id": "pi-handling", "title": "Handling instructions", "content": "The fictional demonstration instructions cover handling only.", "page_start": 10, "page_end": 11, "source_block_ids": ["pi-block-handling"]}
+    ],
+    "evidence": {"results": [
+      {"claim_id": "demo-display", "support_status": "supported", "evidence": [
+        {"section_id": "pi-display", "quote": "The fictional display changes color during its demonstration.", "page_number": 9, "source_block_ids": ["pi-block-display"]}
+      ]},
+      {"claim_id": "demo-case", "support_status": "insufficient_evidence", "evidence": []}
+    ]}
+  },
+  "invalid": {
+    "quote_in_another_claim_block": "The fictional demo includes a carrying case.",
+    "quote_in_another_pi_section": "The fictional demonstration instructions cover handling only.",
+    "unknown_claim_id": "missing-claim",
+    "unknown_section_id": "missing-pi-section",
+    "unknown_block_id": "missing-promo-block",
+    "excluded_block_id": "promo-discarded",
+    "footer_block_id": "promo-footer",
+    "wrong_claim_page": 2,
+    "wrong_pi_page": 1,
+    "wrong_pi_block_id": "promo-display",
+    "empty_quote": "  "
+  }
+}

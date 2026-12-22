@@ -1,0 +1,15 @@
+agent: rich-pdf-candidate
+schema_version: 1
+version: 1
+trigger:
+  type: manual
+  feature: pdf_extraction
+inputs:
+  file: DocumentRef
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "3.0.0"
+    input:
+      document: ${inputs.file}
+outputs: ${extract.output}

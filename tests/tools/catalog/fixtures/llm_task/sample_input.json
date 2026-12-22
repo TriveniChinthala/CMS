@@ -1,0 +1,24 @@
+{
+  "config": {
+    "model_alias": "default-large",
+    "prompt_ref": "summarize-v1",
+    "prompt_registry": {
+      "summarize-v1": "Summarize the supplied text for {{audience}}."
+    },
+    "output_schema": {
+      "type": "object",
+      "required": ["summary", "count"],
+      "properties": {
+        "summary": { "type": "string" },
+        "count": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "max_tokens": 500,
+    "temperature": 0.0
+  },
+  "data": {
+    "data": { "text": "Novara reduced symptoms by 42%." },
+    "variables": { "audience": "medical reviewers" }
+  }
+}

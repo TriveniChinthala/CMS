@@ -1,0 +1,11 @@
+id: storage_fixture
+version: 1
+inputs:
+  document: DocumentRef
+steps:
+  - id: probe
+    tool: test.storage_probe
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+output: ${steps.probe.output}

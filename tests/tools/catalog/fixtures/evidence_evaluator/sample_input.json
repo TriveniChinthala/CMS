@@ -1,0 +1,30 @@
+{
+  "config": {
+    "model_alias": "default-large",
+    "require_verified_pi_version": true
+  },
+  "data": {
+    "claims": [
+      {
+        "claim_id": "c-001",
+        "claim_text": "Novara reduced symptoms by 42% versus placebo.",
+        "claim_type": "efficacy",
+        "product_name": "Novara"
+      }
+    ],
+    "pi_sections": [
+      {
+        "pi_section_id": 14,
+        "pi_document_id": 9,
+        "section_name": "Clinical Studies",
+        "section_code": "14",
+        "pi_version": "3.0",
+        "pi_country_code": "USA",
+        "market_verified": true,
+        "has_content": true,
+        "content": "In Study 1, Novara reduced symptoms by 42% versus placebo over 12 weeks."
+      }
+    ],
+    "known_product_names": ["Novara", "Velora"]
+  }
+}

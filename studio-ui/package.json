@@ -1,0 +1,19 @@
+{
+  "name": "cms-agent-studio-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --env-file-if-exists=.env server.js",
+    "completion-dlq:configure": "node --experimental-sqlite --env-file-if-exists=.env completion-dlq.js configure",
+    "completion-dlq:replay": "node --experimental-sqlite --env-file-if-exists=.env completion-dlq.js replay",
+    "test": "node --experimental-sqlite --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.1189.0",
+    "express": "^5.3.0"
+  }
+}

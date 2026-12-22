@@ -1,0 +1,7 @@
+{
+  "document_id": "doc-synth-001",
+  "claim_count": 1,
+  "claim_type": "efficacy",
+  "source_block_ids": ["p1_b1"],
+  "requires_source_verification": true
+}

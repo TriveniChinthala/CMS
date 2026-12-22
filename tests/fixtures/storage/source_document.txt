@@ -1,0 +1,2 @@
+Synthetic source document for testing the storage port.
+This file contains no production content.

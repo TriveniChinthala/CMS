@@ -1,0 +1,11 @@
+id: pdf_reader_only
+version: 1
+inputs:
+  document: DocumentRef
+steps:
+  - id: extract
+    tool: pdf.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+output: ${steps.extract.output}

@@ -1,0 +1,116 @@
+agent: pdf-claim-review-catalog-test
+schema_version: 1
+version: 1
+description: Isolated composition with synthetic PDF and deterministic provider responses.
+trigger:
+  type: manual
+  feature: catalog_test
+inputs:
+  file: DocumentRef
+  existing_claims: array
+  pi_sections: array
+  optional_check: boolean
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      max_pages: 2
+    input:
+      document: ${inputs.file}
+  - id: chunks
+    type: chunker
+    tool_version: "1.0.0"
+    config:
+      max_tokens: 128
+      overlap_tokens: 16
+    input:
+      document: ${extract.output.document}
+  - id: find
+    type: claim_finder
+    tool_version: "1.0.0"
+    config:
+      max_retries: 0
+    input:
+      document_id: ${chunks.output.document_id}
+      chunks: ${chunks.output.chunks}
+  - id: verify
+    type: source_verifier
+    tool_version: "1.0.0"
+    input:
+      document: ${extract.output.document}
+      claims: ${find.output.claims}
+  - id: evidence
+    type: evidence_evaluator
+    tool_version: "1.0.0"
+    input:
+      claims:
+        - claim_id: ${verify.output.verified[0].claim_id}
+          claim_text: ${verify.output.verified[0].claim_text}
+          claim_type: ${verify.output.verified[0].claim_type}
+          source_quote: ${verify.output.verified[0].source_quote}
+      pi_sections: ${inputs.pi_sections}
+  - id: duplicate
+    type: duplicate_check
+    tool_version: "1.0.0"
+    input:
+      claims:
+        - claim_id: ${verify.output.verified[0].claim_id}
+          claim_text: ${verify.output.verified[0].claim_text}
+          claim_type: ${verify.output.verified[0].claim_type}
+          source_block_ids: ${verify.output.verified[0].source_block_ids}
+      existing_claims: ${inputs.existing_claims}
+  - id: coverage
+    type: coverage_validator
+    tool_version: "1.0.0"
+    input:
+      document_id: ${extract.output.document.document_id}
+      page_count: ${extract.output.total_pages}
+      processed_pages: ${chunks.output.chunks[0].pages}
+  - id: scan
+    type: safety_check
+    tool_version: "1.0.0"
+    config:
+      use_llm_check: false
+    input:
+      document: ${extract.output.document}
+  - id: optional_scan
+    type: safety_check
+    tool_version: "1.0.0"
+    when: ${inputs.optional_check}
+    input:
+      document: ${extract.output.document}
+  - id: review_note
+    type: llm_task
+    tool_version: "1.0.0"
+    config:
+      system_prompt: Return a structured fixture marker for the isolated composition test.
+      output_schema:
+        type: object
+        properties:
+          fixture:
+            type: boolean
+        required: [fixture]
+        additionalProperties: false
+    input:
+      data: ${verify.output.verified}
+  - id: format
+    type: output_formatter
+    tool_version: "1.0.0"
+    input:
+      document_id: ${verify.output.document_id}
+      claims: ${verify.output.verified}
+      flagged_claims: ${verify.output.flagged}
+      evidence_results: ${evidence.output.results}
+      duplicate_results: ${duplicate.output.results}
+      duplicate_conflicts: ${duplicate.output.conflicts}
+      coverage_result: ${coverage.output}
+      safety_result: ${scan.output}
+outputs:
+  verified: ${verify.output.verified}
+  evidence: ${evidence.output.results}
+  duplicate: ${duplicate.output.results}
+  coverage: ${coverage.output}
+  safety: ${scan.output}
+  review_note: ${review_note.output.parsed}
+  formatted: ${format.output}

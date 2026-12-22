@@ -1,0 +1,51 @@
+agent: pi-extraction-canonical-v2
+schema_version: 1
+version: 1
+description: Extract PI sections and retain the PDF evidence for explicit draft review.
+trigger:
+  type: upload
+  feature: pi_section_extraction
+inputs:
+  file: DocumentRef
+  taxonomy: SectionTaxonomy
+  required_section_codes: list[str]
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      ocr: auto
+      max_pages: 200
+      filter_hidden_white_text: true
+      detect_tables: true
+      detect_ambiguities: true
+    input:
+      document: ${inputs.file}
+  - id: sections
+    type: pi_section_extract
+    tool_version: "2.0.0"
+    config:
+      granularity: sub
+      include_remaining: false
+    input:
+      document: ${extract.output.document}
+      layout: ${extract.output.layout}
+      taxonomy: ${inputs.taxonomy}
+outputs:
+  document_id: ${sections.output.document_id}
+  taxonomy_id: ${sections.output.taxonomy_id}
+  taxonomy_version: ${sections.output.taxonomy_version}
+  sections: ${sections.output.sections}
+  unassigned_block_ids: ${sections.output.unassigned_block_ids}
+  warnings: ${sections.output.warnings}
+  source:
+    document: ${extract.output.document}
+    revision: ${inputs.file.version_id}
+    sha256: ${inputs.file.sha256}
+    total_pages: ${extract.output.total_pages}
+    extracted_pages: ${extract.output.extracted_pages}
+    truncated: ${extract.output.truncated}
+  review_policy:
+    taxonomy: ${inputs.taxonomy}
+    required_section_codes: ${inputs.required_section_codes}
+  overall_eligibility: pending

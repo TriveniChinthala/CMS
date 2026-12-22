@@ -1,0 +1,42 @@
+{
+  "config": {
+    "max_tokens": 800,
+    "overlap_tokens": 100
+  },
+  "data": {
+    "document": {
+      "document_id": "doc-synth-001",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "blocks": [
+            {
+              "block_id": "p1_b1",
+              "type": "heading",
+              "text": "1 INDICATIONS AND USAGE",
+              "page_number": 1,
+              "bbox": [45.0, 60.0, 290.0, 78.0],
+              "heading_level": 1,
+              "table_rows": null
+            },
+            {
+              "block_id": "p1_b2",
+              "type": "paragraph",
+              "text": "Novara is indicated for adults with perennial allergic rhinitis. The response rate was 42% for Novara versus 25% for placebo (p < 0.05).",
+              "page_number": 1,
+              "bbox": [45.0, 86.0, 290.0, 128.0],
+              "heading_level": null,
+              "table_rows": null
+            }
+          ]
+        }
+      ],
+      "extractor": { "name": "pymupdf", "version": "1.28.2" },
+      "warnings": [],
+      "reading_order": ["p1_b1", "p1_b2"]
+    }
+  }
+}

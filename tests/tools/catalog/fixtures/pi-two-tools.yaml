@@ -1,0 +1,36 @@
+agent: pi-pdf-to-sections
+schema_version: 1
+version: 1
+description: First configurable workflow fixture executing PDF extraction followed by PI section extraction.
+trigger:
+  type: upload
+  feature: pi_section_extraction
+inputs:
+  file: DocumentRef
+  granularity: string
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "2.0.0"
+    config:
+      ocr: auto
+      max_pages: 200
+      filter_hidden_white_text: true
+      detect_tables: true
+    input:
+      document: ${inputs.file}
+  - id: sections
+    type: pi_section_extract
+    tool_version: "2.0.0"
+    config:
+      granularity: sub
+      include_remaining: false
+      taxonomy_id: us-pi-v1
+      taxonomy_version: "1.0.0"
+    input:
+      document: ${extract.output.document}
+      layout: ${extract.output.layout}
+outputs:
+  document: ${extract.output.document}
+  sections: ${sections.output.sections}
+  warnings: ${sections.output.warnings}

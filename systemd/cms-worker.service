@@ -1,0 +1,32 @@
+# CMS Agent Worker unit (plan Phase 5.3). Install one copy per worker host; run 2+ hosts.
+#
+# Release layout: /opt/cms-agent-worker/venv holds the installed release bundle.
+# /etc/cms-agent-worker/env (mode 0600, owner root) holds the AGENT_STUDIO_SHARED_* settings
+# documented in P14_WORKER_OPERATIONS_HANDOFF.md, including a host-unique
+# AGENT_STUDIO_SHARED_WORKER_ID. Credentials never go in this file or the release bundle.
+#
+# The shared service currently refuses to start outside an authorized isolated fixture
+# (agent_studio/worker/shared_service.py). This unit does not change that guard: production
+# start requires the approved D01/D02 production composition first.
+
+[Unit]
+Description=CMS Agent Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cms-worker
+WorkingDirectory=/opt/cms-agent-worker
+ExecStart=/opt/cms-agent-worker/venv/bin/python -m agent_studio.worker run-shared-worker
+EnvironmentFile=/etc/cms-agent-worker/env
+# SIGTERM stops polling and drains claimed work for AGENT_STUDIO_SHARED_SHUTDOWN_SECONDS
+# (default 30 s). Allow the drain plus the bounded DB/SQS/S3 call timeouts before SIGKILL;
+# a killed process leaves its lease to fenced recovery by another instance.
+KillSignal=SIGTERM
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

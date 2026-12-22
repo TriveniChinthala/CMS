@@ -1,0 +1,26 @@
+{
+  "request": {
+    "model_alias": "fixture-alias",
+    "instructions": "Extract the requested structured fields.",
+    "untrusted_data": "Synthetic text with braces { } and \"quoted text\".",
+    "max_tokens": 400,
+    "output_schema": {
+      "type": "object",
+      "properties": {"label": {"type": "string", "minLength": 1}},
+      "required": ["label"]
+    }
+  },
+  "message": {
+    "id": "msg_fixture",
+    "type": "message",
+    "role": "assistant",
+    "model": "fixture-claude-model",
+    "content": [{"type": "text", "text": "{\"label\":\"synthetic\"}"}],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {"input_tokens": 72, "output_tokens": 15}
+  },
+  "invalid_json": "fixture response with invalid JSON",
+  "array_json": "[\"fixture array\"]",
+  "error": {"type": "error", "error": {"type": "authentication_error", "message": "fixture provider error details"}}
+}

@@ -1,0 +1,36 @@
+{
+  "input": {
+    "claims": [
+      {"claim_id": "demo-display", "claim_text": "The fictional demo display changes color.", "source_quote": "The fictional demo display changes color.", "page_number": 1, "source_block_ids": ["promo-a"]},
+      {"claim_id": "demo-remote", "claim_text": "All fictional demo units accept remote commands.", "source_quote": "All fictional demo units accept remote commands.", "page_number": 1, "source_block_ids": ["promo-b"]},
+      {"claim_id": "demo-inspection", "claim_text": "The fictional demo units never require a manual inspection.", "source_quote": "The fictional demo units never require a manual inspection.", "page_number": 2, "source_block_ids": ["promo-c"]},
+      {"claim_id": "demo-fabricated", "claim_text": "The fictional demo label guarantees ten cycles.", "source_quote": "The fictional demo label guarantees ten cycles.", "page_number": 2, "source_block_ids": ["promo-d"]},
+      {"claim_id": "demo-missing", "claim_text": "The fictional demo includes a carrying case.", "source_quote": "The fictional demo includes a carrying case.", "page_number": 3, "source_block_ids": ["promo-e"]}
+    ],
+    "sections": [
+      {"section_id": "pi-display", "title": "Fictional display demonstration", "content": "The fictional demo display changes color.", "page_start": 4, "page_end": 4, "source_block_ids": ["pi-block-a"]},
+      {"section_id": "pi-conditions", "title": "Fictional demonstration conditions", "content": "Only the demonstration unit accepts remote commands.\n\nThe fictional demo units require a manual inspection.", "page_start": 5, "page_end": 6, "source_block_ids": ["pi-block-b", "pi-block-c"]},
+      {"section_id": "pi-empty", "title": "Empty reference section", "content": "", "page_start": 7, "page_end": 7, "source_block_ids": []}
+    ]
+  },
+  "model_responses": [
+    {"support_status": "supported", "evidence": [
+      {"section_id": "pi-display", "quote": "The fictional demo display changes color."},
+      {"section_id": "pi-display", "quote": "The fictional demo display changes color."}
+    ], "qualifier_notes": []},
+    {"support_status": "partially_supported", "evidence": [
+      {"section_id": "pi-conditions", "quote": "Only the demonstration unit accepts remote commands."}
+    ], "qualifier_notes": ["The source limits remote commands to the demonstration unit."]},
+    {"support_status": "conflicting", "evidence": [
+      {"section_id": "pi-conditions", "quote": "The fictional demo units require a manual inspection."}
+    ], "qualifier_notes": []},
+    {"support_status": "supported", "evidence": [
+      {"section_id": "unknown-section", "quote": "The fictional demo label guarantees ten cycles."},
+      {"section_id": "pi-display", "quote": "The fictional demo display lasts ten cycles."},
+      {"section_id": "pi-display", "quote": "The fictional demo display changes color."}
+    ], "qualifier_notes": ["The source guarantees ten cycles."]},
+    {"support_status": "insufficient_evidence", "evidence": [], "qualifier_notes": []}
+  ],
+  "invalid_response": {"verdict": "supported"},
+  "uncited_response": {"support_status": "unsupported", "evidence": [], "qualifier_notes": []}
+}

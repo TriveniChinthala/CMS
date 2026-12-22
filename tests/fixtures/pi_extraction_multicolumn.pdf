@@ -1,0 +1,145 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Synthetic two-column PI layout) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Length 1021
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 42 733 Tm (Synthetic prescribing information layout for checking reading order and provenance across two columns.) Tj T* ET
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 669 Tm (4.1 INDICATIONS) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 334 669 Tm (Right column continues section 4.1.) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 42 641 Tm (Left column starts section 4.1.) Tj T* ET
+.7 w
+n 334 589 218 36 re S
+n 440 625 m 440 589 l S
+n 334 607 m 552 607 l S
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 340 613 Tm (Marker) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 446 613 Tm (Value) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 340 595 Tm (P1 RIGHT) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 446 595 Tm (Synthetic) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 42 607 Tm (Left column ends section 4.1.) Tj T* ET
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 334 568 Tm (4.4 SAFETY NOTES) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 334 542 Tm (Right column starts section 4.4.) Tj T* ET
+ 
+endstream
+endobj
+10 0 obj
+<<
+/Length 792
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 42 717 Tm (Left column continues section 4.4.) Tj T* ET
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 334 717 Tm (4.8 UNDESIRABLE EFFECTS) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 334 693 Tm (Right column starts section 4.8.) Tj T* ET
+.7 w
+n 42 643 218 36 re S
+n 148 679 m 148 643 l S
+n 42 661 m 260 661 l S
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 667 Tm (Marker) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 154 667 Tm (Value) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 649 Tm (P2 LEFT) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 154 649 Tm (Synthetic) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 334 651 Tm (Right column ends section 4.8.) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 42 618 Tm (Left column ends section 4.4.) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000708 00000 n 
+0000000776 00000 n 
+0000001059 00000 n 
+0000001124 00000 n 
+0000002196 00000 n 
+trailer
+<<
+/ID 
+[<94d77005bea2067c7c22cab4a9addd81><94d77005bea2067c7c22cab4a9addd81>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
+>>
+startxref
+3039
+%%EOF

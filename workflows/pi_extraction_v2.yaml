@@ -1,0 +1,41 @@
+id: pi_extraction
+version: 2
+description: Extract and validate PI sections from a PDF and check required section coverage.
+inputs:
+  document: DocumentRef
+  taxonomy: SectionTaxonomy
+  required_section_codes: list[str]
+steps:
+  - id: extract
+    tool: pdf.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+  - id: normalize
+    tool: document.normalize
+    version: "1.0.0"
+    inputs:
+      document: ${steps.extract.output}
+  - id: sections
+    tool: section.extract
+    version: "1.0.0"
+    inputs:
+      document: ${steps.normalize.output}
+      taxonomy: ${input.taxonomy}
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${steps.normalize.output}
+      sections: ${steps.sections.output.sections}
+  - id: coverage
+    tool: coverage.validate
+    version: "1.0.0"
+    inputs:
+      extraction: ${steps.sections.output}
+      taxonomy: ${input.taxonomy}
+      required_codes: ${input.required_section_codes}
+output:
+  sections: ${steps.sections.output}
+  validation: ${steps.validate.output}
+  coverage: ${steps.coverage.output}

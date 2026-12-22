@@ -1,0 +1,19 @@
+id: two_step_stub
+version: 1
+description: Exercise the workflow runner in a local queue with two deterministic tools.
+inputs:
+  text: str
+steps:
+  - id: clean
+    tool: stub.clean_text
+    version: "1.0.0"
+    inputs:
+      text: ${input.text}
+  - id: count
+    tool: stub.count_words
+    version: "1.0.0"
+    inputs:
+      text: ${steps.clean.output.text}
+output:
+  text: ${steps.clean.output.text}
+  word_count: ${steps.count.output.word_count}

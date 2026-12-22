@@ -1,0 +1,56 @@
+agent: harvest-claims-candidate
+schema_version: 1
+version: 1
+description: Multi-attachment Harvest review draft with source and PI provenance.
+trigger:
+  type: manual
+  feature: harvest_claims
+inputs:
+  documents: array
+  context: object
+steps:
+  - id: read
+    type: harvest_read_documents
+    tool_version: "0.1.0"
+    config:
+      reader:
+        max_pages: 40
+        detect_tables: true
+    input:
+      documents: ${inputs.documents}
+      scope: ${inputs.context}
+  - id: ground
+    type: harvest_ground_claims
+    tool_version: "0.1.0"
+    config:
+      chunker:
+        max_tokens: 800
+        overlap_tokens: 100
+      finder:
+        max_chunk_tokens: 1500
+        max_retries: 2
+    input: ${read.output}
+  - id: evidence
+    type: evidence_evaluator
+    tool_version: "1.0.0"
+    input:
+      claims: ${ground.output.evidence_claims}
+      brand_id: ${ground.output.scope.brand_id}
+      pi_document_id: ${ground.output.scope.selected_pi.reference_id}
+      pi_sections: ${ground.output.pi_sections}
+      known_product_names: ${ground.output.scope.known_product_names}
+  - id: duplicates
+    type: duplicate_check
+    tool_version: "1.0.0"
+    input:
+      claims: ${ground.output.duplicate_claims}
+      brand_id: ${ground.output.scope.brand_id}
+      molecule_id: ${ground.output.scope.molecule_id}
+  - id: review
+    type: harvest_review_drafts
+    tool_version: "0.1.0"
+    input:
+      grounding: ${ground.output}
+      evidence: ${evidence.output}
+      duplicates: ${duplicates.output}
+outputs: ${review.output}

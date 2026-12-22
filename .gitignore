@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+local_data/
+artifacts/
+samples/
+*.log
+.idea/
+.vscode/
+studio-ui/node_modules/

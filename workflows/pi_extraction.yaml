@@ -1,0 +1,36 @@
+id: pi_extraction
+version: 1
+description: Extract structured PI sections from a PI document.
+inputs:
+  document: DocumentRef
+  taxonomy: SectionTaxonomy
+steps:
+  - id: extract
+    tool: pdf.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+
+  - id: normalize
+    tool: document.normalize
+    version: "1.0.0"
+    inputs:
+      document: ${steps.extract.output}
+
+  - id: sections
+    tool: section.extract
+    version: "1.0.0"
+    inputs:
+      document: ${steps.normalize.output}
+      taxonomy: ${input.taxonomy}
+
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${steps.normalize.output}
+      sections: ${steps.sections.output.sections}
+
+output:
+  sections: ${steps.sections.output}
+  validation: ${steps.validate.output}

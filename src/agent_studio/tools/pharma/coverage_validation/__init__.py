@@ -1,0 +1,1 @@
+"""PI section coverage validation."""

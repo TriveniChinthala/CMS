@@ -1,0 +1,9 @@
+{
+  "bucket": "synthetic-harvest-bucket",
+  "prefix": "harvest-test/",
+  "document": {
+    "document_id": "synthetic-harvest-pdf",
+    "object_key": "harvest-test/documents/harvest_promotional.pdf",
+    "version_id": "fixture-pdf-version"
+  }
+}

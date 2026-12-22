@@ -1,0 +1,44 @@
+{
+  "input": {
+    "document": {
+      "document_id": "synthetic-harvest-001",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "blocks": [
+            {"block_id": "promo-one", "page_number": 1, "type": "paragraph", "text": "In the fictional demonstration, Sample A changed color. Sample A was faster than the cardboard control."},
+            {"block_id": "discarded", "page_number": 1, "type": "paragraph", "text": "Excluded source fragment."},
+            {"block_id": "running-footer", "page_number": 1, "type": "footer", "text": "Footer text must stay out of the request."}
+          ]
+        },
+        {
+          "page_number": 2,
+          "blocks": [
+            {"block_id": "promo-two", "page_number": 2, "type": "paragraph", "text": "The fictional prototype was used once in the demonstration."},
+            {"block_id": "long-excerpt", "page_number": 2, "type": "paragraph", "text": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789Overlapping sample. 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"}
+          ]
+        }
+      ],
+      "reading_order": ["promo-one", "running-footer", "promo-two"],
+      "warnings": [{"code": "fixture_warning", "message": "Synthetic document fixture"}]
+    }
+  },
+  "model_responses": [
+    {"claims": [
+      {"source_block_id": "promo-one", "source_quote": "Sample A was faster than the cardboard control.", "claim_type": "comparative"},
+      {"source_block_id": "promo-one", "source_quote": "In the fictional demonstration, Sample A changed color.", "claim_type": "other"},
+      {"source_block_id": "promo-one", "source_quote": "In the fictional demonstration, Sample A changed color.", "claim_type": "other"},
+      {"source_block_id": "running-footer", "source_quote": "Footer text must stay out of the request.", "claim_type": "other"},
+      {"source_block_id": "discarded", "source_quote": "Excluded source fragment.", "claim_type": "other"},
+      {"source_block_id": "unknown-block", "source_quote": "In the fictional demonstration, Sample A changed color.", "claim_type": "other"},
+      {"source_block_id": "promo-two", "source_quote": "The fictional prototype was used once in the demonstration.", "claim_type": "other"}
+    ]},
+    {"claims": [
+      {"source_block_id": "promo-two", "source_quote": "The fictional prototype was used once in the demonstration.", "claim_type": "other"},
+      {"source_block_id": "promo-two", "source_quote": "The fictional prototype was used twice.", "claim_type": "other"}
+    ]}
+  ],
+  "invalid_response": {"claims": [{"source_block_id": "promo-one"}]},
+  "overlap_candidate": {"source_block_id": "long-excerpt", "source_quote": "Overlapping sample.", "claim_type": "other"}
+}

@@ -1,0 +1,23 @@
+{
+  "config": {},
+  "data": {
+    "claims": [
+      {
+        "claim_id": "c-001",
+        "claim_text": "Novara is administered subcutaneously at a maintenance dose of 0.8 mL.",
+        "claim_type": "safety",
+        "brand_id": 1
+      }
+    ],
+    "existing_claims": [
+      {
+        "id": 101,
+        "claim_text": "NOVARA® is administered subcutaneously at a maintenance dose of 0.8 ml",
+        "claim_type": "safety",
+        "approval_status": "approved",
+        "tenant_id": 1,
+        "brand_id": 1
+      }
+    ]
+  }
+}

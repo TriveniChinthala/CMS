@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Agent Studio</span></div>
+    <button class="button new-workflow" id="new-workflow"><span aria-hidden="true">＋</span> New workflow</button>
+    <nav aria-label="Workspace">
+      <button class="nav-item current" data-view="builder" aria-current="page"><span aria-hidden="true">◇</span> Workflow builder</button>
+      <button class="nav-item" data-view="runs"><span aria-hidden="true">◷</span> Runs</button>
+    </nav>
+    <div class="rail-workflows">
+      <h2>WORKFLOWS</h2>
+      <button class="nav-item selected-workflow" id="active-workflow"><span aria-hidden="true">▧</span><span id="rail-title">PI section review</span></button>
+      <button class="nav-item secondary" data-open="load-dialog"><span aria-hidden="true">↗</span> Open published version</button>
+    </div>
+    <div class="connection"><span class="connection-dot" id="connection-dot"></span><span id="connection-label">Connecting to API</span><button type="button" class="icon-button" id="reconnect" aria-label="Refresh tool catalog" title="Refresh tool catalog">↻</button></div>
+  </aside>
+
+  <main class="workspace">
+    <header class="workspace-bar">
+      <div class="path-label"><span>Workspace</span><span aria-hidden="true">/</span><strong id="view-title">Workflow builder</strong></div>
+      <div class="bar-actions" id="builder-actions">
+        <button type="button" class="button" id="validate"><span aria-hidden="true">✓</span> Validate</button>
+        <button type="button" class="button" id="publish">Publish version</button>
+        <button type="button" class="button primary" id="open-run"><span aria-hidden="true">▷</span> Run workflow</button>
+      </div>
+    </header>
+
+    <div class="builder-layout" id="builder-view">
+      <section class="editor" aria-label="Workflow editor">
+        <div class="editor-heading">
+          <div class="workflow-labels"><span class="workflow-state" id="workflow-state"><i></i> Draft</span><span class="version-label" id="version-label">v1</span></div>
+          <h1 id="workflow-title">PI section review</h1>
+          <p id="workflow-description">Extract and validate PI sections from an existing normalized document.</p>
+        </div>
+
+        <section class="canvas" aria-label="Workflow steps">
+          <div class="canvas-bar"><div><span class="diagram-icon" aria-hidden="true">◇</span> Workflow canvas</div><span id="step-count">2 steps</span></div>
+          <ol class="flow" id="flow"></ol>
+          <button type="button" class="add-step" id="choose-tool"><span aria-hidden="true">＋</span> Add a step</button>
+        </section>
+
+        <section class="definition" aria-label="Workflow configuration">
+          <div class="definition-bar">
+            <div class="definition-tabs" aria-label="Configuration section">
+              <button type="button" class="tab active" data-settings="general" aria-pressed="true">Workflow settings</button>
+              <button type="button" class="tab" data-settings="inputs" aria-pressed="false">Inputs</button>
+              <button type="button" class="tab" data-settings="output" aria-pressed="false">Output</button>
+            </div>
+            <button type="button" class="text-button" data-open="json-dialog">{ } Edit JSON</button>
+          </div>
+          <div id="settings-panel" class="settings-panel"></div>
+        </section>
+      </section>
+
+      <aside class="inspector" aria-label="Tool library and step configuration">
+        <div id="library">
+          <div class="panel-heading"><h2>Tool library</h2><p>Add a registered tool to your workflow.</p></div>
+          <div class="search"><label for="tool-search" class="visually-hidden">Search tools</label><span aria-hidden="true">⌕</span><input type="search" id="tool-search" placeholder="Search tools"></div>
+          <div class="tool-list" id="tool-list"></div>
+        </div>
+        <div id="step-inspector" hidden></div>
+      </aside>
+    </div>
+
+    <section class="runs" id="runs-view" hidden>
+      <div class="runs-heading"><div><h1>Runs</h1><p>Check the status and results of workflow jobs.</p></div><button type="button" class="button" data-open="job-dialog">Open a job</button></div>
+      <div class="run-layout"><div class="run-list" id="run-list"></div><section class="run-details" id="run-details" aria-label="Selected run"></section></div>
+    </section>
+  </main>
+
+  <div class="notice" id="notice" hidden><p id="notice-message" role="status" aria-live="polite"></p><button type="button" class="icon-button" id="dismiss-notice" aria-label="Dismiss notification">×</button></div>
+
+  <dialog id="load-dialog" aria-labelledby="load-heading"><form id="load-form">
+    <div class="dialog-heading"><h2 id="load-heading">Open published version</h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+    <p>Load an existing workflow by ID and version. This replaces the current editor contents.</p>
+    <label>Workflow ID<input name="id" required maxlength="128" pattern="[a-z][a-z0-9_]*" placeholder="pi_section_review"></label>
+    <label>Version<input name="version" type="number" min="1" max="2147483647" value="1" required></label>
+    <p class="form-error" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Open version</button></div>
+  </form></dialog>
+
+  <dialog id="json-dialog" aria-labelledby="json-heading"><form id="json-form">
+    <div class="dialog-heading"><h2 id="json-heading">Workflow JSON</h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+    <label>Definition<textarea name="definition" class="code large-code" spellcheck="false" required></textarea></label>
+    <p class="form-error" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Apply definition</button></div>
+  </form></dialog>
+
+  <dialog id="run-dialog" aria-labelledby="run-heading"><form id="run-form">
+    <div class="dialog-heading"><h2 id="run-heading">Run workflow</h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+    <p id="run-target"></p><p id="run-input-hint" class="muted"></p>
+    <label>Run inputs JSON<textarea class="code" name="inputs" spellcheck="false" required></textarea></label>
+    <label class="file-label">Load inputs from a JSON file<input type="file" id="inputs-file" accept=".json,application/json"></label>
+    <p class="form-error" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Queue run</button></div>
+  </form></dialog>
+
+  <dialog id="job-dialog" aria-labelledby="job-heading"><form id="job-form">
+    <div class="dialog-heading"><h2 id="job-heading">Open a job</h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+    <label>Job ID<input name="id" required placeholder="Job UUID" autocomplete="off"></label>
+    <p class="form-error" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Open job</button></div>
+  </form></dialog>
+</body>
+</html>

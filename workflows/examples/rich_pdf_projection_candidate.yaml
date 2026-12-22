@@ -1,0 +1,21 @@
+agent: rich-pdf-projection-candidate
+schema_version: 1
+version: 1
+trigger:
+  type: manual
+  feature: pdf_extraction
+inputs:
+  file: DocumentRef
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "3.0.0"
+    input:
+      document: ${inputs.file}
+  - id: project
+    type: rich_pdf_project
+    tool_version: "0.1.0"
+    input: ${extract.output}
+outputs:
+  rich: ${extract.output}
+  normalized: ${project.output}

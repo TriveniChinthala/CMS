@@ -1,0 +1,31 @@
+id: pi_from_normalized
+version: 2
+description: Extract PI sections and check their boundaries and required section coverage.
+inputs:
+  document: NormalizedDocument
+  taxonomy: SectionTaxonomy
+  required_section_codes: list[str]
+steps:
+  - id: sections
+    tool: section.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+      taxonomy: ${input.taxonomy}
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${input.document}
+      sections: ${steps.sections.output.sections}
+  - id: coverage
+    tool: coverage.validate
+    version: "1.0.0"
+    inputs:
+      extraction: ${steps.sections.output}
+      taxonomy: ${input.taxonomy}
+      required_codes: ${input.required_section_codes}
+output:
+  sections: ${steps.sections.output}
+  validation: ${steps.validate.output}
+  coverage: ${steps.coverage.output}

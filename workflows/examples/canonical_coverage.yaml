@@ -1,0 +1,26 @@
+agent: canonical-coverage
+schema_version: 1
+version: 1
+trigger:
+  type: manual
+  feature: coverage_validation
+inputs:
+  page_count: integer
+  processed_pages: array
+steps:
+  - id: audit
+    type: coverage_validator
+    tool_version: "1.0.0"
+    input:
+      page_count: ${inputs.page_count}
+      processed_pages: ${inputs.processed_pages}
+  - id: verify
+    type: coverage_validator
+    tool_version: "1.0.0"
+    input:
+      page_count: ${inputs.page_count}
+      expected_pages: ${audit.output.expected_pages}
+      processed_pages: ${audit.output.processed_pages}
+outputs:
+  first_expected_page: ${audit.output.expected_pages[0]}
+  coverage: ${verify.output}

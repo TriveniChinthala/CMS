@@ -1,0 +1,30 @@
+id: harvest_from_normalized
+version: 1
+description: Extract, map, and validate claims from an existing normalized document.
+inputs:
+  document: NormalizedDocument
+  reference_sections: list[Section]
+steps:
+  - id: claims
+    tool: claim.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+  - id: mapping
+    tool: evidence.map
+    version: "1.0.0"
+    inputs:
+      claims: ${steps.claims.output.claims}
+      sections: ${input.reference_sections}
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${input.document}
+      sections: ${input.reference_sections}
+      claims: ${steps.claims.output.claims}
+      evidence: ${steps.mapping.output}
+output:
+  claims: ${steps.claims.output}
+  evidence: ${steps.mapping.output}
+  validation: ${steps.validate.output}

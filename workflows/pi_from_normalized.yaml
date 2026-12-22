@@ -1,0 +1,22 @@
+id: pi_from_normalized
+version: 1
+description: Extract and validate PI sections from an existing normalized document.
+inputs:
+  document: NormalizedDocument
+  taxonomy: SectionTaxonomy
+steps:
+  - id: sections
+    tool: section.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+      taxonomy: ${input.taxonomy}
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${input.document}
+      sections: ${steps.sections.output.sections}
+output:
+  sections: ${steps.sections.output}
+  validation: ${steps.validate.output}

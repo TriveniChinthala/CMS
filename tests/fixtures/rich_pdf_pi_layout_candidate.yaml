@@ -1,0 +1,48 @@
+agent: rich-pdf-pi-layout-candidate
+schema_version: 1
+version: 1
+trigger:
+  type: manual
+  feature: pi_extraction
+inputs:
+  file: DocumentRef
+  taxonomy: SectionTaxonomy
+  required_section_codes: list[str]
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "3.1.0"
+    input:
+      document: ${inputs.file}
+  - id: project
+    type: rich_pdf_project_pi
+    tool_version: "0.1.0"
+    input: ${extract.output}
+  - id: sections
+    type: pi_layout_probe
+    tool_version: "0.1.0"
+    config:
+      granularity: sub
+    input:
+      document: ${project.output.document}
+      layout: ${project.output.layout}
+      taxonomy: ${inputs.taxonomy}
+  - id: validate
+    type: pi_validation_probe
+    tool_version: "0.1.0"
+    input:
+      source: ${project.output.document}
+      sections: ${sections.output.sections}
+  - id: coverage
+    type: pi_coverage_probe
+    tool_version: "0.1.0"
+    input:
+      extraction: ${sections.output}
+      taxonomy: ${inputs.taxonomy}
+      required_codes: ${inputs.required_section_codes}
+outputs:
+  rich: ${extract.output.rich}
+  projection: ${project.output}
+  sections: ${sections.output}
+  validation: ${validate.output}
+  coverage: ${coverage.output}

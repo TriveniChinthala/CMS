@@ -1,0 +1,36 @@
+id: harvest_from_normalized
+version: 2
+description: Extract claims, flag repeated quotes, and validate evidence from an existing normalized document.
+inputs:
+  document: NormalizedDocument
+  reference_sections: list[Section]
+steps:
+  - id: claims
+    tool: claim.extract
+    version: "1.0.0"
+    inputs:
+      document: ${input.document}
+  - id: duplicates
+    tool: duplicate.check
+    version: "1.0.0"
+    inputs:
+      claims: ${steps.claims.output.claims}
+  - id: mapping
+    tool: evidence.map
+    version: "1.0.0"
+    inputs:
+      claims: ${steps.claims.output.claims}
+      sections: ${input.reference_sections}
+  - id: validate
+    tool: output.validate
+    version: "1.0.0"
+    inputs:
+      source: ${input.document}
+      sections: ${input.reference_sections}
+      claims: ${steps.claims.output.claims}
+      evidence: ${steps.mapping.output}
+output:
+  claims: ${steps.claims.output}
+  duplicates: ${steps.duplicates.output}
+  evidence: ${steps.mapping.output}
+  validation: ${steps.validate.output}

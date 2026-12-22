@@ -1,0 +1,32 @@
+agent: rich-pdf-pi-candidate
+schema_version: 1
+version: 1
+trigger:
+  type: manual
+  feature: pi_extraction
+inputs:
+  file: DocumentRef
+  taxonomy: SectionTaxonomy
+steps:
+  - id: extract
+    type: pdf_extract
+    tool_version: "3.0.0"
+    input:
+      document: ${inputs.file}
+  - id: project
+    type: rich_pdf_project
+    tool_version: "0.1.0"
+    input: ${extract.output}
+  - id: sections
+    type: pi_layout_probe
+    tool_version: "0.1.0"
+    config:
+      granularity: sub
+    input:
+      document: ${project.output.document}
+      layout: ${project.output.layout}
+      taxonomy: ${inputs.taxonomy}
+outputs:
+  rich: ${extract.output}
+  normalized: ${project.output}
+  sections: ${sections.output}

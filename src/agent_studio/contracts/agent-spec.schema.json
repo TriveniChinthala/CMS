@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sciagen.ai/schemas/cms-agent-spec.v1.schema.json",
+  "title": "CMS Agent Studio Workflow Specification",
+  "description": "Canonical structural JSON Schema for Agent Studio YAML definitions. Semantic rules (unique step IDs, backward-only ${...} references, registered tool types, safe AST-only `when` grammar) are enforced separately by runtime/API semantic validators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent", "schema_version", "version", "trigger", "inputs", "steps", "outputs"],
+  "properties": {
+    "agent": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,127}$",
+      "description": "Unique agent slug in kebab-case."
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Spec format version."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647,
+      "description": "Immutable published version of this agent."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "feature"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["upload", "manual", "api", "schedule", "event"]
+        },
+        "feature": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,127}$"
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "schedule" } } },
+          "then": { "required": ["schedule"] }
+        }
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "pdf",
+          "string",
+          "integer",
+          "number",
+          "boolean",
+          "DocumentRef",
+          "NormalizedDocument",
+          "SectionTaxonomy",
+          "list[Section]",
+          "list[str]",
+          "object",
+          "array"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "not": { "const": "inputs" },
+            "description": "Unique step identifier (snake_case; cannot be 'inputs')."
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Registered snake_case tool name."
+          },
+          "tool_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "description": "Exact semver version of the registered tool."
+          },
+          "config": {
+            "type": "object",
+            "default": {}
+          },
+          "input": {
+            "description": "Input mapping or ${...} reference passed to the tool."
+          },
+          "when": {
+            "oneOf": [
+              { "type": "boolean" },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{.+\\}$"
+              }
+            ],
+            "description": "Optional boolean or safe AST ${...} condition."
+          },
+          "for_each": {
+            "type": "string",
+            "pattern": "^\\$\\{.+\\}$",
+            "description": "Optional array reference iterated sequentially when type is 'for_each'."
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Ordered child tool steps executed sequentially per item in a 'for_each' group (no nested for_each).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "type"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": { "const": "inputs" } },
+                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": { "const": "for_each" } },
+                "tool_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+                "config": { "type": "object", "default": {} },
+                "input": {},
+                "when": {
+                  "oneOf": [
+                    { "type": "boolean" },
+                    { "type": "string", "pattern": "^\\$\\{.+\\}$" }
+                  ]
+                }
+              }
+            }
+          },
+          "output": {
+            "description": "Output reference or mapping emitted per item by a 'for_each' group."
+          },
+          "on_error": {
+            "type": "string",
+            "enum": ["fail", "skip_item"],
+            "default": "fail",
+            "description": "Error policy for a 'for_each' group: abort job ('fail') or record failure and continue ('skip_item')."
+          }
+        }
+      }
+    },
+    "outputs": {
+      "description": "Output reference or mapping exposed to the CMS Review UI."
+    }
+  }
+}

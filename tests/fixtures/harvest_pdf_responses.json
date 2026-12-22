@@ -1,0 +1,16 @@
+{
+  "extraction": [
+    {"claims": [
+      {"source_block_id": "p1_b1", "source_quote": "The fictional demo display changes color.", "claim_type": "other"}
+    ]},
+    {"claims": [
+      {"source_block_id": "p2_b1", "source_quote": "The fictional demo includes a carrying case.", "claim_type": "other"}
+    ]}
+  ],
+  "mapping": [
+    {"support_status": "supported", "evidence": [
+      {"section_id": "pi-display", "quote": "The fictional display changes color during its demonstration."}
+    ]},
+    {"support_status": "insufficient_evidence", "evidence": []}
+  ]
+}

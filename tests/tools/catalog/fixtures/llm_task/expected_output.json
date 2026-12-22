@@ -1,0 +1,12 @@
+{
+  "text": "{\"summary\":\"Novara reduced symptoms by 42%.\",\"count\":1}",
+  "parsed": {
+    "summary": "Novara reduced symptoms by 42%.",
+    "count": 1
+  },
+  "model": "claude-sonnet-fixture",
+  "model_alias": "default-large",
+  "input_tokens": 42,
+  "output_tokens": 18,
+  "attempts": 1
+}
